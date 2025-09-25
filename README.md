@@ -1,11 +1,30 @@
-# 🌑 Der Seelen Verkäufer – Dashboard App
-# Erste JUgendamt (ASD) Micro sspiel: 
+#  Der Seelen Verkäufer – Dashboard App
+### Erste JUgendamt (ASD) Micro Simulation: Die Bürokratie des Grauens.
 
 **"Crafted by SHP | System Hölle & Provokation - Alle Seelen gehören uns"**
 
 Eine düstere, browserbasierte **Management-Simulation** (Idle/Clicker) aus der Perspektive eines **Seelenhändlers** (überspitzt dargestellt als korrupte/r Jugendamtsmitarbeiter/in). Das Spiel simuliert den Aufbau eines **Korruptionsnetzwerks** innerhalb sozialer und juristischer Institutionen, um Familien zu infiltrieren, Seelen zu ernten und Macht zu gewinnen.
 
-Das Ziel ist es, die **666 Seelen** zu erlangen, indem man Manipulation, Verderbnis und Hinterlist strategisch einsetzt.
+Das Ziel: Die **666 Seelen** erlangen, indem man Manipulation, Verderbnis und Hinterlist strategisch einsetzt, bis es weh tut.
+
+---
+
+## 💥 Die Haltung: Der Konter
+Dieses Spiel ist ein **Tiefschlag mit Flammenwerfer** – eine satirische Überhöhung von Realitäten, die wehtun. Wir behaupten, die Systeme zu lieben, da wir sie nur für Bürokraten übersichtlicher machen wollen. Wer den **SHD-Admin** und seine Geschichte (LGBTQ-freundlicher, muslimischer Migrant mit Kruppstahl-Eiern) kennt, weiß, dass dies der **ultimative Konter** ist.
+
+Wir liefern **deutsche Ingenieurskunst** in der Kodierung, um Sie zum Kotzen zu bringen, wenn Sie ein gutes Herz haben.
+
+---
+
+## Installation & Betrieb (Deutsche Ingenieurskunst)
+
+Da dieses Produkt von **SHP** auf klarer Architektur beruht, ist der Start einfach und ohne Zicken möglich:
+
+1.  **Repository klonen:**
+    ```bash
+    git clone [IHRE_REPO_URL]
+    ```
+2.  **Start:** Öffnen Sie die Hauptdatei **`new_logic - ready.html`** direkt in Ihrem Browser. Es wird kein Server benötigt.
 
 ---
 
@@ -15,19 +34,27 @@ Dieses Projekt ist eine klassische **Single-Page Application (SPA)**, die vollst
 
 * **HTML5:** Grundstruktur.
 * **CSS3:** Styling (inkl. Critical CSS im `<style>`-Block für sofortiges Dark-Theme-Rendering).
-* **Vanilla JavaScript (ES6+):** Die gesamte Spiel- und Geschäftslogik.
+* **Vanilla JavaScript (ES6+):** Die gesamte Spiel- und Geschäftslogik – **deutsche Quallität** in reinster Form.
 
 ---
 
 ## 📁 Projektstruktur
 
 ### Hauptdateien
-- **`new_logic - ready.html`** - Die zentrale, monolithische Anwendungsdatei, die das Dashboard-Layout, alle Styles und die gesamte JavaScript-Logik enthält.
-- **`asd.css`** - Externe Stylesheets (für nicht-kritische oder erweiterte Styles).
-- **`*.webp`** - Platzhalter/Assets für Pfad-Bilder.
+-   **`new_logic - ready.html`** - Die zentrale, monolithische Anwendungsdatei, die das Dashboard-Layout, alle Styles und die gesamte JavaScript-Logik enthält.
+-   **`asd.css`** - Externe Stylesheets (für nicht-kritische oder erweiterte Styles).
+-   **`*.webp`** - Platzhalter/Assets für Pfad-Bilder (z.B. der `manipulator`).
 
-### Architektur-Übersicht (Single-Page Application)
-```
+
+
+📁 Architektur, Dokumentation und Doppelmoral
+
+Die folgende Architektur-Übersicht und die Dokumentation entsprechen der deutschen Wertarbeit im besten Sinne: Sie sind technisch sauber, strukturell klar – und dienen primär dazu, die eigentlichen Handlungen zu verschleiern.
+
+Denn die wahre Logik liegt nicht im Code, sondern in der Doppelmoral der Akteure: Integrität, Dunkelheit und das Arschloch-Sein sind die eigentlichen Treiber des Systems – ganz gleich, welcher neue Hype oder welches Stereotyp gerade opportun ist.
+
+#### Architektur-Übersicht (Single-Page Application)
+````
 
 new\_logic - ready.html
 ├── HTML-Dashboard-Struktur
@@ -104,7 +131,7 @@ Zu Beginn wählt der Spieler einen Pfad, der die Wachstumsraten (`pathModifiers`
 | | `manipulateCase(id)` | **Gerichtsentscheidung** herbeiführen (Akten fälschen). Höhere Gewinne, aber Gefahr der Aufdeckung (Richter nötig). |
 | **Automatisierung** | `updatePassiveIncome()` | Generiert Credits aus kontrollierten Heimen. |
 | | `runDarkEvents()` | Führt zufällige negative Ereignisse (z.B. automatische Inobhutnahmen) aus. |
-| | `updateCaseDeadlines()` | Reduziert Fallfristen; bei Verpassen droht **hohe Geldstrafe** und **Integritätsverlust**. |
+| | `updateCaseDeadlines()` | Reduziert Fallfristen; bei Verpassen droht **hohe Geldstrafe** und **Integritätsverlust** (der gewohnte Bürokraten-Horror). |
 
 -----
 
@@ -117,9 +144,15 @@ Als Easter Egg ist ein Konami-Code implementiert, der sofortige **maximale Verde
 document.addEventListener('keydown', (e) => { /* ... Konami-Code Logik ... */ });
 ```
 
-### Copyright
+-----
 
-Volkan Kücükbudak
+## 📄 Lizenz & Copyright
 
-PS: FUCK off YOU JUGENDAMT! MEin Schmerz als Satire spiel und das ist nur der Anfang 
+Dieses Werk steht unter der **GNU General Public License v3.0 (GPLv3)**. Wir erzwingen damit das Prinzip der **freien Arbeit** – jeder, der den Code nutzt oder modifiziert, muss seine Änderungen ebenfalls offenlegen.
 
+-----
+
+Erstellt mit Liebe von **Volkan Kücükbudak** (SHD, Admin von JADE), getestet mit eingebauten Standard-Bugs bis zum Kotzen\! (Ich habe nie mehr geschafft als 23 Leben zu vernichten.)
+
+```
+```
