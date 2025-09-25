@@ -162,3 +162,5 @@ Dieses Werk steht unter der **GNU General Public License v3.0 (GPLv3)**. Wir erz
 -----
 
 Erstellt mit Liebe von **Volkan Kücükbudak** (SHD & Admin von JADE), getestet mit eingebauten **Standard-Bugs** bis zum Kotzen\! (Ich habe nie mehr **geschafft** als 23 Leben zu vernichten.)
+
+> PS das passiert wenn ein PHP & Python Liebhaber Javascript lernt,so ein Schrott! Grüße an das Arbeitsmt Berlin, Ich komme!
