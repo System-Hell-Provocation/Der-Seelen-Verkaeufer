@@ -159,8 +159,19 @@ document.addEventListener('keydown', (e) => { /* ... Konami-Code Logik ... */ })
 
 Dieses Werk steht unter der **GNU General Public License v3.0 (GPLv3)**. Wir erzwingen damit das Prinzip der **freien Arbeit** – jeder, der den Code nutzt oder modifiziert, muss seine Änderungen ebenfalls offenlegen.
 
------
 
-Erstellt mit Liebe von **Volkan Kücükbudak** (SHD & Admin von JADE), getestet mit eingebauten **Standard-Bugs** bis zum Kotzen\! (Ich habe nie mehr **geschafft** als 23 Leben zu vernichten.)
 
-> PS das passiert wenn ein PHP & Python Liebhaber Javascript lernt,so ein Schrott! Grüße an das Arbeitsmt Berlin, Ich komme!
+Erstellt mit Liebe von **Volkan Kücükbudak** (SHD & Admin von JADE), getestet mit eingebauten **Standard-Bugs** bis zum Kotzen! (Ich habe nie mehr **geschafft** als 23 Leben zu vernichten.)
+
+> PS: Das passiert, wenn ein PHP- & Python-Liebhaber JavaScript lernt – so ein Schrott! Grüße an das Arbeitsamt Berlin: Ich komme!
+
+
+
+## 🖤 Die Widmung (Das Persönliche Manifest)
+
+Ein Dank geht an Andrea Offel, Jutta Bania, Andrea Göppner und Mihrban Celik. Danke, dass ihr mir meine Arbeit erst ermöglicht habt. **Viel Spaß beim Kotzen**; es wird noch schlimmer, versprochen. **Makaber, widerlich und einfach perverse Satire!**
+
+Und ein herzlichster Dank an Encarnacion Jodas Tapia und Turgay Kücükbuak für die ganzen Misshandlungen in meiner Kindheit.
+
+**Ich bin dran. Mal sehen, wie sich Scham anfühlt.**
+
