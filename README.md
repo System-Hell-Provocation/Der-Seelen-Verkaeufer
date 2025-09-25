@@ -1,9 +1,10 @@
 # 🌑 Der Seelen Verkäufer – Jugendamt leicht gemacht
 ### Erste Jugendamt (ASD) Micro Simulation: Das Spiel für richtige Arschlöcher/innen
+#### 
 
 **"Crafted by SHP | System Hölle & Provokation - Alle Seelen gehören uns"**
 
-Eine düstere, native-browserbasierte **Management-Simulation** (Idle/Clicker) aus der Perspektive eines **Seelenhändlers** (überspitzt dargestellt als korrupte/r Jugendamtsmitarbeiter/in) – oder sagen wir **75 %** von denen nur!
+Eine düstere, native-browserbasierte **passive-aggressive Zeitverschwendungssimulation** (Idle/Clicker) aus der Perspektive eines **Seelenhändlers** (überspitzt dargestellt als korrupte/r Jugendamtsmitarbeiter/in) – oder sagen wir **75 %** von denen nur!
 
 Das Spiel simuliert den Aufbau eines **Korruptionsnetzwerks** innerhalb sozialer und juristischer Institutionen, um Familien zu infiltrieren, Seelen zu ernten und Macht zu gewinnen. **Keine Sorge, ich** hab auch nichts **gerallt**, **Hauptsache, es** läuft! Die **Kosten** im RL **(Real Life)** betragen laut letztem Stand **76 Milliarden Euro** aus den **Staatskassen** – nein, nicht für SHP, nicht für SAP, auch nicht für Bayer oder Borussia Dortmund, sondern für den Handel mit Seelen und die Zerstörung der Werte der Menschlichkeit.
 
