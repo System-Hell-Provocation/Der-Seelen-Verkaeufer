@@ -1,14 +1,15 @@
-#  Der Seelen Verkäufer – Jugendamt leicht gemacht
+# 🌑 Der Seelen Verkäufer – Jugendamt leicht gemacht
 ### Erste Jugendamt (ASD) Micro Simulation: Das Spiel für richtige Arschlöcher/innen
 
 **"Crafted by SHP | System Hölle & Provokation - Alle Seelen gehören uns"**
 
-Eine düstere, native-browserbasierte **Management-Simulation** (Idle/Clicker) aus der Perspektive eines **Seelenhändlers** (überspitzt dargestellt als korrupte/r Jugendamtsmitarbeiter/in) oder sagen wir 75 % von dennen nur!
+Eine düstere, native-browserbasierte **Management-Simulation** (Idle/Clicker) aus der Perspektive eines **Seelenhändlers** (überspitzt dargestellt als korrupte/r Jugendamtsmitarbeiter/in) – oder sagen wir **75 %** von denen nur!
 
 Das Spiel simuliert den Aufbau eines **Korruptionsnetzwerks** innerhalb sozialer und juristischer Institutionen, um Familien zu infiltrieren, Seelen zu ernten und Macht zu gewinnen. **Keine Sorge, ich** hab auch nichts **gerallt**, **Hauptsache, es** läuft! Die **Kosten** im RL **(Real Life)** betragen laut letztem Stand **76 Milliarden Euro** aus den **Staatskassen** – nein, nicht für SHP, nicht für SAP, auch nicht für Bayer oder Borussia Dortmund, sondern für den Handel mit Seelen und die Zerstörung der Werte der Menschlichkeit.
 
 Das Ziel: Die **666 Seelen** erlangen, indem man Manipulation, Verderbnis und Hinterlist strategisch einsetzt, bis es weh tut. Ich rate dir **dringend** ab, die **Evil-Funktion** zu nutzen – **ich habe dich gewarnt!** Denn zu **40 %** passiert das, und das ist **ohne Dunkelziffer** gerechnet.
 
+---
 
 ## 💥 Die Haltung: Der Konter oder wie ich sage die Eier aus Kruppstahl
 Dieses Spiel ist ein **Tiefschlag mit dem Flammenwerfer** – **ein Schlag** in die **Fresse** von **brauner, korrupter Brühe**, die stolz auf ihre **Mechanismen** ist, die Milliarden verschwenden und Menschen vernichten, **erst recht,** wenn sie **unterprivilegiert oder** Migranten sind. Füge noch **LGBTQ** hinzu, dann hast du ganz die **Arschkarte** – eine satirische Überhöhung von Realitäten, die wehtun. Wir behaupten, die Systeme zu lieben, da wir sie nur für Bürokraten übersichtlicher machen wollen. Wer den **SHD-Admin** und seine Geschichte (LGBTQ-freundlicher, muslimischer Migrant mit Kruppstahl-Eiern) kennt, weiß, dass dies der **ultimative Konter** ist.
@@ -35,8 +36,7 @@ Hier zahlst du nicht mit Euro, sondern mit **Seelen von Kindern**! Und das nur, 
 * **CSS3:** Styling (inkl. Critical CSS im `<style>`-Block für sofortiges Dark-Theme-Rendering).
 * **Vanilla JavaScript (ES6+):** Die gesamte Spiel- und Geschäftslogik – **deutsche Qualität** in reinster Form.
 
-
-
+---
 
 ## 📁 Architektur, Dokumentation und Doppelmoral
 
@@ -55,7 +55,7 @@ new\_logic - ready.html
 ├── JavaScript-Game-Logik (globales `gameState`-Objekt)
 └── Event-Handler (DOM-Interaktion & Intervalle)
 
-```
+````
 
 ## 📁 Projektstruktur
 
@@ -64,12 +64,11 @@ new\_logic - ready.html
 -   **`asd.css`** - Externe Stylesheets (für nicht-kritische oder erweiterte Styles).
 -   **`*.webp`** - Platzhalter/Assets für Pfad-Bilder (z.B. der `manipulator`).
 
-
-
 **Roadmap/Ablenkung:**
 
 Mehr Infos gibt es in unserem sauberen **Marken-Profil**. Im Gegensatz zu Kriegsmaschinen wie **Thyssen** und **Rheinmetall** sowie anderen **Bomben- und Waffenherstellern** (und *ach komm*, **Bayer** – hört auf, unsere Erde zu vergiften!) bieten wir etwas anderes. Spielt alle **Seelenverkäufer** und wartet auf **Diskriminierung leicht gemacht**. Vielleicht kommt vorher noch **Schwul sein für Anfänger** – die größte Angst der "deutschen alten Generation"! Ich packe meine **Wattebällchen** schon aus, Süßer... als **Roadmap** oder so ein Ding. Vielleicht in der nächsten Version, mein Schatz!
 
+---
 
 ## ⚙️ Spielmechanik: Das Korruptionsnetzwerk
 
@@ -82,16 +81,19 @@ Das Spiel dreht sich um den strategischen Ausbau von vier Korruptions-Systemen:
 | **Amtsgericht** | `Richter beeinflussen` | Verderbnis, Hinterlist | Erhöht die **Erfolgschance** bei der **Gerichtsmanipulation** (Seelen-Sicherung). |
 | **Heim** | `Heim übernehmen` | Verderbnis, Hinterlist | Bietet **passive Einnahmen** (`Credits`) und zufällige Evil-Events. |
 
-### Das Balancesystem: "Gutes tun"
-Um die Glaubwürdigkeit des "Seelen Verkäufers" aufrechtzuerhalten, kann man **Gute Taten** (`doGoodDeed()`) ausführen.
-* **Effekt:** Reduziert **Schatten** und **Verderbnis**. Erhöht **Integrität**.
-* **Zweck:** Integrität ist notwendig für Aktionen, die Vertrauen erfordern.
+### Das Balancesystem: "Gutes tun" (Die Fassade)
 
+Um die Glaubwürdigkeit des "Seelen Verkäufers" aufrechtzuerhalten, kann man **Gute Taten** (`doGoodDeed()`) ausführen. Doch **Deutsch ohne ABER geht nicht!** Du verlierst, wenn du Gutes tust. Warum? Weil man in Deutschland mit **Armut** Geld verdient, Bro, mit **Armut!**
+
+Dabei ist das **Selektieren** der Akteure entscheidend: **Christ + Weiß = guter Mensch.** **Bart, braune Haare oder Haut = gefährlich wie Feuer!** Diese Doppelmoral erhält deine notwendige **Integrität** aufrecht.
+
+**Vorsicht:** Nutze es nur im **Notfall!** Am besten ist es, Geld zu spenden und ein bisschen auf **"Ich habe die Welt gerettet"** zu machen – zum Beispiel bei einer Gala, die **20 Millionen** kostet, aber nur **100.000 Euro** an Spenden **vor der Steuer** einbringt. **Nutze das Balance-System für Gutes also mit Bedacht!**
+
+* **Effekt:** Reduziert **Schatten** und **Verderbnis**. Erhöht **Integrität**.
+* **Zweck:** Integrität ist notwendig für Aktionen, die Vertrauen erfordern (um die nächsten Seelen zu ernten).
 ---
 
 ## 📊 Kernklassen & State Management
-
-Die gesamte Logik basiert auf dem globalen `gameState`-Objekt, das den aktuellen Zustand des Spiels speichert.
 
 ### 1. **Game State Management** (`gameState`-Objekt)
 ```javascript
@@ -157,5 +159,4 @@ Dieses Werk steht unter der **GNU General Public License v3.0 (GPLv3)**. Wir erz
 
 -----
 
-Erstellt mit Liebe von **Volkan Kücükbudak** (SHD & Admin von JADE), getestet mit eingebauten **Standard-Bugs** bis zum Kotzen! (Ich habe nie mehr **geschafft** als 23 Leben zu vernichten.)
-
+Erstellt mit Liebe von **Volkan Kücükbudak** (SHD & Admin von JADE), getestet mit eingebauten **Standard-Bugs** bis zum Kotzen\! (Ich habe nie mehr **geschafft** als 23 Leben zu vernichten.)
