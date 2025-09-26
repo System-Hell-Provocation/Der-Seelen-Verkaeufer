@@ -171,7 +171,7 @@ Erstellt mit Liebe von **Volkan Kücükbudak** (SHD & Admin von JADE), getestet 
 
 Ein Dank geht an Andrea Offel, Jutta Bania, Andrea Göppner und Mihrban Celik. Danke, dass ihr mir meine Arbeit erst ermöglicht habt. **Viel Spaß beim Kotzen**; es wird noch schlimmer, versprochen. **Makaber, widerlich und einfach perverse Satire!**
 
-Und ein herzlichster Dank an Encarnacion Jodas Tapia und Turgay Kücükbuak für die ganzen Misshandlungen in meiner Kindheit.
+Und ein herzlichster Dank an Encarnacion Jodas Tapia und Turgay Kücükbuak für die ganzen Misshandlungen in meiner Kindheit. Ohne euch wäre ich kein Coder mit meinen Skills! 
 
 **Ich bin dran. Mal sehen, wie sich Scham anfühlt.**
 
