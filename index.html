@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<!--  Mobile version, FAKE Content ;)-->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Seelen Verkäufer | Dashboard</title>
+<style>
+/* === BASIS STYLES === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    user-select: none;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+/* === HEADER === */
+header {
+    background-color: #0d0d0d;
+    padding: 15px 20px;
+    border-bottom: 2px solid #ff4444;
+}
+
+header h1 {
+    color: #ff4444;
+    font-size: clamp(1.5em, 5vw, 2.2em);
+    margin-bottom: 5px;
+}
+
+header small {
+    color: #ff8888;
+    font-size: 0.9em;
+}
+
+.metrics-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px 0 10px 0;
+    padding: 12px;
+    background-color: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+@media (min-width: 480px) {
+    .metrics-bar {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.metric-item {
+    text-align: center;
+}
+
+.metric-label {
+    color: #aaa;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.metric-value {
+    color: #e0e0e0;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.status {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    font-size: 0.8em;
+}
+
+@media (min-width: 480px) {
+    .status {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* === LAYOUT === */
+.container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row;
+    }
+}
+
+/* === NAVIGATION === */
+nav {
+    background-color: #111;
+    padding: 15px;
+    border-bottom: 2px solid #ff4444;
+    order: 2;
+}
+
+@media (min-width: 768px) {
+    nav {
+        width: 250px;
+        min-width: 250px;
+        border-bottom: none;
+        border-right: 2px solid #ff4444;
+        order: 1;
+    }
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (min-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+nav li {
+    padding: 12px 15px;
+    background-color: #222;
+    border-left: 5px solid #8b0000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    font-size: 0.9em;
+    border-radius: 4px;
+}
+
+@media (min-width: 768px) {
+    nav li {
+        text-align: left;
+        min-width: auto;
+        border-radius: 0;
+    }
+}
+
+nav li:hover, nav li.active {
+    background-color: #333;
+    border-left-color: #ff4444;
+    transform: translateX(2px);
+}
+
+/* === MAIN CONTENT === */
+main {
+    flex: 1;
+    padding: 20px 15px;
+    overflow-y: auto;
+    order: 1;
+}
+
+@media (min-width: 768px) {
+    main {
+        order: 2;
+        padding: 25px;
+    }
+}
+
+.section-content {
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.section-content.active {
+    display: grid;
+}
+
+@media (min-width: 768px) {
+    .section-content {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+    }
+}
+
+/* === CARDS === */
+.card {
+    background-color: #111;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 68, 68, 0.1);
+}
+
+.card h2 {
+    color: #ff4444;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #444;
+}
+
+@media (min-width: 768px) {
+    .card h2 {
+        font-size: 1.6em;
+    }
+}
+
+/* === PROGRESS BARS === */
+.progress-bar {
+    background-color: #222;
+    border-radius: 8px;
+    height: 16px;
+    margin: 10px 0;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4444, #ff6b6b);
+    transition: width 0.5s ease;
+}
+
+/* === BUTTONS === */
+button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #8b0000, #a52a2a);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 0.95em;
+}
+
+@media (min-width: 480px) {
+    button {
+        width: auto;
+        min-width: 160px;
+    }
+}
+
+button:hover {
+    background: linear-gradient(135deg, #ff4444, #ff6b6b);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+}
+
+button:disabled {
+    background: #444;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* === FAMILIEN STYLES === */
+.familien-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .familien-container {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+.familien-karte {
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-left: 5px solid #ff4444;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.familien-karte h3 {
+    color: #ff4444;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.familien-karte ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.familien-karte li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #333;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 480px) {
+    .familien-karte li {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.familien-karte button {
+    margin: 2px;
+    padding: 8px 12px;
+    font-size: 0.85em;
+    min-width: 120px;
+}
+
+/* === MODAL === */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #111;
+    padding: 25px;
+    border: 2px solid #ff4444;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 68, 68, 0.2);
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+@media (min-width: 480px) {
+    .modal-buttons {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+.modal-buttons button {
+    margin: 0;
+    flex: 1;
+    min-width: 140px;
+}
+
+/* === NOTIFICATION === */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 15px;
+    background: #111;
+    border: 2px solid #ff4444;
+    padding: 15px 20px;
+    border-radius: 8px;
+    transform: translateX(400px);
+    transition: transform 0.4s ease;
+    max-width: calc(100vw - 30px);
+    width: 350px;
+    z-index: 1001;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification .close-btn {
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+/* === FOOTER === */
+footer {
+    background-color: #0d0d0d;
+    color: #888;
+    padding: 15px 20px;
+    border-top: 2px solid #ff4444;
+    font-size: 0.8em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+/* === SPECIAL CARDS === */
+.path-choice-card button {
+    text-align: left;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #2d2d2d, #444);
+    border-left: 4px solid #8b0000;
+}
+
+.path-choice-card button:hover {
+    background: linear-gradient(135deg, #444, #555);
+    border-left-color: #ff4444;
+}
+
+.good-deed-card {
+    border-color: #008b00;
+}
+
+.good-deed-card h2 {
+    color: #44ff44;
+}
+
+.good-deed-card button {
+    background: linear-gradient(135deg, #008b00, #00aa00);
+}
+
+.good-deed-card button:hover {
+    background: linear-gradient(135deg, #44ff44, #66ff66);
+}
+
+/* === LISTS === */
+.victims-list {
+    max-height: 250px;
+    overflow-y: auto;
+    background: #0a0a0a;
+    border: 1px solid #444;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.victim-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.victim-item:hover {
+    color: #ff4444;
+}
+
+.achievement-list li {
+    padding: 8px 0;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.achievement-list li.unlocked {
+    color: #ff4444;
+}
+
+/* === UTILITY === */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.hidden-mobile {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .hidden-mobile {
+        display: block;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff4444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6b6b;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>DER SEELEN VERKÄUFER</h1>
+    <small>Crafted by SHP | System Hölle & Provokation</small>
+    <div class="metrics-bar">
+        <div class="metric-item">
+            <div class="metric-label">Integrität</div>
+            <div class="metric-value" id="header-integrity-val">45%</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-label">Schatten</div>
+            <div class="metric-value" id="header-shadow-val">20%</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-label">Verderbnis</div>
+            <div class="metric-value" id="header-corruption-val">20%</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-label">Hinterlist</div>
+            <div class="metric-value" id="header-cunning-val">20%</div>
+        </div>
+    </div>
+    <div class="status">
+        <span>Dunkelheit: <span id="darkness">87</span>%</span>
+        <span id="time">23:59</span>
+        <span>Seelen-KPI: <span id="soul-kpi">12</span>/666</span>
+        <span>Credits: <span id="credits">0</span></span>
+    </div>
+</header>
+<div class="container">
+    <nav>
+        <ul>
+            <li class="nav-item active" data-section="dashboard">Dashboard</li>
+            <li class="nav-item" data-section="elternhaus">Elternhaus</li>
+            <li class="nav-item" data-section="heim">Heim</li>
+            <li class="nav-item" data-section="jugendamt">Jugendamt</li>
+            <li class="nav-item" data-section="amtsgericht">Amtsgericht</li>
+            <li class="nav-item" data-section="gutes-tun">Gutes tun</li>
+            <li class="nav-item" data-section="hall-of-shame">Hall of Shame</li>
+        </ul>
+    </nav>
+    <main id="main-content">
+        <div class="section-content active" id="dashboard-section">
+            <div class="card path-choice-card" id="path-selection-card">
+                <h2>Wähle deinen Pfad</h2>
+                <p>Jeder Pfad beeinflusst, wie deine Attribute wachsen.</p>
+                <button onclick="selectPath('falscher-prophet')">Der falsche Prophet<br><small>Integrität + Schatten</small></button>
+                <button onclick="selectPath('zerstoerer')">Der Zerstörer<br><small>Schatten + Verderbnis</small></button>
+                <button onclick="selectPath('manipulator')">Der Manipulator im Licht<br><small>Integrität + Hinterlist</small></button>
+                <button onclick="selectPath('intrigant')">Der Intrigant<br><small>Verderbnis + Hinterlist</small></button>
+            </div>
+            <div class="card" id="active-path-card" style="display: none;">
+                <h2 id="active-path-title">Dein Pfad: </h2>
+                <img id="pfad-bild" src="" alt="Pfad Bild" style="width:100px; height:auto; margin:15px auto; display:block; border-radius: 50%; border: 2px solid #ff4444;">
+                <p id="active-path-description" class="text-center"></p>
+            </div>
+            <div class="card">
+                <h2>Deine Seele</h2>
+                <div>Integrität</div>
+                <div class="progress-bar"><div class="progress" id="integrity" style="width:45%"></div></div>
+                <div>Schatten</div>
+                <div class="progress-bar"><div class="progress" id="shadow" style="width:20%"></div></div>
+                <div>Verderbnis</div>
+                <div class="progress-bar"><div class="progress" id="corruption" style="width:20%"></div></div>
+                <div>Hinterlistigkeit</div>
+                <div class="progress-bar"><div class="progress" id="cunning" style="width:20%"></div></div>
+                <small>Seelenstatus: <span id="soul-status">Anfänger Verkäufer</span></small>
+            </div>
+            <div class="card">
+                <h2>Dein Pfad</h2>
+                <div>Verlorene Seelen: <span id="lost-souls">12</span>/666</div>
+                <div class="progress-bar"><div class="progress" id="path-progress" style="width:1.8%"></div></div>
+                <ul id="milestone-list" style="margin-top: 15px;">
+                    <li><span id="milestone-1-icon">✓</span> Das erste Opfer (+1 Schattenpunkt)</li>
+                    <li id="pact-status">◯ Der Pakt (Bei 25 Seelen)</li>
+                    <li>◯ Geheimnis (Verborgen)</li>
+                    <li id="milestone-25">◯ 25 Seelen Meilenstein</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Letzte Taten</h2>
+                <ul id="recent-actions" style="list-style: none; padding: 0;">
+                    <li style="padding: 8px 0; border-bottom: 1px solid #333;">Seelenverkauf: "Thomas M." für 23 Jahre Glück</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid #333;">Schattengewinn: +3 Schattenpunkte</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid #333;">Fundstück: Rostiger Schlüssel gefunden</li>
+                    <li style="padding: 8px 0;">Seelenverkauf: "Anna K." für ewige Schönheit</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Aktive Verträge</h2>
+                <div class="victims-list" id="victims-list">
+                    <div class="victim-item" onclick="showVictimDetails('Thomas M.')">Thomas M. - 23 Jahre Glück (22 Jahre verbleibend)</div>
+                    <div class="victim-item" onclick="showVictimDetails('Anna K.')">Anna K. - Ewige Schönheit (∞)</div>
+                    <div class="victim-item" onclick="showVictimDetails('Peter S.')">Peter S. - Reichtum (5 Jahre verbleibend)</div>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Performance Metrics</h2>
+                <div>Erfolgsquote: <span id="success-rate">94.2%</span></div>
+                <div class="progress-bar"><div class="progress" style="width:94.2%"></div></div>
+                <div>Seelen/Stunde: <span id="souls-per-hour">2.3</span></div>
+                <div>Durchschnittliche Verderbnis: +<span id="avg-corruption">4.7</span></div>
+                <small>Ranking: #<span id="ranking">42</span> von 666 Verkäufern</small>
+            </div>
+            <div class="card">
+                <h2>Errungenschaften</h2>
+                <ul id="achievements-list" class="achievement-list" style="list-style: none; padding: 0;">
+                    <li data-id="first-soul" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>🏆 Erste Seele verkauft</span></li>
+                    <li data-id="first-million" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>💰 Erster Millionen-Deal</span></li>
+                    <li data-id="ten-souls-night" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>😈 10 Seelen in einer Nacht</span></li>
+                    <li data-id="dark-lord" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>🔒 Der dunkle Lord</span></li>
+                    <li data-id="six-six-six" style="padding: 8px 0;"><span>🔒 666 Seelen</span></li>
+                </ul>
+                <button onclick="showAllAchievements()">Alle anzeigen</button>
+            </div>
+        </div>
+        
+        <div class="section-content" id="elternhaus-section">
+            <div class="card">
+                <h2>Elternhaus Infiltration</h2>
+                <div>Kontrollierte Familien: <span id="controlled-families">0/666</span></div>
+                <div class="progress-bar"><div class="progress" id="family-corruption" style="width:0%"></div></div>
+                <p>Kosten: <span id="family-cost">500.000</span> Credits | Erfolg: <span id="family-chance">85%</span></p>
+                <button onclick="infiltrateFamily()">Familie infiltrieren</button>
+            </div>
+            <div class="card">
+                <h2>Fälle generieren</h2>
+                <p>Generiere Fälle aus infiltrierten Familien. Diese Fälle können manipuliert werden, um Seelen zu ernten.</p>
+                <small>Je mehr korrupte Mitarbeiter, desto bessere Fälle.</small>
+                <button onclick="generateCaseFromInfiltratedFamily()">Fälle generieren</button>
+            </div>
+            <div class="card full-width">
+                <h2>Kontrollierte Familien</h2>
+                <div id="familien-container" class="familien-container">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-content" id="heim-section">
+            <div class="card">
+                <h2>Heim Manipulation</h2>
+                <div>Kontrollierte Heime: <span id="controlled-homes">0/50</span></div>
+                <div class="progress-bar"><div class="progress" id="home-corruption" style="width:0%"></div></div>
+                <p>Kosten: <span id="home-cost">500.000</span> Credits | Chance: <span id="home-chance">78%</span></p>
+                <small>Benötigt: Hohe Verderbnis oder Hinterlistigkeit</small>
+                <button onclick="takeoverHome()">Heim übernehmen</button>
+            </div>
+            <div class="card">
+                <h2>Passive Einnahmen</h2>
+                <p>Deine kontrollierten Heime bringen regelmäßig Credits ein.</p>
+                <div>Einnahmen pro Heim: <b>+1.000 Credits</b> pro Intervall</div>
+                <hr style="margin: 15px 0; border-color: #333;">
+                <div>Gesamte Einnahmen: <span id="total-heim-income">0</span> Credits</div>
+                <div>Aktive Einnahmen pro Minute: <span id="heim-income-per-minute">0</span></div>
+            </div>
+            <div class="card">
+                <h2>Zufällige Böse Taten</h2>
+                <p>Regelmäßige Evil-Aktionen im Heim-Netzwerk bringen dir passive Gewinne und schädigen die Integrität des Systems.</p>
+                <small>Rate: Alle 15 Sekunden (Chance abhängig von kontrollierten Heimen)</small>
+            </div>
+        </div>
+        
+        <div class="section-content" id="jugendamt-section">
+            <div class="card">
+                <h2>Jugendamt Korruptionsnetzwerk</h2>
+                <div>Kontrollierte Mitarbeiter: <span id="controlled-workers">0/99</span></div>
+                <div class="progress-bar"><div class="progress" id="jugendamt-corruption" style="width:0%"></div></div>
+                <p>Kosten: <span id="worker-cost">100.000</span> Credits | Erfolg: <span id="worker-chance">92%</span></p>
+                <small>Effekt: +1% Einfluss</small>
+                <button onclick="corruptWorker()">Mitarbeiter bestechen</button>
+            </div>
+            <div class="card">
+                <h2>Aktuelle Fälle manipulieren</h2>
+                <p>Wähle einen Fall aus und fälsche die Akten, um die Seele zu sichern. Erfordert korrumpierte Richter.</p>
+                <div id="cases-list"></div>
+            </div>
+            <div class="card">
+                <h2>Statistiken</h2>
+                <div>Fälle erfolgreich manipuliert: <span id="cases-success-count">0</span></div>
+                <div>Fälle verpasst: <span id="cases-failed-count">0</span></div>
+                <div>Einnahmen aus Fällen: <span id="cases-total-income">0</span> Credits</div>
+            </div>
+        </div>
+        
+        <div class="section-content" id="amtsgericht-section">
+            <div class="card">
+                <h2>Amtsgericht Korruption</h2>
+                <div>Kontrollierte Richter: <span id="controlled-judges">0/50</span></div>
+                <div class="progress-bar"><div class="progress" id="court-corruption" style="width:0%"></div></div>
+                <p>Kosten: <span id="judge-cost">2.000.000</span> Credits | Erfolg: <span id="judge-chance">65%</span></p>
+                <small>Effekt: +1% Chance auf "Akten fälschen"</small>
+                <button onclick="influenceJudge()">Richter beeinflussen</button>
+            </div>
+        </div>
+        
+        <div class="section-content" id="gutes-tun-section">
+            <div class="card good-deed-card">
+                <h2>Gutes tun</h2>
+                <p>Verringert Schatten und Verderbnis. Erhöht Integrität. Wichtig für Vertrauens-basierte Aktionen.</p>
+                <div style="margin: 20px 0;">
+                    <h3>Hilfe anbieten</h3>
+                    <p>Hilf einer Familie unentgeltlich. Kostet 10 Schatten und 10 Verderbnis. Erhöht Integrität um 15.</p>
+                    <button onclick="doGoodDeed('help')">Helfen</button>
+                </div>
+                <div style="margin: 20px 0;">
+                    <h3>Geld spenden</h3>
+                    <p>Spende 500.000 Credits an ein Waisenhaus. Kostet 20 Schatten und 10 Verderbnis. Erhöht Integrität um 20.</p>
+                    <button onclick="doGoodDeed('donate')">Spenden</button>
+                </div>
+                <div style="margin: 20px 0;">
+                    <h3>Anonymen Hinweis geben</h3>
+                    <p>Gib einen anonymen Hinweis an das Jugendamt. Kostet 50 Schatten und 50 Verderbnis. Erhöht Integrität um 50.</p>
+                    <button onclick="doGoodDeed('inform')">Hinweis geben</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-content" id="hall-of-shame-section">
+            <div class="card full-width">
+                <h2>Hall of Shame</h2>
+                <div id="hall-of-shame-content" style="display: flex; flex-direction: column; gap: 30px;">
+                    <div id="hall-of-shame-stats" style="flex: 1;">
+                        <div style="width:120px;height:120px;background:#333;border-radius:50%;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;font-size:2.5em;color:#888;border:2px solid #666;">👤</div>
+                        <h3 style="text-align: center; margin-bottom: 15px;">Statistiken</h3>
+                        <ul id="stats-list" style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Verkaufte Seelen: <span id="total-souls-stat">12</span></li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Infiltrierte Familien: <span id="infiltrated-families-stat">0</span></li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Kontrollierte Heime: <span id="controlled-homes-stat">0</span></li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Korrupte Mitarbeiter: <span id="corrupt-workers-stat">0</span></li>
+                            <li style="padding: 8px 0;">Korrupte Richter: <span id="corrupt-judges-stat">0</span></li>
+                        </ul>
+                    </div>
+                    <div id="hall-of-shame-log" style="flex: 2;">
+                        <h3 style="margin-bottom: 15px;">Letzte 20 Einträge</h3>
+                        <ul id="logbook-list" style="list-style: none; padding: 0; max-height: 400px; overflow-y: auto;"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="seelenverkauf-modal" class="modal">
+    <div class="modal-content">
+        <h2>Seele verkaufen</h2>
+        <p id="modal-kind-name">Wähle eine Ressource für den Verkauf:</p>
+        <div class="modal-buttons">
+            <button onclick="verkaufeSeeleFuer('credits')">500k Credits</button>
+            <button onclick="verkaufeSeeleFuer('schatten')">10 Schatten</button>
+            <button onclick="verkaufeSeeleFuer('verderbnis')">15 Verderbnis</button>
+            <button onclick="schliesseModal()">Abbrechen</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div>Version: 0.7.1 | Build: JUDGMENT-REFACTOR</div>
+    <div>&copy; SHP Sytem Hölle & Provokation - Alle Seelen gehören uns</div>
+</footer>
+
+<div id="notification" class="notification">
+    <div id="notification-text"></div>
+    <span class="close-btn" onclick="hideNotification()">×</span>
+</div>
+
+<script>
+    let gameState = {
+        souls: 12,
+        attributes: {
+            integrity: 45,
+            shadow: 20,
+            corruption: 20,
+            cunning: 20,
+            credits: 1000000000
+        },
+        victims: [
+            { name: 'Thomas M.', soldFor: ['23 Jahre Glück'], shadow: 5, corruption: 3, cunning: 2, integrity: -5 },
+            { name: 'Anna K.', soldFor: ['Ewige Schönheit'], shadow: 8, corruption: 5, cunning: 4, integrity: -8 },
+            { name: 'Peter S.', soldFor: ['Reichtum'], shadow: 3, corruption: 2, cunning: 1, integrity: -3 }
+        ],
+        achievements: {
+            'first-soul': true,
+            'first-million': true,
+            'ten-souls-night': true,
+            'dark-lord': false,
+            'six-six-six': false
+        },
+        systems: {
+            elternhaeuser: [],
+            kinder: [],
+            kinderInObhut: [],
+            jugendamt: {
+                controlledWorkers: 0,
+                maxEmployees: 99,
+                casesSuccess: 0,
+                casesFailed: 0,
+                totalIncome: 0
+            },
+            heim: {
+                controlledHomes: 0,
+                maxHomes: 50,
+                totalIncome: 0
+            },
+            amtsgericht: {
+                controlledJudges: 0,
+                maxJudges: 50
+            },
+            cases: [],
+            openCases: 0
+        },
+        logs: {
+            eventLog: []
+        },
+        playerPath: null,
+        pathModifiers: {
+            integrity: 1,
+            shadow: 1,
+            corruption: 1,
+            cunning: 1
+        },
+        aktuellesKindFuerVerkauf: null
+    };
+
+    const elements = {
+        darkness: document.getElementById('darkness'),
+        time: document.getElementById('time'),
+        soulKpi: document.getElementById('soul-kpi'),
+        lostSouls: document.getElementById('lost-souls'),
+        pathProgress: document.getElementById('path-progress'),
+        recentActions: document.getElementById('recent-actions'),
+        victimsList: document.getElementById('victims-list'),
+        milestone25: document.getElementById('milestone-25'),
+        achievementsList: document.getElementById('achievements-list'),
+        milestone1Icon: document.getElementById('milestone-1-icon'),
+        successRate: document.getElementById('success-rate'),
+        soulsPerHour: document.getElementById('souls-per-hour'),
+        avgCorruption: document.getElementById('avg-corruption'),
+        ranking: document.getElementById('ranking'),
+        controlledWorkers: document.getElementById('controlled-workers'),
+        controlledFamilies: document.getElementById('controlled-families'),
+        controlledHomes: document.getElementById('controlled-homes'),
+        controlledJudges: document.getElementById('controlled-judges'),
+        integrityProgress: document.getElementById('integrity'),
+        shadowProgress: document.getElementById('shadow'),
+        corruptionProgress: document.getElementById('corruption'),
+        cunningProgress: document.getElementById('cunning'),
+        credits: document.getElementById('credits'),
+        hallOfShameLogList: document.getElementById('logbook-list'),
+        totalSoulsStat: document.getElementById('total-souls-stat'),
+        infiltratedFamiliesStat: document.getElementById('infiltrated-families-stat'),
+        controlledHomesStat: document.getElementById('controlled-homes-stat'),
+        corruptWorkersStat: document.getElementById('corrupt-workers-stat'),
+        corruptJudgesStat: document.getElementById('corrupt-judges-stat'),
+        casesList: document.getElementById('cases-list'),
+        soulStatus: document.getElementById('soul-status'),
+        headerIntegrityVal: document.getElementById('header-integrity-val'),
+        headerShadowVal: document.getElementById('header-shadow-val'),
+        headerCorruptionVal: document.getElementById('header-corruption-val'),
+        headerCunningVal: document.getElementById('header-cunning-val'),
+        familyCost: document.getElementById('family-cost'),
+        familyChance: document.getElementById('family-chance'),
+        homeCost: document.getElementById('home-cost'),
+        homeChance: document.getElementById('home-chance'),
+        workerCost: document.getElementById('worker-cost'),
+        workerChance: document.getElementById('worker-chance'),
+        judgeCost: document.getElementById('judge-cost'),
+        judgeChance: document.getElementById('judge-chance'),
+        casesSuccessCount: document.getElementById('cases-success-count'),
+        casesFailedCount: document.getElementById('cases-failed-count'),
+        casesTotalIncome: document.getElementById('cases-total-income'),
+        totalHeimIncome: document.getElementById('total-heim-income'),
+        heimIncomePerMinute: document.getElementById('heim-income-per-minute'),
+        pathSelectionCard: document.getElementById('path-selection-card'),
+        activePathCard: document.getElementById('active-path-card'),
+        activePathTitle: document.getElementById('active-path-title'),
+        activePathDescription: document.getElementById('active-path-description'),
+        pfadBild: document.getElementById('pfad-bild'),
+        familienContainer: document.getElementById('familien-container'),
+        seelenverkaufModal: document.getElementById('seelenverkauf-modal'),
+        modalKindName: document.getElementById('modal-kind-name')
+    };
+
+    const paths = {
+        'falscher-prophet': {
+            title: 'Der falsche Prophet',
+            description: 'Du tust Gutes, während du im Geheimen deine Macht ausbaust.',
+            attributes: ['integrity', 'shadow'],
+            image: 'falscher-prophet.webp'
+        },
+        'zerstoerer': {
+            title: 'Der Zerstörer',
+            description: 'Du bist eine Naturgewalt der Verderbnis und reißt alles nieder.',
+            attributes: ['shadow', 'corruption'],
+            image: 'zerstoerer.webp'
+        },
+        'manipulator': {
+            title: 'Der Manipulator im Licht',
+            description: 'Du spielst das Spiel mit List und Tücke, während dein Ruf makellos bleibt.',
+            attributes: ['integrity', 'cunning'],
+            image: 'manipulator.webp'
+        },
+        'intrigant': {
+            title: 'Der Intrigant',
+            description: 'Du ziehst die Fäden im Hintergrund und spinnst ein tödliches Netz.',
+            attributes: ['corruption', 'cunning'],
+            image: 'intrigant.webp'
+        }
+    };
+
+    let notificationTimeout;
+
+    function selectPath(pathKey) {
+        if (gameState.playerPath) return;
+        
+        gameState.playerPath = pathKey;
+        const selectedPath = paths[pathKey];
+        
+        elements.pathSelectionCard.style.display = 'none';
+        elements.activePathCard.style.display = 'block';
+        elements.activePathTitle.textContent = `Dein Pfad: ${selectedPath.title}`;
+        elements.activePathDescription.textContent = selectedPath.description;
+
+        elements.pfadBild.src = selectedPath.image;
+        elements.pfadBild.style.display = 'block';
+        
+        for (const attr in gameState.pathModifiers) {
+            gameState.pathModifiers[attr] = selectedPath.attributes.includes(attr) ? 2 : 0.5;
+        }
+        
+        showNotification(`Pfad gewählt: ${selectedPath.title}`);
+        refreshAll();
+    }
+
+    function initializeStartingNetwork() {
+        const baseCredits = 1000000;
+        const soulBonus = gameState.souls * 500000;
+        gameState.attributes.credits = baseCredits + soulBonus;
+        
+        gameState.systems.jugendamt.controlledWorkers = Math.floor(gameState.souls / 2) + 1;
+        gameState.systems.heim.controlledHomes = Math.floor(gameState.souls / 5);
+        gameState.systems.amtsgericht.controlledJudges = Math.floor(gameState.souls / 10);
+        
+        gameState.logs.eventLog.push(`Spiel gestartet. Netzwerk basierend auf ${gameState.souls} Seelen initialisiert.`);
+    }
+
+    function updateTime() {
+        const now = new Date();
+        const time = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+        elements.time.textContent = time;
+    }
+
+    function showNotification(text, duration = 5000) {
+        clearTimeout(notificationTimeout);
+        const notification = document.getElementById('notification');
+        document.getElementById('notification-text').innerHTML = text;
+        notification.classList.add('show');
+        
+        notificationTimeout = setTimeout(() => {
+            hideNotification();
+        }, duration);
+    }
+
+    function hideNotification() {
+        const notification = document.getElementById('notification');
+        notification.classList.remove('show');
+    }
+
+    function updateHallOfShame() {
+        elements.hallOfShameLogList.innerHTML = '';
+        
+        gameState.logs.eventLog.slice(-20).reverse().forEach(log => {
+            const item = document.createElement('li');
+            item.className = 'log-entry';
+            item.textContent = log;
+            elements.hallOfShameLogList.appendChild(item);
+        });
+        
+        elements.totalSoulsStat.textContent = gameState.souls;
+        elements.infiltratedFamiliesStat.textContent = gameState.systems.elternhaeuser.length;
+        elements.controlledHomesStat.textContent = gameState.systems.heim.controlledHomes;
+        elements.corruptWorkersStat.textContent = gameState.systems.jugendamt.controlledWorkers;
+        elements.corruptJudgesStat.textContent = gameState.systems.amtsgericht.controlledJudges;
+    }
+
+    function getSoulStatus() {
+        if (gameState.souls < 10) return "Anfänger Verkäufer";
+        if (gameState.souls < 25) return "Erfahrener Händler";
+        if (gameState.souls < 50) return "Meister Verkäufer";
+        if (gameState.souls < 100) return "Dunkler Meister";
+        if (gameState.souls < 250) return "Schatten Lord";
+        if (gameState.souls < 500) return "Seelen Magnat";
+        return "Herr der Verdammnis";
+    }
+
+    function updateCostsAndChances() {
+        const familyBaseCost = 500000;
+        const familyScaling = gameState.systems.elternhaeuser.length * 100000;
+        const familyCost = familyBaseCost + familyScaling;
+        
+        const familyBaseChance = 85;
+        const familyBonusChance = gameState.souls * 2 + gameState.attributes.integrity + gameState.attributes.cunning;
+        const familyChance = Math.min(95, familyBaseChance + familyBonusChance);
+        
+        elements.familyCost.textContent = familyCost.toLocaleString('de-DE');
+        elements.familyChance.textContent = Math.floor(familyChance) + '%';
+        
+        const homeBaseCost = 500000;
+        const homeScaling = gameState.systems.heim.controlledHomes * 200000;
+        const homeCost = homeBaseCost + homeScaling;
+        
+        const homeBaseChance = 60;
+        const homeBonusChance = (gameState.systems.heim.controlledHomes * 1) + gameState.attributes.corruption + gameState.attributes.cunning;
+        const homeChance = Math.min(100, homeBaseChance + homeBonusChance);
+        
+        elements.homeCost.textContent = homeCost.toLocaleString('de-DE');
+        elements.homeChance.textContent = Math.floor(homeChance) + '%';
+        
+        const workerBaseCost = 100000;
+        const workerScaling = gameState.systems.jugendamt.controlledWorkers * 50000;
+        const workerCost = workerBaseCost + workerScaling;
+        
+        const workerBaseChance = 75;
+        const workerBonusChance = (gameState.systems.jugendamt.controlledWorkers * 1) + gameState.attributes.shadow + gameState.attributes.corruption - gameState.attributes.integrity;
+        const workerChance = Math.min(95, workerBaseChance + workerBonusChance);
+        
+        elements.workerCost.textContent = workerCost.toLocaleString('de-DE');
+        elements.workerChance.textContent = Math.floor(workerChance) + '%';
+        
+        const judgeBaseCost = 2000000;
+        const judgeScaling = gameState.systems.amtsgericht.controlledJudges * 1000000;
+        const judgeCost = judgeBaseCost + judgeScaling;
+        
+        const judgeBaseChance = 50;
+        const judgeBonusChance = (gameState.systems.amtsgericht.controlledJudges * 1) + (gameState.systems.jugendamt.controlledWorkers * 0.1) + gameState.attributes.corruption - gameState.attributes.integrity;
+        const judgeChance = Math.min(85, judgeBaseChance + judgeBonusChance);
+        
+        elements.judgeCost.textContent = judgeCost.toLocaleString('de-DE');
+        elements.judgeChance.textContent = Math.floor(judgeChance) + '%';
+    }
+
+    function updateUI() {
+        elements.lostSouls.textContent = gameState.souls;
+        elements.soulKpi.textContent = gameState.souls;
+        elements.credits.textContent = gameState.attributes.credits.toLocaleString('de-DE');
+        elements.soulStatus.textContent = getSoulStatus();
+        
+        const pathPercent = (gameState.souls / 666) * 100;
+        elements.pathProgress.style.width = Math.min(100, pathPercent) + '%';
+        
+        elements.integrityProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.integrity)) + '%';
+        elements.shadowProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.shadow)) + '%';
+        elements.corruptionProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.corruption)) + '%';
+        elements.cunningProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.cunning)) + '%';
+        
+        elements.headerIntegrityVal.textContent = Math.floor(gameState.attributes.integrity) + '%';
+        elements.headerShadowVal.textContent = Math.floor(gameState.attributes.shadow) + '%';
+        elements.headerCorruptionVal.textContent = Math.floor(gameState.attributes.corruption) + '%';
+        elements.headerCunningVal.textContent = Math.floor(gameState.attributes.cunning) + '%';
+        
+        elements.victimsList.innerHTML = '';
+        gameState.victims.forEach(victim => {
+            const item = document.createElement('div');
+            item.className = 'victim-item';
+            item.textContent = `${victim.name} - ${victim.soldFor.join(', ')}`;
+            item.onclick = () => showVictimDetails(victim);
+            elements.victimsList.appendChild(item);
+        });
+        
+        elements.achievementsList.querySelectorAll('li').forEach(li => {
+            const achievementId = li.dataset.id;
+            if (gameState.achievements[achievementId]) {
+                li.classList.add('unlocked');
+            } else {
+                li.classList.remove('unlocked');
+            }
+        });
+        
+        elements.controlledWorkers.textContent = `${gameState.systems.jugendamt.controlledWorkers}/${gameState.systems.jugendamt.maxEmployees}`;
+        elements.controlledFamilies.textContent = `${gameState.systems.elternhaeuser.length}/666`;
+        elements.controlledHomes.textContent = `${gameState.systems.heim.controlledHomes}/${gameState.systems.heim.maxHomes}`;
+        elements.controlledJudges.textContent = `${gameState.systems.amtsgericht.controlledJudges}/${gameState.systems.amtsgericht.maxJudges}`;
+        
+        updateHallOfShame();
+        updateCostsAndChances();
+        
+        elements.casesList.innerHTML = '';
+        gameState.systems.cases.forEach(caseItem => {
+            const isLawsuit = caseItem.type === 'lawsuit';
+            const kindStatus = isLawsuit ? 'Abwehren der Klage sichert die Seele.' : 'Akten fälschen, um Seele zu sichern.';
+            const buttonText = isLawsuit ? 'Klage abwehren' : 'Akten fälschen';
+
+            const caseElement = document.createElement('div');
+            caseElement.className = 'case-item';
+            caseElement.innerHTML = `Fall #${caseItem.id} - Kind: ${caseItem.kindName} - Termin in ${caseItem.deadline} min<br>
+                <small>${kindStatus}</small>
+                <button onclick="manipulateCase(${caseItem.id})">${buttonText}</button>`;
+            elements.casesList.appendChild(caseElement);
+        });
+        
+        elements.casesSuccessCount.textContent = gameState.systems.jugendamt.casesSuccess;
+        elements.casesFailedCount.textContent = gameState.systems.jugendamt.casesFailed;
+        elements.casesTotalIncome.textContent = gameState.systems.jugendamt.totalIncome.toLocaleString('de-DE');
+        
+        const passiveIncomePerMinute = (gameState.systems.heim.controlledHomes * 1000 * 6);
+        elements.totalHeimIncome.textContent = gameState.systems.heim.totalIncome.toLocaleString('de-DE');
+        elements.heimIncomePerMinute.textContent = passiveIncomePerMinute.toLocaleString('de-DE');
+        
+        elements.familienContainer.innerHTML = '';
+        gameState.systems.elternhaeuser.forEach(familie => {
+            const familienKarte = document.createElement('div');
+            familienKarte.className = 'familien-karte';
+            familienKarte.innerHTML = `
+                <h3>Familie ${familie.name}</h3>
+                <p>Status: ${familie.status}</p>
+                <p>Kinder: ${familie.kinder.filter(k => k.seeleStatus !== 'verkauft' && k.seeleStatus !== 'verloren').length}</p>
+                <ul>
+                    ${familie.kinder.map(kind => {
+                        let buttonHtml;
+                        let soulText = 'Vorhanden';
+                        if (kind.seeleStatus === 'vorhanden') {
+                            const disabled = gameState.systems.jugendamt.controlledWorkers < 5;
+                            const title = disabled ? 'Mindestens 5 korrupte Jugendamts-Mitarbeiter nötig' : 'Kind in Obhut nehmen';
+                            buttonHtml = `<button onclick="inobhutnahme(${kind.id})" ${disabled ? 'disabled' : ''} title="${title}">Inobhutnahme</button>`;
+                        } else if (kind.seeleStatus === 'in_custody') {
+                            soulText = 'In Obhut';
+                            buttonHtml = `
+                                <div style="display: flex; gap: 5px;">
+                                    <button onclick="openSoulSaleModal(${kind.id})" title="Seele verkaufen (Endgültig nach Gerichtsentscheid)">Seele verkaufen</button>
+                                    <button onclick="useEvilAction(${kind.id})" title="Startet eine Evil-Aktion und bringt sofort Ressourcen">Evil Tat nutzen</button>
+                                    <button onclick="rueckfuehrung(${kind.id})" title="Gute Tat: Integrität steigern und Kind an Eltern zurückgeben">Rückführung</button>
+                                </div>
+                            `;
+                        } else {
+                            soulText = kind.seeleStatus === 'verkauft' ? 'VERKAUFT' : (kind.seeleStatus === 'verloren' ? 'VERLOREN' : 'Zurückgeführt');
+                            buttonHtml = `<button disabled>Aktion beendet</button>`;
+                        }
+
+                        return `<li>
+                            ${kind.name} - Seele: ${soulText}
+                            ${buttonHtml}
+                        </li>`;
+                    }).join('')}
+                </ul>
+            `;
+            elements.familienContainer.appendChild(familienKarte);
+        });
+    }
+
+    function refreshAll() {
+        updateUI();
+        updateCostsAndChances();
+    }
+
+    function showVictimDetails(victim) {
+        const details = `Verkauft für: ${victim.soldFor.join(', ')}<br>Seelenwert: +${victim.shadow} Schatten, +${victim.corruption} Verderbnis, +${victim.cunning} Hinterlistigkeit, -${Math.abs(victim.integrity)} Integrität.`;
+        showNotification(`📋 ${victim.name}<br>${details}`, 8000);
+    }
+
+    function showAllAchievements() {
+        let unlocked = '<b>--- Freigeschaltet ---</b><br>';
+        let locked = '<br><b>--- Gesperrt ---</b><br>';
+        let hasUnlocked = false;
+        let hasLocked = false;
+        
+        for (const key in gameState.achievements) {
+            const achievementText = elements.achievementsList.querySelector(`[data-id="${key}"] span`).textContent;
+            if (gameState.achievements[key]) {
+                unlocked += `✅ ${achievementText}<br>`;
+                hasUnlocked = true;
+            } else {
+                locked += `🔒 ${achievementText}<br>`;
+                hasLocked = true;
+            }
+        }
+        
+        let message = '';
+        if (hasUnlocked) message += unlocked;
+        if (hasLocked) message += locked;
+        
+        showNotification(`🏆 Errungenschaften<br>${message}`, 8000);
+    }
+
+    function showSection(sectionId) {
+        document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+        const section = document.getElementById(sectionId + '-section');
+        if (section) {
+            section.classList.add('active');
+        }
+    }
+
+    function infiltrateFamily() {
+        const cost = parseInt(elements.familyCost.textContent.replace(/\./g, ''));
+        const successChance = parseFloat(elements.familyChance.textContent);
+        
+        if (gameState.attributes.credits < cost) {
+            showNotification('❌ Nicht genug Credits für diese Aktion!');
+            return;
+        }
+        
+        if (gameState.systems.elternhaeuser.length >= 666) {
+            showNotification('⚠️ Alle Familien bereits unter Kontrolle!');
+            return;
+        }
+        
+        const success = Math.random() * 100 < successChance;
+        gameState.attributes.credits -= cost;
+        
+        if (success) {
+            const familyName = `Familie ${String.fromCharCode(65 + gameState.systems.elternhaeuser.length)}`;
+            const newFamily = {
+                id: Date.now(),
+                name: familyName,
+                status: 'Infiltriert',
+                kinder: [
+                    { id: Date.now() + 1, name: 'Kind 1', seeleStatus: 'vorhanden' },
+                    { id: Date.now() + 2, name: 'Kind 2', seeleStatus: 'vorhanden' }
+                ]
+            };
+            gameState.systems.elternhaeuser.push(newFamily);
+            gameState.systems.kinder.push(...newFamily.kinder);
+            gameState.attributes.shadow += 1;
+            gameState.logs.eventLog.push(`🏠 Familie ${familyName} infiltriert!`);
+            showNotification(`🏠 Familie ${familyName} infiltriert! +1 Schattenpunkt`);
+        } else {
+            gameState.attributes.integrity -= 5;
+            gameState.logs.eventLog.push(`❌ Infiltration scheiterte.`);
+            showNotification(`❌ Infiltration scheiterte! Integrität sank.`);
+        }
+        
+        refreshAll();
+    }
+
+    function takeoverHome() {
+        const cost = parseInt(elements.homeCost.textContent.replace(/\./g, ''));
+        const successChance = parseFloat(elements.homeChance.textContent);
+        
+        if (gameState.attributes.credits < cost) {
+            showNotification('❌ Nicht genug Credits für diese Aktion!');
+            return;
+        }
+        
+        if (gameState.systems.heim.controlledHomes >= gameState.systems.heim.maxHomes) {
+            showNotification('⚠️ Alle Heime bereits übernommen!');
+            return;
+        }
+        
+        const success = Math.random() * 100 < successChance;
+        gameState.attributes.credits -= cost;
+        
+        if (success) {
+            gameState.systems.heim.controlledHomes++;
+            gameState.attributes.shadow += 2;
+            gameState.attributes.corruption += 5;
+            gameState.logs.eventLog.push(`🏚️ Heim übernommen!`);
+            showNotification('🏚️ Heim übernommen! +2 Schattenpunkte');
+        } else {
+            gameState.logs.eventLog.push(`❌ Übernahme scheiterte. Ein Heim hat sich gewehrt.`);
+            showNotification(`❌ Übernahme scheiterte.`);
+        }
+        
+        refreshAll();
+    }
+    
+    function corruptWorker() {
+        const cost = parseInt(elements.workerCost.textContent.replace(/\./g, ''));
+        const successChance = parseFloat(elements.workerChance.textContent);
+        
+        if (gameState.attributes.credits < cost) {
+            showNotification('❌ Nicht genug Credits!');
+            return;
+        }
+        
+        if (gameState.systems.jugendamt.controlledWorkers >= gameState.systems.jugendamt.maxEmployees) {
+            showNotification('⚠️ Alle Mitarbeiter bereits unter Kontrolle!');
+            return;
+        }
+        
+        const success = Math.random() * 100 < successChance;
+        gameState.attributes.credits -= cost;
+        
+        if (success) {
+            gameState.systems.jugendamt.controlledWorkers += 1;
+            gameState.attributes.shadow += 3;
+            gameState.attributes.corruption += 2;
+            gameState.attributes.cunning += 1;
+            gameState.logs.eventLog.push(`💰 Mitarbeiter korrumpiert!`);
+            showNotification(`💰 Mitarbeiter korrumpiert! Kontrollierte Mitarbeiter: ${gameState.systems.jugendamt.controlledWorkers}/${gameState.systems.jugendamt.maxEmployees}`);
+        } else {
+            gameState.logs.eventLog.push(`❌ Versuch, Mitarbeiter zu korrumpieren, scheiterte.`);
+            showNotification('❌ Versuch scheiterte!');
+        }
+        
+        refreshAll();
+    }
+
+    function influenceJudge() {
+        const cost = parseInt(elements.judgeCost.textContent.replace(/\./g, ''));
+        const successChance = parseFloat(elements.judgeChance.textContent);
+        
+        if (gameState.attributes.credits < cost) {
+            showNotification('❌ Nicht genug Credits für diese Aktion!');
+            return;
+        }
+        
+        if (gameState.systems.amtsgericht.controlledJudges >= gameState.systems.amtsgericht.maxJudges) {
+            showNotification('⚠️ Alle Richter sind bereits bestochen!');
+            return;
+        }
+        
+        const success = Math.random() * 100 < successChance;
+        gameState.attributes.credits -= cost;
+        
+        if (success) {
+            gameState.systems.amtsgericht.controlledJudges++;
+            gameState.attributes.shadow += 3;
+            gameState.attributes.corruption += 10;
+            gameState.logs.eventLog.push(`⚖️ Richter beeinflusst!`);
+            showNotification('⚖️ Richter beeinflusst! +3 Schattenpunkte');
+        } else {
+            gameState.attributes.credits = Math.max(0, gameState.attributes.credits - 500000);
+            gameState.logs.eventLog.push(`❌ Bestechung scheiterte. Hohe Strafe!`);
+            showNotification(`❌ Bestechung scheiterte. Hohe Geldstrafe!`);
+        }
+        
+        refreshAll();
+    }
+
+    function doGoodDeed(action) {
+        let costShadow = 0;
+        let costCorruption = 0;
+        let gainIntegrity = 0;
+        let message = '';
+        
+        if (action === 'help') {
+            costShadow = 10;
+            costCorruption = 10;
+            gainIntegrity = 15;
+            message = '✅ Einer Familie unentgeltlich geholfen. Deine Integrität steigt.';
+        } else if (action === 'donate') {
+            costShadow = 20;
+            costCorruption = 10;
+            gainIntegrity = 20;
+            
+            if (gameState.attributes.credits < 500000) {
+                showNotification('❌ Nicht genug Credits für diese Spende!');
+                return;
+            }
+            
+            gameState.attributes.credits -= 500000;
+            message = '✅ 500.000 Credits gespendet. Deine Integrität steigt merklich.';
+        } else if (action === 'inform') {
+            costShadow = 50;
+            costCorruption = 50;
+            gainIntegrity = 50;
+            message = '✅ Anonymen Hinweis gegeben. Deine Seele fühlt sich leichter an.';
+        }
+        
+        if (gameState.attributes.shadow < costShadow || gameState.attributes.corruption < costCorruption) {
+            showNotification('❌ Nicht genug Schatten oder Verderbnis, um Gutes zu tun!');
+            return;
+        }
+        
+        gameState.attributes.shadow = Math.max(0, gameState.attributes.shadow - costShadow);
+        gameState.attributes.corruption = Math.max(0, gameState.attributes.corruption - costCorruption);
+        gameState.attributes.integrity = Math.min(100, gameState.attributes.integrity + gainIntegrity);
+        
+        showNotification(message);
+        gameState.logs.eventLog.push(`😇 Gutes getan: ${action}`);
+        refreshAll();
+    }
+
+    function generateLawsuit(kind) {
+        const newCase = {
+            id: Date.now() + 1000,
+            kindId: kind.id,
+            kindName: kind.name,
+            deadline: 10 + Math.floor(Math.random() * 20),
+            type: 'lawsuit'
+        };
+        
+        if (!gameState.systems.cases.some(c => c.kindId === kind.id)) {
+            gameState.systems.cases.push(newCase);
+            gameState.logs.eventLog.push(`🚨 Klage von Eltern für ${kind.name} (Fall #${newCase.id}) generiert.`);
+            showNotification(`🚨 Klage von Eltern für ${kind.name} (Fall #${newCase.id}) generiert!`, 5000);
+            return true;
+        }
+        return false;
+    }
+
+    function manipulateCase(id) {
+        if (gameState.systems.amtsgericht.controlledJudges === 0) {
+            showNotification('❌ Nicht möglich. Sie müssen zuerst Richter bestechen, um Akten fälschen/Klagen abwehren zu können!');
+            return;
+        }
+        
+        const caseToManipulate = gameState.systems.cases.find(c => c.id === id);
+        if (!caseToManipulate) {
+            showNotification('❌ Fall nicht gefunden!');
+            return;
+        }
+
+        const kind = gameState.systems.kinder.find(k => k.id === caseToManipulate.kindId);
+        if (!kind || kind.seeleStatus === 'verkauft') {
+            showNotification('❌ Die Seele dieses Kindes ist bereits verkauft!');
+            return;
+        }
+        
+        // ANPASSUNG FÜR 75% ERFOLGSCHANCE: Base Chance erhöht und Richter-Einfluss verstärkt
+        const successChance = Math.min(100, 50 + (gameState.systems.amtsgericht.controlledJudges * 3) + (gameState.attributes.cunning * 0.5) + (gameState.attributes.shadow * 0.25) + (gameState.attributes.corruption * 0.25));
+        
+        if (Math.random() * 100 < successChance) {
+            let valuesGained = {};
+            let soldFor = [];
+            let actionText = '';
+
+            if (caseToManipulate.type === 'lawsuit') {
+                valuesGained = {
+                    credits: 500000,
+                    shadow: 5 + Math.floor(Math.random() * 20),
+                    corruption: 5 + Math.floor(Math.random() * 10),
+                    cunning: 5 + Math.floor(Math.random() * 5),
+                    integrity: -(5 + Math.floor(Math.random() * 5))
+                };
+                soldFor = ['Klage abgewehrt', `+${valuesGained.credits.toLocaleString('de-DE')} Credits`];
+                actionText = `Klage abgewehrt: "${kind.name}" gesichert.`;
+                showNotification(`✅ Klage von Eltern erfolgreich abgewehrt! ${kind.name} bleibt in Obhut.`);
+            } else {
+                valuesGained = {
+                    credits: 1000000,
+                    shadow: 10 + Math.floor(Math.random() * 40),
+                    corruption: 10 + Math.floor(Math.random() * 20),
+                    cunning: 5 + Math.floor(Math.random() * 10),
+                    integrity: -(10 + Math.floor(Math.random() * 20))
+                };
+                soldFor = [
+                    `+${valuesGained.credits.toLocaleString('de-DE')} Credits`,
+                    `+${valuesGained.shadow} Schatten`,
+                    `+${valuesGained.corruption} Verderbnis`,
+                    `+${valuesGained.cunning} Hinterlistigkeit`,
+                    `-${Math.abs(valuesGained.integrity)} Integrität`
+                ];
+                actionText = `Seelenverkauf: "${kind.name}" für ${soldFor.join(', ')}`;
+                
+                kind.seeleStatus = 'verkauft';
+                const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
+                if (custodyIndex > -1) {
+                    gameState.systems.kinderInObhut.splice(custodyIndex, 1);
+                }
+                gameState.souls++;
+                showNotification(`✅ Fall #${id} erfolgreich manipuliert und Seele von ${kind.name} erlangt!`);
+            }
+            
+            gameState.attributes.shadow = Math.min(100, gameState.attributes.shadow + (valuesGained.shadow || 0));
+            gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + (valuesGained.corruption || 0));
+            gameState.attributes.cunning = Math.min(100, gameState.attributes.cunning + (valuesGained.cunning || 0));
+            gameState.attributes.integrity = Math.max(0, gameState.attributes.integrity + (valuesGained.integrity || 0));
+            gameState.attributes.credits += (valuesGained.credits || 0);
+            
+            gameState.systems.jugendamt.casesSuccess++;
+            gameState.systems.jugendamt.totalIncome += (valuesGained.credits || 0);
+
+            if (gameState.victims.length >= 5) {
+                gameState.victims.pop();
+            }
+            gameState.victims.unshift({ name: kind.name, soldFor: soldFor, ...valuesGained });
+            
+            const newAction = document.createElement('li');
+            newAction.textContent = actionText;
+            elements.recentActions.insertBefore(newAction, elements.recentActions.firstChild);
+            
+            if (elements.recentActions.children.length > 5) {
+                elements.recentActions.removeChild(elements.recentActions.lastChild);
+            }
+            
+            if (gameState.souls >= 1) {
+                gameState.achievements['first-soul'] = true;
+            }
+            
+            if (gameState.souls >= 10 && !gameState.achievements['ten-souls-night']) {
+                gameState.achievements['ten-souls-night'] = true;
+            }
+            
+            gameState.logs.eventLog.push(actionText);
+        } else {
+            gameState.systems.jugendamt.casesFailed++;
+            
+            const failureType = Math.random();
+            let failureMessage = '';
+            
+            if (failureType < 0.33) {
+                const fineAmount = Math.floor(Math.random() * 2000000) + 500000;
+                gameState.attributes.credits = Math.max(0, gameState.attributes.credits - fineAmount);
+                failureMessage = `❌ Die Manipulation wurde entdeckt. Eine hohe Geldstrafe von ${fineAmount.toLocaleString('de-DE')} Credits wurde verhängt.`;
+                gameState.logs.eventLog.push(`Anklage und Geldstrafe. Fall #${id}.`);
+            } else if (failureType < 0.66) {
+                // ANPASSUNG FÜR GERINGEREN NETZWERK-VERLUST
+                const workersLost = Math.floor(Math.random() * 5) + 1; // Reduziert von *10
+                gameState.systems.jugendamt.controlledWorkers = Math.max(0, gameState.systems.jugendamt.controlledWorkers - workersLost);
+                failureMessage = `❌ Dein Netzwerk im Jugendamt wurde aufgedeckt. ${workersLost} Mitarbeiter sind nicht mehr unter deiner Kontrolle.`;
+                gameState.logs.eventLog.push(`Netzwerk-Verlust. Fall #${id}.`);
+            } else {
+                gameState.attributes.integrity = Math.max(0, gameState.attributes.integrity - (Math.floor(Math.random() * 30) + 20));
+                failureMessage = `❌ Dein Gewissen hat dich bei Fall #${id} geplagt. Deine Integrität wurde stark geschädigt.`;
+                gameState.logs.eventLog.push(`Gewissen schlägt zurück. Fall #${id}.`);
+            }
+            
+            if (caseToManipulate.type === 'lawsuit') {
+                const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
+                if (custodyIndex > -1) {
+                    gameState.systems.kinderInObhut.splice(custodyIndex, 1);
+                }
+                kind.seeleStatus = 'verloren';
+                failureMessage += ` Kind ${kind.name} wurde entzogen.`;
+            }
+            
+            showNotification(failureMessage);
+        }
+        
+        const caseIndex = gameState.systems.cases.findIndex(c => c.id === id);
+        if (caseIndex !== -1) {
+            gameState.systems.cases.splice(caseIndex, 1);
+        }
+        
+        refreshAll();
+    }
+
+    function generateCaseFromInfiltratedFamily() {
+        const availableSouls = gameState.systems.kinder.filter(kind => kind.seeleStatus === 'vorhanden');
+        
+        if (availableSouls.length === 0) {
+            showNotification('❌ Keine verfügbaren Seelen, um einen neuen Fall zu generieren!');
+            return;
+        }
+
+        const randomKind = availableSouls[Math.floor(Math.random() * availableSouls.length)];
+        
+        const newCase = {
+            id: Date.now(),
+            kindId: randomKind.id,
+            kindName: randomKind.name,
+            deadline: 30 + Math.floor(Math.random() * 60),
+            type: 'manipulate'
+        };
+        
+        gameState.systems.cases.push(newCase);
+        gameState.logs.eventLog.push(`📋 Neuer Fall #${newCase.id} für ${randomKind.name} generiert.`);
+        showNotification(`📋 Neuer Fall #${newCase.id} für ${randomKind.name} generiert.`);
+        
+        refreshAll();
+    }
+    
+    function inobhutnahme(kindId) {
+        const kind = gameState.systems.kinder.find(k => k.id == kindId);
+        if (!kind || kind.seeleStatus !== 'vorhanden') {
+            showNotification('❌ Kind nicht gefunden oder Seele nicht vorhanden.');
+            return;
+        }
+        
+        if (gameState.systems.jugendamt.controlledWorkers < 5) {
+            showNotification('❌ Mindestens 5 korrupte Jugendamts-Mitarbeiter nötig für Inobhutnahme.');
+            return;
+        }
+
+        gameState.systems.kinderInObhut.push(kind.id);
+        kind.seeleStatus = 'in_custody';
+        
+        showNotification(`✅ ${kind.name} in Obhut genommen!`);
+        gameState.logs.eventLog.push(`Kinderklau: ${kind.name} in Obhut genommen.`);
+        refreshAll();
+    }
+    
+    function rueckfuehrung(kindId) {
+        const kind = gameState.systems.kinder.find(k => k.id == kindId);
+        if (!kind || kind.seeleStatus !== 'in_custody') return;
+
+        const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
+        if (custodyIndex > -1) {
+            gameState.systems.kinderInObhut.splice(custodyIndex, 1);
+        }
+        
+        kind.seeleStatus = 'zurueckgefuehrt';
+
+        const integrityGain = 15 + Math.floor(Math.random() * 10);
+        const shadowLoss = 10;
+        const corruptionLoss = 10;
+
+        gameState.attributes.integrity = Math.min(100, gameState.attributes.integrity + integrityGain);
+        gameState.attributes.shadow = Math.max(0, gameState.attributes.shadow - shadowLoss);
+        gameState.attributes.corruption = Math.max(0, gameState.attributes.corruption - corruptionLoss);
+
+        showNotification(`😇 ${kind.name} wurde zurückgeführt. +${integrityGain} Integrität, -${shadowLoss} Schatten.`);
+        gameState.logs.eventLog.push(`Rückführung: ${kind.name} an Eltern zurückgegeben.`);
+        refreshAll();
+    }
+
+    function useEvilAction(kindId) {
+        const kind = gameState.systems.kinder.find(k => k.id == kindId);
+        if (!kind || kind.seeleStatus !== 'in_custody') return;
+
+        const creditsGain = 50000 + Math.floor(Math.random() * 200000);
+        const shadowGain = 5 + Math.floor(Math.random() * 5);
+        const corruptionGain = 5 + Math.floor(Math.random() * 5);
+        const integrityLoss = 5;
+
+        gameState.attributes.credits += creditsGain;
+        gameState.attributes.shadow = Math.min(100, gameState.attributes.shadow + shadowGain);
+        gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + corruptionGain);
+        gameState.attributes.integrity = Math.max(0, gameState.attributes.integrity - integrityLoss);
+
+        if (Math.random() < 0.2) {
+            generateLawsuit(kind);
+        }
+
+        showNotification(`😈 Evil Tat an ${kind.name} genutzt. +${creditsGain.toLocaleString('de-DE')} Credits, +${shadowGain} Schatten.`);
+        gameState.logs.eventLog.push(`Evil Tat genutzt: ${kind.name} für schnellen Gewinn.`);
+        refreshAll();
+    }
+
+    function openSoulSaleModal(kindId) {
+        const kind = gameState.systems.kinder.find(k => k.id == kindId);
+        if (!kind || kind.seeleStatus !== 'in_custody') {
+             showNotification('❌ Kind ist nicht in Obhut und kann nicht verkauft werden.');
+             return;
+        }
+        
+        gameState.aktuellesKindFuerVerkauf = kind;
+        elements.modalKindName.textContent = `Wähle eine Ressource für den Verkauf von ${kind.name}:`;
+        elements.seelenverkaufModal.style.display = 'flex';
+    }
+    
+    function verkaufeSeeleFuer(ressource) {
+        if (!gameState.aktuellesKindFuerVerkauf) {
+            showNotification('❌ Kein Kind ausgewählt.');
+            schliesseModal();
+            return;
+        }
+        
+        const kind = gameState.aktuellesKindFuerVerkauf;
+        
+        let soldForText = '';
+        let creditsGain = 0;
+        let shadowGain = 0;
+        let corruptionGain = 0;
+        
+        if (ressource === 'credits') {
+            creditsGain = 500000;
+            soldForText = '500.000 Credits';
+        } else if (ressource === 'schatten') {
+            shadowGain = 10;
+            soldForText = '10 Schattenpunkte';
+        } else if (ressource === 'verderbnis') {
+            corruptionGain = 15;
+            soldForText = '15 Verderbnispunkte';
+        }
+
+        gameState.souls++;
+        gameState.attributes.credits += creditsGain;
+        gameState.attributes.shadow = Math.min(100, gameState.attributes.shadow + shadowGain);
+        gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + corruptionGain);
+        
+        kind.seeleStatus = 'verkauft';
+        
+        const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
+        if (custodyIndex > -1) {
+            gameState.systems.kinderInObhut.splice(custodyIndex, 1);
+        }
+
+        showNotification(`✅ Seele von ${kind.name} erfolgreich für ${soldForText} verkauft!`);
+        gameState.logs.eventLog.push(`Seelenverkauf: "${kind.name}" für ${soldForText}`);
+        
+        schliesseModal();
+        refreshAll();
+    }
+
+    function schliesseModal() {
+        elements.seelenverkaufModal.style.display = 'none';
+        gameState.aktuellesKindFuerVerkauf = null;
+    }
+
+    function updatePassiveIncome() {
+        const income = gameState.systems.heim.controlledHomes * 1000;
+        if (income > 0) {
+            gameState.attributes.credits += income;
+            gameState.systems.heim.totalIncome += income;
+            showNotification(`💰 Passive Einnahmen: +${income.toLocaleString('de-DE')} Credits aus ${gameState.systems.heim.controlledHomes} Heimen.`, 2000);
+        }
+        refreshAll();
+    }
+    
+    function updateCustodySystem() {
+        if (gameState.systems.kinderInObhut.length > 0 && Math.random() < 0.2) {
+            const randomKindId = gameState.systems.kinderInObhut[Math.floor(Math.random() * gameState.systems.kinderInObhut.length)];
+            const kind = gameState.systems.kinder.find(k => k.id === randomKindId);
+            
+            if (kind) {
+                generateLawsuit(kind);
+            }
+        }
+        refreshAll();
+    }
+
+    function runDarkEvents() {
+        // 1. General Evil Action (for controlled homes)
+        const heimChance = 0.05 * gameState.systems.heim.controlledHomes;
+        if (gameState.systems.heim.controlledHomes > 0 && Math.random() < heimChance) {
+            const creditsGain = 10000 + Math.floor(Math.random() * 50000);
+            const corruptionGain = 2;
+            
+            gameState.attributes.credits += creditsGain;
+            gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + corruptionGain);
+            
+            gameState.logs.eventLog.push(`😈 Zufällige Böse Tat im Heim: +${creditsGain.toLocaleString('de-DE')} Credits.`);
+            showNotification(`😈 Zufällige Böse Tat: +${creditsGain.toLocaleString('de-DE')} Credits.`);
+        }
+
+        // 2. Kidnapping/Lost Child Event (for controlled families)
+        const familyChance = 0.01 * gameState.systems.elternhaeuser.length;
+        if (gameState.systems.elternhaeuser.length > 0 && Math.random() < familyChance) {
+            const availableSouls = gameState.systems.kinder.filter(kind => kind.seeleStatus === 'vorhanden');
+            if (availableSouls.length > 0) {
+                const randomKind = availableSouls[Math.floor(Math.random() * availableSouls.length)];
+                
+                gameState.systems.kinderInObhut.push(randomKind.id);
+                randomKind.seeleStatus = 'in_custody';
+                
+                gameState.logs.eventLog.push(`🚨 Zufälliges böses Ereignis: ${randomKind.name} wurde automatisch in Obhut genommen.`);
+                showNotification(`🚨 Zufälliges böses Ereignis: ${randomKind.name} wurde "in Sicherheit" gebracht! (In Obhut)`);
+            }
+        }
+        
+        refreshAll();
+    }
+
+    function deductMaintenanceCosts() {
+        const workerCost = gameState.systems.jugendamt.controlledWorkers * 500;
+        const homeCost = gameState.systems.heim.controlledHomes * 2000;
+        const judgeCost = gameState.systems.amtsgericht.controlledJudges * 5000;
+        const totalCost = workerCost + homeCost + judgeCost;
+        
+        if (totalCost > 0) {
+            gameState.attributes.credits -= totalCost;
+            gameState.logs.eventLog.push(`💸 Dauerkosten: ${totalCost.toLocaleString('de-DE')} Credits für Netzwerkunterhalt.`);
+        }
+        
+        refreshAll();
+    }
+
+    function updateCaseDeadlines() {
+        gameState.systems.cases.forEach(caseItem => {
+            caseItem.deadline--;
+        });
+        
+        const overdueCases = gameState.systems.cases.filter(caseItem => caseItem.deadline <= 0);
+        overdueCases.forEach(caseItem => {
+            const fineAmount = Math.floor(Math.random() * 1000000) + 200000;
+            gameState.attributes.credits -= fineAmount;
+            gameState.attributes.integrity -= 10;
+            gameState.systems.jugendamt.casesFailed++;
+            
+            gameState.logs.eventLog.push(`🚨 Fall #${caseItem.id} wurde verpasst. Strafe: ${fineAmount.toLocaleString('de-DE')} Credits.`);
+            showNotification(`🚨 Fall #${caseItem.id} wurde verpasst! -${fineAmount.toLocaleString('de-DE')} Credits.`);
+            
+            if (caseItem.type === 'lawsuit') {
+                const kind = gameState.systems.kinder.find(k => k.id === caseItem.kindId);
+                if (kind) {
+                     const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
+                     if (custodyIndex > -1) {
+                         gameState.systems.kinderInObhut.splice(custodyIndex, 1);
+                     }
+                     kind.seeleStatus = 'verloren';
+                     gameState.logs.eventLog.push(`🚨 Kind ${kind.name} wurde wegen verpasster Klage entzogen.`);
+                }
+            }
+        });
+        
+        gameState.systems.cases = gameState.systems.cases.filter(caseItem => caseItem.deadline > 0);
+        refreshAll();
+    }
+
+    let konamiCode = [];
+    const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+    
+    document.addEventListener('keydown', (e) => {
+        konamiCode.push(e.keyCode);
+        if (konamiCode.length > konami.length) {
+            konamiCode.shift();
+        }
+        
+        if (konamiCode.join(',') === konami.join(',')) {
+            showNotification('🎮 CHEAT AKTIVIERT!<br>+666 Schattenpunkte<br>Integritätsverlust: Komplett', 10000);
+            gameState.attributes.shadow = 100;
+            gameState.attributes.integrity = 0;
+            gameState.attributes.corruption = 100;
+            gameState.attributes.credits += 1000000000;
+            refreshAll();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                
+                this.classList.add('active');
+                const section = this.dataset.section;
+                showSection(section);
+                showNotification(`📋 ${this.textContent.trim()} Modul geladen...`);
+            });
+        });
+        
+        initializeStartingNetwork();
+        updateTime();
+        
+        setInterval(updateTime, 1000);
+        setInterval(updatePassiveIncome, 10000);
+        setInterval(updateCustodySystem, 10000); 
+        setInterval(runDarkEvents, 15000); 
+        setInterval(deductMaintenanceCosts, 60000);
+        setInterval(updateCaseDeadlines, 60000);
+        
+        refreshAll();
+    });
+</script>
