@@ -1,0 +1,62 @@
+/* === Komponenten & Sektionen === */
+.metrics-bar {width:100%;margin-top:15px;display:flex;justify-content:space-between;padding:10px;background-color:#0a0a0a;border:1px solid #333;}
+.metric-item {display:flex;flex-direction:column;align-items:center;font-size:0.9em;}
+.metric-label {color:#aaa;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;}
+.metric-value {color:#e0e0e0;font-weight:bold;font-size:1.1em;}
+header .status {margin-top:10px;display:flex;gap:30px;font-size:0.9em;}
+
+.card {background-color:#111;padding:20px;border:1px solid #333;border-radius:8px;}
+.card h2 {color:#ff4444;font-size:1.5em;margin-top:0;border-bottom:1px solid #444;padding-bottom:10px;margin-bottom:15px;}
+
+.progress-bar {background-color:#222;border-radius:6px;height:15px;margin:8px 0;overflow:hidden;border:1px solid #444;}
+.progress {height:100%;background-color:#ff4444;transition:width 0.5s ease;}
+
+button {margin-top:15px;padding:10px 20px;background-color:#8b0000;color:#fff;border:none;cursor:pointer;transition:0.3s;}
+button:hover {background-color:#ff4444;}
+button:disabled {background-color:#444;cursor:not-allowed;}
+
+ul.list-style-none {list-style:none;padding:0;}
+ul.list-style-none li {padding:5px 0;}
+
+.notification {position:fixed;top:20px;right:20px;background:#111;border:2px solid #ff4444;padding:15px 20px;border-radius:8px;transform:translateX(400px);transition:transform 0.4s ease-out;max-width:350px;z-index:1000;display:flex;justify-content:space-between;}
+.notification.show {transform:translateX(0);}
+.notification .close-btn {cursor:pointer;font-weight:bold;padding-left:10px;}
+
+.victims-list {max-height:250px;overflow-y:auto;background:#0a0a0a;border:1px solid #444;padding:15px;margin-top:10px;}
+.victim-item {padding:8px 0;border-bottom:1px solid #333;cursor:pointer;transition:color 0.3s;}
+.victim-item:hover {color:#ff4444;}
+
+input, select {background:#222;color:#e0e0e0;border:1px solid #666;padding:10px;margin:8px 0;width:100%;box-sizing:border-box;}
+
+.achievement-list li {color:#666;margin-bottom:8px;}
+.achievement-list li.unlocked {color:#ff4444;}
+
+.section-content {display:none;width:100%;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.section-content.active {display:grid;}
+
+.case-item {padding:10px;margin:8px 0;background:#2a2a2a;border-left:4px solid #8b0000;display:flex;flex-direction:column;gap:10px;}
+.case-item button {margin-top:0;padding:6px 12px;font-size:0.8em;}
+
+#hall-of-shame-section .card {grid-column:1 / -1;}
+#hall-of-shame-content {display:flex;gap:30px;flex-wrap:wrap;}
+#hall-of-shame-stats {flex:1;min-width:250px;}
+#hall-of-shame-log {flex:2;min-width:350px;max-height:450px;overflow-y:auto;}
+
+.log-entry {background-color:#1a1a1a;border-left:3px solid #444;padding:10px;margin-bottom:8px;}
+
+.avatar-placeholder {width:120px;height:120px;background-color:#333;border:2px solid #666;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5em;color:#888;margin-bottom:15px;}
+
+.good-deed-card {background-color:#111;padding:20px;border:1px solid #008b00;border-radius:8px;}
+.good-deed-card h2 {color:#44ff44;border-bottom:1px solid #333;}
+.good-deed-card button {background-color:#008b00;}
+.good-deed-card button:hover {background-color:#44ff44;}
+
+.path-choice-card button {display:block;width:100%;margin-bottom:10px;}
+
+.familien-container {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.familien-karte {background:#1e1e1e;border:1px solid #444;padding:15px;border-radius:8px;}
+.familien-karte h3 {margin-top:0;color:#ff4444;}
+
+.modal {display:none;position:fixed;z-index:1001;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.8);justify-content:center;align-items:center;}
+.modal-content {background-color:#111;padding:30px;border:2px solid #ff4444;border-radius:10px;text-align:center;max-width:400px;width:90%;box-shadow:0 0 20px rgba(255,68,68,0.4);}
+.modal-buttons button {margin:10px;padding:12px 25px;}
