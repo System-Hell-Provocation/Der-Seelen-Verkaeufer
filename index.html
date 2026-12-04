@@ -1,539 +1,36 @@
 <!DOCTYPE html>
-<!--  Mobile version, FAKE Content ;)-->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Der Seelen Verkäufer | Dashboard</title>
-<style>
-/* === BASIS STYLES === */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #1a1a1a;
-    color: #e0e0e0;
-    user-select: none;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    line-height: 1.5;
-}
-
-/* === HEADER === */
-header {
-    background-color: #0d0d0d;
-    padding: 15px 20px;
-    border-bottom: 2px solid #ff4444;
-}
-
-header h1 {
-    color: #ff4444;
-    font-size: clamp(1.5em, 5vw, 2.2em);
-    margin-bottom: 5px;
-}
-
-header small {
-    color: #ff8888;
-    font-size: 0.9em;
-}
-
-.metrics-bar {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 15px 0 10px 0;
-    padding: 12px;
-    background-color: #0a0a0a;
-    border: 1px solid #333;
-    border-radius: 8px;
-}
-
-@media (min-width: 480px) {
-    .metrics-bar {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
-.metric-item {
-    text-align: center;
-}
-
-.metric-label {
-    color: #aaa;
-    font-size: 0.75em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-}
-
-.metric-value {
-    color: #e0e0e0;
-    font-weight: bold;
-    font-size: 1em;
-}
-
-.status {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    font-size: 0.8em;
-}
-
-@media (min-width: 480px) {
-    .status {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
-/* === LAYOUT === */
-.container {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-}
-
-@media (min-width: 768px) {
-    .container {
-        flex-direction: row;
-    }
-}
-
-/* === NAVIGATION === */
-nav {
-    background-color: #111;
-    padding: 15px;
-    border-bottom: 2px solid #ff4444;
-    order: 2;
-}
-
-@media (min-width: 768px) {
-    nav {
-        width: 250px;
-        min-width: 250px;
-        border-bottom: none;
-        border-right: 2px solid #ff4444;
-        order: 1;
-    }
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-@media (min-width: 768px) {
-    nav ul {
-        flex-direction: column;
-        gap: 5px;
-    }
-}
-
-nav li {
-    padding: 12px 15px;
-    background-color: #222;
-    border-left: 5px solid #8b0000;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    flex: 1;
-    min-width: 140px;
-    text-align: center;
-    font-size: 0.9em;
-    border-radius: 4px;
-}
-
-@media (min-width: 768px) {
-    nav li {
-        text-align: left;
-        min-width: auto;
-        border-radius: 0;
-    }
-}
-
-nav li:hover, nav li.active {
-    background-color: #333;
-    border-left-color: #ff4444;
-    transform: translateX(2px);
-}
-
-/* === MAIN CONTENT === */
-main {
-    flex: 1;
-    padding: 20px 15px;
-    overflow-y: auto;
-    order: 1;
-}
-
-@media (min-width: 768px) {
-    main {
-        order: 2;
-        padding: 25px;
-    }
-}
-
-.section-content {
-    display: none;
-    grid-template-columns: 1fr;
-    gap: 20px;
-}
-
-.section-content.active {
-    display: grid;
-}
-
-@media (min-width: 768px) {
-    .section-content {
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 25px;
-    }
-}
-
-/* === CARDS === */
-.card {
-    background-color: #111;
-    padding: 20px;
-    border: 1px solid #333;
-    border-radius: 10px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 68, 68, 0.1);
-}
-
-.card h2 {
-    color: #ff4444;
-    font-size: 1.4em;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #444;
-}
-
-@media (min-width: 768px) {
-    .card h2 {
-        font-size: 1.6em;
-    }
-}
-
-/* === PROGRESS BARS === */
-.progress-bar {
-    background-color: #222;
-    border-radius: 8px;
-    height: 16px;
-    margin: 10px 0;
-    overflow: hidden;
-    border: 1px solid #444;
-}
-
-.progress {
-    height: 100%;
-    background: linear-gradient(90deg, #ff4444, #ff6b6b);
-    transition: width 0.5s ease;
-}
-
-/* === BUTTONS === */
-button {
-    padding: 12px 20px;
-    background: linear-gradient(135deg, #8b0000, #a52a2a);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-weight: bold;
-    width: 100%;
-    margin-top: 10px;
-    font-size: 0.95em;
-}
-
-@media (min-width: 480px) {
-    button {
-        width: auto;
-        min-width: 160px;
-    }
-}
-
-button:hover {
-    background: linear-gradient(135deg, #ff4444, #ff6b6b);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
-}
-
-button:disabled {
-    background: #444;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-}
-
-/* === FAMILIEN STYLES === */
-.familien-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-}
-
-@media (min-width: 768px) {
-    .familien-container {
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-}
-
-.familien-karte {
-    background: #1a1a1a;
-    border: 1px solid #444;
-    border-left: 5px solid #ff4444;
-    padding: 18px;
-    border-radius: 8px;
-}
-
-.familien-karte h3 {
-    color: #ff4444;
-    margin-bottom: 10px;
-    font-size: 1.2em;
-}
-
-.familien-karte ul {
-    list-style: none;
-    margin-top: 10px;
-}
-
-.familien-karte li {
-    padding: 10px 0;
-    border-bottom: 1px dashed #333;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-@media (min-width: 480px) {
-    .familien-karte li {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
-}
-
-.familien-karte button {
-    margin: 2px;
-    padding: 8px 12px;
-    font-size: 0.85em;
-    min-width: 120px;
-}
-
-/* === MODAL === */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.9);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.modal-content {
-    background: #111;
-    padding: 25px;
-    border: 2px solid #ff4444;
-    border-radius: 12px;
-    max-width: 500px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(255, 68, 68, 0.2);
-}
-
-.modal-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-@media (min-width: 480px) {
-    .modal-buttons {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-}
-
-.modal-buttons button {
-    margin: 0;
-    flex: 1;
-    min-width: 140px;
-}
-
-/* === NOTIFICATION === */
-.notification {
-    position: fixed;
-    top: 20px;
-    right: 15px;
-    background: #111;
-    border: 2px solid #ff4444;
-    padding: 15px 20px;
-    border-radius: 8px;
-    transform: translateX(400px);
-    transition: transform 0.4s ease;
-    max-width: calc(100vw - 30px);
-    width: 350px;
-    z-index: 1001;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
-}
-
-.notification.show {
-    transform: translateX(0);
-}
-
-.notification .close-btn {
-    cursor: pointer;
-    font-weight: bold;
-    margin-left: 10px;
-    flex-shrink: 0;
-}
-
-/* === FOOTER === */
-footer {
-    background-color: #0d0d0d;
-    color: #888;
-    padding: 15px 20px;
-    border-top: 2px solid #ff4444;
-    font-size: 0.8em;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-}
-
-@media (min-width: 768px) {
-    footer {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-    }
-}
-
-/* === SPECIAL CARDS === */
-.path-choice-card button {
-    text-align: left;
-    padding: 15px;
-    margin-bottom: 10px;
-    background: linear-gradient(135deg, #2d2d2d, #444);
-    border-left: 4px solid #8b0000;
-}
-
-.path-choice-card button:hover {
-    background: linear-gradient(135deg, #444, #555);
-    border-left-color: #ff4444;
-}
-
-.good-deed-card {
-    border-color: #008b00;
-}
-
-.good-deed-card h2 {
-    color: #44ff44;
-}
-
-.good-deed-card button {
-    background: linear-gradient(135deg, #008b00, #00aa00);
-}
-
-.good-deed-card button:hover {
-    background: linear-gradient(135deg, #44ff44, #66ff66);
-}
-
-/* === LISTS === */
-.victims-list {
-    max-height: 250px;
-    overflow-y: auto;
-    background: #0a0a0a;
-    border: 1px solid #444;
-    padding: 15px;
-    margin-top: 10px;
-    border-radius: 6px;
-}
-
-.victim-item {
-    padding: 10px 0;
-    border-bottom: 1px solid #333;
-    cursor: pointer;
-    transition: color 0.3s ease;
-}
-
-.victim-item:hover {
-    color: #ff4444;
-}
-
-.achievement-list li {
-    padding: 8px 0;
-    color: #666;
-    transition: color 0.3s ease;
-}
-
-.achievement-list li.unlocked {
-    color: #ff4444;
-}
-
-/* === UTILITY === */
-.full-width {
-    grid-column: 1 / -1;
-}
-
-.text-center {
-    text-align: center;
-}
-
-.hidden-mobile {
-    display: none;
-}
-
-@media (min-width: 768px) {
-    .hidden-mobile {
-        display: block;
-    }
-}
-
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: #1a1a1a;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #ff4444;
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #ff6b6b;
-}
-</style>
+<title>Der Seelen Verkäufer | SHP ASD-Simulation</title>
+<link rel="stylesheet" href="asd.css">
 </head>
 <body>
+
 <header>
-    <h1>DER SEELEN VERKÄUFER</h1>
-    <small>Crafted by SHP | System Hölle & Provokation</small>
+    <div class="header-top">
+        <div>
+            <h1>DER SEELEN VERKÄUFER</h1>
+            <small>Crafted by SHP | System Hölle &amp; Provokation — Erste Jugendamt (ASD) Micro-Simulation</small>
+        </div>
+        <div class="header-controls">
+            <button class="mini-btn" id="bailout-btn" data-bnd-immune="true" onclick="claimTaxpayerBailout()" title="Aus dem 76-Mrd.-Steuertopf nachschießen — kein deutsches Amt geht jemals pleite!">
+                💸 Steuergeld-Abruf (+300k €)
+            </button>
+            <button class="mini-btn bnd-clear-btn" data-bnd-immune="true" onclick="fileFormA38()" title="Kostenlos alle BND-Button-Sperren aufheben (kostet nur Nerven & 2% Integrität)">
+                📝 Formular A38 (Sperre 0 € lösen)
+            </button>
+            <button class="mini-btn" data-bnd-immune="true" onclick="resetGameConfirm()" title="Spielstand komplett zurücksetzen">
+                ↺ Reset
+            </button>
+        </div>
+    </div>
+
     <div class="metrics-bar">
         <div class="metric-item">
-            <div class="metric-label">Integrität</div>
-            <div class="metric-value" id="header-integrity-val">45%</div>
+            <div class="metric-label">Integrität (Fassade)</div>
+            <div class="metric-value" id="header-integrity-val">50%</div>
         </div>
         <div class="metric-item">
             <div class="metric-label">Schatten</div>
@@ -547,243 +44,404 @@ footer {
             <div class="metric-label">Hinterlist</div>
             <div class="metric-value" id="header-cunning-val">20%</div>
         </div>
+        <div class="metric-item">
+            <div class="metric-label">Doppelmoral (BND ab 3 Seelen)</div>
+            <div class="metric-value warn" id="header-doppelmoral-val">0%</div>
+        </div>
     </div>
+
     <div class="status">
-        <span>Dunkelheit: <span id="darkness">87</span>%</span>
-        <span id="time">23:59</span>
-        <span>Seelen-KPI: <span id="soul-kpi">12</span>/666</span>
-        <span>Credits: <span id="credits">0</span></span>
+        <span>Dunkelheit: <strong id="darkness">20</strong>%</span>
+        <span>Uhrzeit: <strong id="time">23:59</strong></span>
+        <span>Seelen-KPI: <strong id="soul-kpi">0</strong>/666</span>
+        <span>Etats-Kasse: <strong id="credits">5.000.000</strong> €</span>
+        <span>Offene Akten: <strong id="open-cases-header">0</strong></span>
+        <span>Dienstgrad: <strong id="header-rank">ASD-Anwärter</strong></span>
     </div>
 </header>
+
 <div class="container">
     <nav>
         <ul>
-            <li class="nav-item active" data-section="dashboard">Dashboard</li>
-            <li class="nav-item" data-section="elternhaus">Elternhaus</li>
-            <li class="nav-item" data-section="heim">Heim</li>
-            <li class="nav-item" data-section="jugendamt">Jugendamt</li>
-            <li class="nav-item" data-section="amtsgericht">Amtsgericht</li>
-            <li class="nav-item" data-section="gutes-tun">Gutes tun</li>
-            <li class="nav-item" data-section="hall-of-shame">Hall of Shame</li>
+            <li class="nav-item active" data-section="dashboard" data-bnd-immune="true">
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" data-section="elternhaus" data-bnd-immune="true">
+                <span>Elternhaus</span>
+                <span class="nav-badge" id="badge-families">2</span>
+            </li>
+            <li class="nav-item" data-section="jugendamt" data-bnd-immune="true">
+                <span>Jugendamt (ASD)</span>
+                <span class="nav-badge" id="badge-cases">0</span>
+            </li>
+            <li class="nav-item" data-section="amtsgericht" data-bnd-immune="true">
+                <span>Amtsgericht</span>
+                <span class="nav-badge" id="badge-court">0</span>
+            </li>
+            <li class="nav-item" data-section="heim" data-bnd-immune="true">
+                <span>Heim-Netzwerk</span>
+            </li>
+            <li class="nav-item" data-section="gutes-tun" data-bnd-immune="true">
+                <span>Gutes tun (Fassade)</span>
+            </li>
+            <li class="nav-item" data-section="string-api" data-bnd-immune="true">
+                <span>String-API (Dummy)</span>
+            </li>
+            <li class="nav-item" data-section="hall-of-shame" data-bnd-immune="true">
+                <span>Bewertung &amp; Akte</span>
+            </li>
         </ul>
     </nav>
+
     <main id="main-content">
+        <!-- ==================== 1. DASHBOARD ==================== -->
         <div class="section-content active" id="dashboard-section">
             <div class="card path-choice-card" id="path-selection-card">
                 <h2>Wähle deinen Pfad</h2>
-                <p>Jeder Pfad beeinflusst, wie deine Attribute wachsen.</p>
-                <button onclick="selectPath('falscher-prophet')">Der falsche Prophet<br><small>Integrität + Schatten</small></button>
-                <button onclick="selectPath('zerstoerer')">Der Zerstörer<br><small>Schatten + Verderbnis</small></button>
-                <button onclick="selectPath('manipulator')">Der Manipulator im Licht<br><small>Integrität + Hinterlist</small></button>
-                <button onclick="selectPath('intrigant')">Der Intrigant<br><small>Verderbnis + Hinterlist</small></button>
+                <p style="margin-bottom: 10px; font-size: 0.9em; color: #bbb;">
+                    Dein Pfad verdoppelt (<strong>2x</strong>) das Wachstum zweier Kern-Attribute und halbiert (<strong>0.5x</strong>) die übrigen.
+                </p>
+                <button onclick="selectPath('falscher-prophet')">
+                    Der falsche Prophet<br><small>2x Integrität + Schatten (Tarnung &amp; Doppelmoral)</small>
+                </button>
+                <button onclick="selectPath('zerstoerer')">
+                    Der Zerstörer<br><small>2x Schatten + Verderbnis (Rohe Behördenwillkür)</small>
+                </button>
+                <button onclick="selectPath('manipulator')">
+                    Der Manipulator im Licht<br><small>2x Integrität + Hinterlist (Gutachten &amp; weißer Kragen)</small>
+                </button>
+                <button onclick="selectPath('intrigant')">
+                    Der Intrigant<br><small>2x Verderbnis + Hinterlist (Richter-Sumpf &amp; Aktenfälschung)</small>
+                </button>
             </div>
+
             <div class="card" id="active-path-card" style="display: none;">
-                <h2 id="active-path-title">Dein Pfad: </h2>
-                <img id="pfad-bild" src="" alt="Pfad Bild" style="width:100px; height:auto; margin:15px auto; display:block; border-radius: 50%; border: 2px solid #ff4444;">
-                <p id="active-path-description" class="text-center"></p>
+                <h2 id="active-path-title">Dein Pfad</h2>
+                <img id="pfad-bild" src="" alt="Pfad Bild" style="width:105px; height:105px; object-fit:cover; margin:10px auto 14px; display:block; border-radius:50%; border:2px solid #ff4444;">
+                <p id="active-path-description" class="text-center" style="margin-bottom: 8px;"></p>
+                <p id="active-path-mods" class="text-center" style="font-size: 0.8em; color: #ff8888;"></p>
             </div>
+
             <div class="card">
                 <h2>Deine Seele</h2>
-                <div>Integrität</div>
-                <div class="progress-bar"><div class="progress" id="integrity" style="width:45%"></div></div>
-                <div>Schatten</div>
+                <div>Integrität (Glaubwürdigkeits-Fassade): <strong id="lbl-integrity">50%</strong></div>
+                <div class="progress-bar"><div class="progress integrity-bar" id="integrity" style="width:50%"></div></div>
+
+                <div>Schatten (Einschüchterung): <strong id="lbl-shadow">20%</strong></div>
                 <div class="progress-bar"><div class="progress" id="shadow" style="width:20%"></div></div>
-                <div>Verderbnis</div>
+
+                <div>Verderbnis (System-Fäulnis): <strong id="lbl-corruption">20%</strong></div>
                 <div class="progress-bar"><div class="progress" id="corruption" style="width:20%"></div></div>
-                <div>Hinterlistigkeit</div>
+
+                <div>Hinterlistigkeit (Paragraphen-Trick): <strong id="lbl-cunning">20%</strong></div>
                 <div class="progress-bar"><div class="progress" id="cunning" style="width:20%"></div></div>
-                <small>Seelenstatus: <span id="soul-status">Anfänger Verkäufer</span></small>
+
+                <small>Seelenstatus: <strong id="soul-status">ASD-Anwärter</strong></small>
             </div>
+
             <div class="card">
-                <h2>Dein Pfad</h2>
-                <div>Verlorene Seelen: <span id="lost-souls">12</span>/666</div>
-                <div class="progress-bar"><div class="progress" id="path-progress" style="width:1.8%"></div></div>
-                <ul id="milestone-list" style="margin-top: 15px;">
-                    <li><span id="milestone-1-icon">✓</span> Das erste Opfer (+1 Schattenpunkt)</li>
-                    <li id="pact-status">◯ Der Pakt (Bei 25 Seelen)</li>
-                    <li>◯ Geheimnis (Verborgen)</li>
-                    <li id="milestone-25">◯ 25 Seelen Meilenstein</li>
+                <h2>Meilensteine zur 666</h2>
+                <div>Geerntete Kinderseelen: <strong id="lost-souls">0</strong> / 666</div>
+                <div class="progress-bar"><div class="progress" id="path-progress" style="width:0%"></div></div>
+                <ul id="milestone-list" style="list-style: none; margin-top: 12px; font-size: 0.9em;">
+                    <li id="ms-1" style="padding: 4px 0;">◯ Erste Akte geschlossen (1 Seele)</li>
+                    <li id="ms-3" style="padding: 4px 0;">◯ BND-Radar erwacht (ab 3 Seelen schaut Pullach zu!)</li>
+                    <li id="ms-10" style="padding: 4px 0;">◯ Zehn Seelen ohne Disziplinarverfahren (10 Seelen)</li>
+                    <li id="ms-25" style="padding: 4px 0;">◯ Der Pakt mit dem Trägerverein (25 Seelen → +50% Heim-Tagessatz)</li>
+                    <li id="ms-100" style="padding: 4px 0;">◯ Geheimnis: 400-Seiten-Gutachter-Ring (100 Seelen → Gratis-Gutachten)</li>
+                    <li id="ms-666" style="padding: 4px 0;">◯ Staatssekretär der Verdammnis (666 Seelen)</li>
                 </ul>
             </div>
+
             <div class="card">
-                <h2>Letzte Taten</h2>
-                <ul id="recent-actions" style="list-style: none; padding: 0;">
-                    <li style="padding: 8px 0; border-bottom: 1px solid #333;">Seelenverkauf: "Thomas M." für 23 Jahre Glück</li>
-                    <li style="padding: 8px 0; border-bottom: 1px solid #333;">Schattengewinn: +3 Schattenpunkte</li>
-                    <li style="padding: 8px 0; border-bottom: 1px solid #333;">Fundstück: Rostiger Schlüssel gefunden</li>
-                    <li style="padding: 8px 0;">Seelenverkauf: "Anna K." für ewige Schönheit</li>
-                </ul>
+                <h2>Letzte Amtshandlungen</h2>
+                <ul id="recent-actions" style="list-style: none; padding: 0; font-size: 0.88em;"></ul>
             </div>
+
             <div class="card">
-                <h2>Aktive Verträge</h2>
-                <div class="victims-list" id="victims-list">
-                    <div class="victim-item" onclick="showVictimDetails('Thomas M.')">Thomas M. - 23 Jahre Glück (22 Jahre verbleibend)</div>
-                    <div class="victim-item" onclick="showVictimDetails('Anna K.')">Anna K. - Ewige Schönheit (∞)</div>
-                    <div class="victim-item" onclick="showVictimDetails('Peter S.')">Peter S. - Reichtum (5 Jahre verbleibend)</div>
-                </div>
+                <h2>Geerntete Seelen (Archiv)</h2>
+                <div class="victims-list" id="victims-list"></div>
             </div>
+
             <div class="card">
-                <h2>Performance Metrics</h2>
-                <div>Erfolgsquote: <span id="success-rate">94.2%</span></div>
-                <div class="progress-bar"><div class="progress" style="width:94.2%"></div></div>
-                <div>Seelen/Stunde: <span id="souls-per-hour">2.3</span></div>
-                <div>Durchschnittliche Verderbnis: +<span id="avg-corruption">4.7</span></div>
-                <small>Ranking: #<span id="ranking">42</span> von 666 Verkäufern</small>
+                <h2>Performance &amp; BND-Radar</h2>
+                <div>Gerichts-Erfolgsquote: <strong id="success-rate">100%</strong></div>
+                <div class="progress-bar"><div class="progress" id="success-rate-bar" style="width:100%"></div></div>
+                <div>Seelen/Stunde (Hochrechnung): <strong id="souls-per-hour">0.0</strong></div>
+                <div>Ø Korruptions-Schnitt: <strong id="avg-corruption">20.0%</strong></div>
+                <div>BND-Status: <strong id="bnd-threat-label" style="color:#88ff88;">UNTERM RADAR (&lt; 3 Seelen)</strong></div>
+                <small>Behörden-Ranking: #<span id="ranking">666</span> von 666 Sachbearbeitern</small>
             </div>
+
             <div class="card">
                 <h2>Errungenschaften</h2>
                 <ul id="achievements-list" class="achievement-list" style="list-style: none; padding: 0;">
-                    <li data-id="first-soul" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>🏆 Erste Seele verkauft</span></li>
-                    <li data-id="first-million" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>💰 Erster Millionen-Deal</span></li>
-                    <li data-id="ten-souls-night" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>😈 10 Seelen in einer Nacht</span></li>
-                    <li data-id="dark-lord" style="padding: 8px 0; border-bottom: 1px solid #333;"><span>🔒 Der dunkle Lord</span></li>
-                    <li data-id="six-six-six" style="padding: 8px 0;"><span>🔒 666 Seelen</span></li>
+                    <li data-id="first-soul"><span>🏆 Erste Seele geerntet</span></li>
+                    <li data-id="first-gutachten"><span>📑 8.000-€-Copy&amp;Paste-Gutachten beauftragt</span></li>
+                    <li data-id="ten-souls-night"><span>😈 10 Seelen geerntet</span></li>
+                    <li data-id="pakt-25"><span>🏚️ Der Träger-Pakt (25 Seelen)</span></li>
+                    <li data-id="doppelmoral-king"><span>🎭 Doppelmoral-Meister (Integrität &amp; Verderbnis &gt; 70%)</span></li>
+                    <li data-id="six-six-six"><span>🔥 666 Seelen — System durchgespielt</span></li>
                 </ul>
-                <button onclick="showAllAchievements()">Alle anzeigen</button>
+                <button onclick="showAllAchievements()">Alle prüfen</button>
             </div>
         </div>
-        
+
+        <!-- ==================== 2. ELTERNHAUS ==================== -->
         <div class="section-content" id="elternhaus-section">
             <div class="card">
                 <h2>Elternhaus Infiltration</h2>
-                <div>Kontrollierte Familien: <span id="controlled-families">0/666</span></div>
+                <div>Überwachte Familien: <strong id="controlled-families">2/666</strong></div>
                 <div class="progress-bar"><div class="progress" id="family-corruption" style="width:0%"></div></div>
-                <p>Kosten: <span id="family-cost">500.000</span> Credits | Erfolg: <span id="family-chance">85%</span></p>
+                <p>Kosten: <strong id="family-cost">250.000</strong> € | Erfolgschance: <strong id="family-chance">88%</strong></p>
+                <small style="color:#aaa; display:block; margin-top:4px;">
+                    Erfordert Glaubwürdigkeit (Integrität) &amp; Hinterlist. Bei Scheitern droht Integritätsverlust!
+                </small>
                 <button onclick="infiltrateFamily()">Familie infiltrieren</button>
             </div>
+
             <div class="card">
-                <h2>Fälle generieren</h2>
-                <p>Generiere Fälle aus infiltrierten Familien. Diese Fälle können manipuliert werden, um Seelen zu ernten.</p>
-                <small>Je mehr korrupte Mitarbeiter, desto bessere Fälle.</small>
-                <button onclick="generateCaseFromInfiltratedFamily()">Fälle generieren</button>
+                <h2>Schnellstart: Erste Seele in 30 Sek.</h2>
+                <ol style="padding-left: 18px; font-size: 0.88em; color: #ccc; line-height: 1.6;">
+                    <li>Du startest mit <strong>4 korrupten Mitarbeitern</strong> → besteche im Tab <em>Jugendamt</em> noch <strong>1 Mitarbeiter</strong> (5/99).</li>
+                    <li>Klicke unten bei einem Kind auf <strong>🚨 Inobhutnahme</strong>.</li>
+                    <li>Entweder sofort <strong>💰 Direktverkauf (+750.000 €)</strong> — oder im <em>Amtsgericht</em> 1 Richter kaufen &amp; für <strong>+1,4 Mio. €</strong> per Beschluss ernten!</li>
+                </ol>
             </div>
+
             <div class="card full-width">
-                <h2>Kontrollierte Familien</h2>
-                <div id="familien-container" class="familien-container">
-                </div>
+                <h2>Überwachte Familien &amp; Kinder-Status</h2>
+                <div id="familien-container" class="familien-container"></div>
             </div>
         </div>
-        
-        <div class="section-content" id="heim-section">
-            <div class="card">
-                <h2>Heim Manipulation</h2>
-                <div>Kontrollierte Heime: <span id="controlled-homes">0/50</span></div>
-                <div class="progress-bar"><div class="progress" id="home-corruption" style="width:0%"></div></div>
-                <p>Kosten: <span id="home-cost">500.000</span> Credits | Chance: <span id="home-chance">78%</span></p>
-                <small>Benötigt: Hohe Verderbnis oder Hinterlistigkeit</small>
-                <button onclick="takeoverHome()">Heim übernehmen</button>
-            </div>
-            <div class="card">
-                <h2>Passive Einnahmen</h2>
-                <p>Deine kontrollierten Heime bringen regelmäßig Credits ein.</p>
-                <div>Einnahmen pro Heim: <b>+1.000 Credits</b> pro Intervall</div>
-                <hr style="margin: 15px 0; border-color: #333;">
-                <div>Gesamte Einnahmen: <span id="total-heim-income">0</span> Credits</div>
-                <div>Aktive Einnahmen pro Minute: <span id="heim-income-per-minute">0</span></div>
-            </div>
-            <div class="card">
-                <h2>Zufällige Böse Taten</h2>
-                <p>Regelmäßige Evil-Aktionen im Heim-Netzwerk bringen dir passive Gewinne und schädigen die Integrität des Systems.</p>
-                <small>Rate: Alle 15 Sekunden (Chance abhängig von kontrollierten Heimen)</small>
-            </div>
-        </div>
-        
+
+        <!-- ==================== 3. JUGENDAMT (ASD) ==================== -->
         <div class="section-content" id="jugendamt-section">
             <div class="card">
                 <h2>Jugendamt Korruptionsnetzwerk</h2>
-                <div>Kontrollierte Mitarbeiter: <span id="controlled-workers">0/99</span></div>
-                <div class="progress-bar"><div class="progress" id="jugendamt-corruption" style="width:0%"></div></div>
-                <p>Kosten: <span id="worker-cost">100.000</span> Credits | Erfolg: <span id="worker-chance">92%</span></p>
-                <small>Effekt: +1% Einfluss</small>
+                <div>Kontrollierte ASD-Mitarbeiter: <strong id="controlled-workers">4/99</strong></div>
+                <div class="progress-bar"><div class="progress" id="jugendamt-corruption" style="width:4%"></div></div>
+                <p>Kosten: <strong id="worker-cost">180.000</strong> € | Erfolg: <strong id="worker-chance">88%</strong></p>
+                <small style="color:#aaa; display:block; margin-top:4px;">
+                    Ab <strong>5 Mitarbeitern</strong> sind reguläre Inobhutnahmen möglich (Z2000-Fälle schon ab 3).
+                </small>
                 <button onclick="corruptWorker()">Mitarbeiter bestechen</button>
             </div>
+
             <div class="card">
-                <h2>Aktuelle Fälle manipulieren</h2>
-                <p>Wähle einen Fall aus und fälsche die Akten, um die Seele zu sichern. Erfordert korrumpierte Richter.</p>
+                <h2>Gerichtsakten vorbereiten</h2>
+                <p style="font-size: 0.9em; color: #ccc;">
+                    Erstellt eine Manipulations-Akte für ein verfügbares Kind (ohne laufendes Verfahren), um es über das Amtsgericht mit Maximal-Gewinn zu ernten.
+                </p>
+                <button onclick="generateCaseFromInfiltratedFamily()">Neue Fall-Akte anlegen</button>
+            </div>
+
+            <div class="card">
+                <h2>ASD-Statistik</h2>
+                <div>Verfahren gewonnen: <strong id="cases-success-count">0</strong></div>
+                <div>Verfahren geplatzt / Frist versäumt: <strong id="cases-failed-count">0</strong></div>
+                <div>Einnahmen über Beschlüsse: <strong id="cases-total-income">0</strong> €</div>
+                <div>Aktuell Kinder in Obhut: <strong id="custody-count-stat">0</strong></div>
+            </div>
+
+            <div class="card full-width">
+                <h2>Laufende Akten &amp; Eltern-Klagen</h2>
+                <p style="font-size: 0.85em; color: #aaa; margin-bottom: 8px;">
+                    Wird ein Kind direkt verkauft oder zurückgeführt, schließen sich zugehörige Akten automatisch (keine steckenbleibenden Kinder mehr!).
+                </p>
                 <div id="cases-list"></div>
             </div>
-            <div class="card">
-                <h2>Statistiken</h2>
-                <div>Fälle erfolgreich manipuliert: <span id="cases-success-count">0</span></div>
-                <div>Fälle verpasst: <span id="cases-failed-count">0</span></div>
-                <div>Einnahmen aus Fällen: <span id="cases-total-income">0</span> Credits</div>
-            </div>
         </div>
-        
+
+        <!-- ==================== 4. AMTSGERICHT ==================== -->
         <div class="section-content" id="amtsgericht-section">
             <div class="card">
                 <h2>Amtsgericht Korruption</h2>
-                <div>Kontrollierte Richter: <span id="controlled-judges">0/50</span></div>
+                <div>Kontrollierte Familienrichter: <strong id="controlled-judges">0/50</strong></div>
                 <div class="progress-bar"><div class="progress" id="court-corruption" style="width:0%"></div></div>
-                <p>Kosten: <span id="judge-cost">2.000.000</span> Credits | Erfolg: <span id="judge-chance">65%</span></p>
-                <small>Effekt: +1% Chance auf "Akten fälschen"</small>
+                <p>Kosten: <strong id="judge-cost">600.000</strong> € | Erfolg: <strong id="judge-chance">82%</strong></p>
+                <small style="color:#aaa; display:block; margin-top:4px;">
+                    Mindestens <strong>1 Richter</strong> erforderlich, um Akten zu fälschen und Eltern-Klagen abzuwehren (+4% Erfolg pro Richter).
+                </small>
                 <button onclick="influenceJudge()">Richter beeinflussen</button>
             </div>
+
+            <div class="card">
+                <h2>Gutachter-Praxis (§163 FamFG)</h2>
+                <p style="font-size: 0.9em; color: #ccc;">
+                    Aktuelle Gerichts-Basisquote mit deinem Netzwerk: <strong id="court-win-preview">0%</strong>
+                </p>
+                <p style="font-size: 0.85em; color: #aaa; margin-top: 8px;">
+                    Tipp: Ein <strong>8.000-€-Gutachten</strong> (400 Seiten Textbausteine) auf ein Kind in Obhut addiert sofort <strong>+20% Erfolgschance</strong> vor Gericht!
+                </p>
+            </div>
+
+            <div class="card full-width">
+                <h2>Terminrolle des Familiengerichts (Offene Verhandlungen)</h2>
+                <div id="court-cases-mirror"></div>
+            </div>
         </div>
-        
+
+        <!-- ==================== 5. HEIM ==================== -->
+        <div class="section-content" id="heim-section">
+            <div class="card">
+                <h2>Heim-Träger Übernahme</h2>
+                <div>Kontrollierte Heime: <strong id="controlled-homes">1/50</strong></div>
+                <div class="progress-bar"><div class="progress" id="home-corruption" style="width:2%"></div></div>
+                <p>Kosten: <strong id="home-cost">400.000</strong> € | Chance: <strong id="home-chance">80%</strong></p>
+                <small style="color:#aaa; display:block; margin-top:4px;">
+                    Mit Armut verdient man in Deutschland Geld: Jedes Heim kassiert staatliche Tagessätze!
+                </small>
+                <button onclick="takeoverHome()">Heim übernehmen</button>
+            </div>
+
+            <div class="card">
+                <h2>Staatliche Tagessätze &amp; 76-Mrd.-Topf</h2>
+                <p>Kontrollierte Heime UND Kinder in Obhut spülen alle 8 Sekunden Steuergelder in deine Kasse.</p>
+                <div style="margin-top: 10px;">Basis pro Heim: <strong id="heim-rate-label">+35.000 €</strong> / 8 Sek.</div>
+                <div>Zuschlag pro Kind in Obhut: <strong>+20.000 €</strong> / 8 Sek.</div>
+                <hr style="margin: 12px 0; border-color: #333;">
+                <div>Bisher kassierte Tagessätze: <strong id="total-heim-income">0</strong> €</div>
+                <div>Aktueller Zufluss / Minute: <strong id="heim-income-per-minute">0</strong> €</div>
+                <button class="btn-secondary" data-bnd-immune="true" onclick="claimTaxpayerBailout()">💸 Nachtragshaushalt (§89a) sofort abrufen</button>
+            </div>
+
+            <div class="card">
+                <h2>Dunkle Träger-Vorfälle</h2>
+                <p style="font-size: 0.9em; color: #ccc;">
+                    Alle 15 Sekunden rechnen kontrollierte Heime schwarze Kassen ab oder nehmen gefährdete Kinder bei starkem ASD-Netzwerk automatisch in Obhut.
+                </p>
+                <small style="color:#ff8888; display:block; margin-top:8px;">
+                    Ab 3 geernteten Seelen beobachtet der BND deine Doppelmoral!
+                </small>
+            </div>
+        </div>
+
+        <!-- ==================== 6. GUTES TUN ==================== -->
         <div class="section-content" id="gutes-tun-section">
-            <div class="card good-deed-card">
-                <h2>Gutes tun</h2>
-                <p>Verringert Schatten und Verderbnis. Erhöht Integrität. Wichtig für Vertrauens-basierte Aktionen.</p>
-                <div style="margin: 20px 0;">
-                    <h3>Hilfe anbieten</h3>
-                    <p>Hilf einer Familie unentgeltlich. Kostet 10 Schatten und 10 Verderbnis. Erhöht Integrität um 15.</p>
-                    <button onclick="doGoodDeed('help')">Helfen</button>
-                </div>
-                <div style="margin: 20px 0;">
-                    <h3>Geld spenden</h3>
-                    <p>Spende 500.000 Credits an ein Waisenhaus. Kostet 20 Schatten und 10 Verderbnis. Erhöht Integrität um 20.</p>
-                    <button onclick="doGoodDeed('donate')">Spenden</button>
-                </div>
-                <div style="margin: 20px 0;">
-                    <h3>Anonymen Hinweis geben</h3>
-                    <p>Gib einen anonymen Hinweis an das Jugendamt. Kostet 50 Schatten und 50 Verderbnis. Erhöht Integrität um 50.</p>
-                    <button onclick="doGoodDeed('inform')">Hinweis geben</button>
+            <div class="card good-deed-card full-width">
+                <h2>Gutes tun (Die weiße Weste waschen)</h2>
+                <p style="color: #bbb; margin-bottom: 16px;">
+                    Verringert Schatten &amp; Verderbnis und erhöht deine <strong>Integrität</strong>.
+                    Aber Vorsicht: Ab 3 Seelen treibt hohe Integrität bei gleichzeitigem Korruptionsnetzwerk deinen <strong>Doppelmoral-Faktor</strong> hoch und weckt den BND!
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+                    <div class="card" style="border-color:#1e5c1e;">
+                        <h3 style="color:#66ff66; margin-bottom:6px;">Alibi-Präventionshilfe</h3>
+                        <p style="font-size:0.88em; color:#ccc;">Kostet 10 Schatten &amp; 10 Verderbnis. Bringt <strong>+15 Integrität</strong>.</p>
+                        <button class="btn-good" onclick="doGoodDeed('help')">Hilfe inszenieren</button>
+                    </div>
+
+                    <div class="card" style="border-color:#1e5c1e;">
+                        <h3 style="color:#66ff66; margin-bottom:6px;">Benefiz-Gala veranstalten</h3>
+                        <p style="font-size:0.88em; color:#ccc;">Kostet <strong>350.000 €</strong>, 15 Schatten &amp; 10 Verderbnis. Bringt <strong>+22 Integrität</strong>.</p>
+                        <button class="btn-good" onclick="doGoodDeed('donate')">Spenden-Gala</button>
+                    </div>
+
+                    <div class="card" style="border-color:#1e5c1e;">
+                        <h3 style="color:#66ff66; margin-bottom:6px;">Bauernopfer ans Messer liefern</h3>
+                        <p style="font-size:0.88em; color:#ccc;">Opfert 1 korrupten Mitarbeiter + 30 Schatten &amp; 30 Verderbnis. Bringt <strong>+45 Integrität</strong>.</p>
+                        <button class="btn-good" onclick="doGoodDeed('inform')">Bauernopfer melden</button>
+                    </div>
                 </div>
             </div>
         </div>
-        
-        <div class="section-content" id="hall-of-shame-section">
-            <div class="card full-width">
-                <h2>Hall of Shame</h2>
-                <div id="hall-of-shame-content" style="display: flex; flex-direction: column; gap: 30px;">
-                    <div id="hall-of-shame-stats" style="flex: 1;">
-                        <div style="width:120px;height:120px;background:#333;border-radius:50%;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;font-size:2.5em;color:#888;border:2px solid #666;">👤</div>
-                        <h3 style="text-align: center; margin-bottom: 15px;">Statistiken</h3>
-                        <ul id="stats-list" style="list-style: none; padding: 0;">
-                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Verkaufte Seelen: <span id="total-souls-stat">12</span></li>
-                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Infiltrierte Familien: <span id="infiltrated-families-stat">0</span></li>
-                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Kontrollierte Heime: <span id="controlled-homes-stat">0</span></li>
-                            <li style="padding: 8px 0; border-bottom: 1px solid #333;">Korrupte Mitarbeiter: <span id="corrupt-workers-stat">0</span></li>
-                            <li style="padding: 8px 0;">Korrupte Richter: <span id="corrupt-judges-stat">0</span></li>
-                        </ul>
-                    </div>
-                    <div id="hall-of-shame-log" style="flex: 2;">
-                        <h3 style="margin-bottom: 15px;">Letzte 20 Einträge</h3>
-                        <ul id="logbook-list" style="list-style: none; padding: 0; max-height: 400px; overflow-y: auto;"></ul>
-                    </div>
+
+        <!-- ==================== 7. STRING-API (DUMMY) ==================== -->
+        <div class="section-content" id="string-api-section">
+            <div class="card">
+                <h2>Autonomes String-Protokoll (Dummy)</h2>
+                <p style="font-size: 0.88em; color: #ccc; margin-bottom: 10px;">
+                    Vorbereitete Dummy-Schnittstelle (<code>window.SHP_STRING_API</code>) für dein <strong>SHP-FAX-2000</strong>, um Akten und Scores aus <strong>Z2000</strong> (Level 1) &amp; <strong>PKA-004</strong> (Level 2) in den Seelenverkäufer einzuspeisen.
+                </p>
+                <div style="margin: 10px 0; font-size: 0.88em;">
+                    Modus: <strong>DUMMY-ADAPTER (v1.0.8)</strong><br>
+                    Importierte Z2000-Akten: <strong id="dummy-z2000-count">0</strong> (Ø DAS: <strong id="dummy-z2000-das">0%</strong>)<br>
+                    Importierte PKA-004-Audits: <strong id="dummy-pka-count">0</strong> (Ø AF: <strong id="dummy-pka-af">0%</strong>)
                 </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                    <button class="btn-secondary" onclick="simulateIncomingDummy('Z2000')">
+                        📥 Dummy Z2000-Familie empfangen
+                    </button>
+                    <button class="btn-gutachten" onclick="simulateIncomingDummy('PKA-004')">
+                        📥 Dummy PKA-004-Audit empfangen
+                    </button>
+                    <button data-bnd-immune="true" onclick="repairFaxLine()" title="Falls der BND das Fax lautlos gekillt hat, hier TAPI-Modem neu starten!">
+                        📠 TAPI-Fax-Reset (Entstörung)
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Manueller String-Eingang &amp; BND-Test</h2>
+                <label style="font-size:0.82em; color:#aaa;">Protokoll-String einspeisen (oder Eingabe-Zensur testen):</label>
+                <input type="text" id="manual-string-input" placeholder="SHP1://Z2000->SEELEN|TYP:ABGABE_ASD|FAM=Öztürk;DAS=92#A1B2">
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button onclick="submitManualString()">String einlesen</button>
+                    <button class="btn-secondary" onclick="triggerManualBNDSabotage()">🕵️ BND-Sabotage manuell testen</button>
+                    <button class="mini-btn" data-bnd-immune="true" onclick="bribeBND()">💼 BND VIP-Schmiergeld (100k)</button>
+                </div>
+                <small style="display:block; margin-top:10px; color:#888;">
+                    Hinweis: Regulär schläft der BND unter 3 Seelen. Mit dem Test-Button kannst du alle Angriffe (inkl. lautlosem Fax-Kill) jederzeit sofort vorführen!
+                </small>
+            </div>
+
+            <div class="card full-width">
+                <h2>String-Eingangsprotokoll (Letzte Pakete)</h2>
+                <div class="mono-box" id="string-inbox-box">Noch keine externen Protokoll-Strings empfangen.</div>
+            </div>
+        </div>
+
+        <!-- ==================== 8. HALL OF SHAME & BEWERTUNG ==================== -->
+        <div class="section-content" id="hall-of-shame-section">
+            <div class="card">
+                <h2>SHP-Gesamtbewertung (Personalakte)</h2>
+                <div style="text-align:center; margin: 10px 0 16px;">
+                    <div style="font-size: 2em; color: #ff4444; font-weight: bold;" id="total-shp-score">0 Pkt.</div>
+                    <div style="color: #ffaa00; font-weight: bold;" id="total-shp-grade">Besoldungsstufe A6 — ASD-Anwärter</div>
+                </div>
+                <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                    <li style="padding: 6px 0; border-bottom: 1px solid #2b2b2b;">Geerntete Kinderseelen (x1.000): <strong id="total-souls-stat">0</strong></li>
+                    <li style="padding: 6px 0; border-bottom: 1px solid #2b2b2b;">Überwachte Familien: <strong id="infiltrated-families-stat">0</strong></li>
+                    <li style="padding: 6px 0; border-bottom: 1px solid #2b2b2b;">Kontrollierte Heime: <strong id="controlled-homes-stat">0</strong></li>
+                    <li style="padding: 6px 0; border-bottom: 1px solid #2b2b2b;">Korrupte ASD-Mitarbeiter: <strong id="corrupt-workers-stat">0</strong></li>
+                    <li style="padding: 6px 0; border-bottom: 1px solid #2b2b2b;">Bestochene Amtsrichter: <strong id="corrupt-judges-stat">0</strong></li>
+                    <li style="padding: 6px 0; border-bottom: 1px solid #2b2b2b;">Z2000 Vor-Triage Bonus (Dummy): <strong id="eval-z2000-bonus">0 Pkt.</strong></li>
+                    <li style="padding: 6px 0; border-bottom: 1px solid #2b2b2b;">PKA-004 Audit-Bonus (Dummy): <strong id="eval-pka-bonus">0 Pkt.</strong></li>
+                    <li style="padding: 6px 0;">BND-Eingriffe überstanden: <strong id="eval-bnd-count">0</strong></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Chronik der Schande (Letzte 25 Einträge)</h2>
+                <ul id="logbook-list" style="list-style: none; padding: 0; max-height: 360px; overflow-y: auto;"></ul>
             </div>
         </div>
     </main>
 </div>
 
+<!-- MODAL: DIREKTVERKAUF EINER SEELE -->
 <div id="seelenverkauf-modal" class="modal">
     <div class="modal-content">
-        <h2>Seele verkaufen</h2>
-        <p id="modal-kind-name">Wähle eine Ressource für den Verkauf:</p>
+        <h2 style="color:#ff4444; margin-bottom:10px;">Seele direkt verwerten</h2>
+        <p id="modal-kind-name" style="margin-bottom:8px;">Wähle den Verwertungsweg:</p>
+        <small style="color:#aaa; display:block; margin-bottom:12px;">
+            Hinweis: Eventuell offene Gerichtsakten für dieses Kind werden automatisch als „erledigt“ geschlossen.
+        </small>
         <div class="modal-buttons">
-            <button onclick="verkaufeSeeleFuer('credits')">500k Credits</button>
-            <button onclick="verkaufeSeeleFuer('schatten')">10 Schatten</button>
-            <button onclick="verkaufeSeeleFuer('verderbnis')">15 Verderbnis</button>
-            <button onclick="schliesseModal()">Abbrechen</button>
+            <button data-bnd-immune="true" onclick="verkaufeSeeleFuer('credits')">💰 750.000 € Kickback</button>
+            <button data-bnd-immune="true" onclick="verkaufeSeeleFuer('schatten')">🌑 +14 Schatten</button>
+            <button data-bnd-immune="true" onclick="verkaufeSeeleFuer('verderbnis')">☣️ +18 Verderbnis</button>
+            <button class="btn-secondary" data-bnd-immune="true" onclick="schliesseModal()">Abbrechen</button>
         </div>
     </div>
 </div>
 
 <footer>
-    <div>Version: 0.7.1 | Build: JUDGMENT-REFACTOR</div>
-    <div>&copy; <a href="https://system-hell-provocation.github.io/"> SHP Sytem Hölle & Provokation - Alle Seelen gehören uns</a></div>
+    <div>Version: 1.1.2 | Build: ANTI-PLEITE &amp; BND-RADAR-BALANCE (String-API: DUMMY)</div>
+    <div>&copy; <a href="https://system-hell-provocation.github.io/" target="_blank" rel="noopener">SHP System Hölle &amp; Provokation — Alle Seelen gehören uns (GPLv3)</a></div>
 </footer>
 
 <div id="notification" class="notification">
@@ -791,41 +449,92 @@ footer {
     <span class="close-btn" onclick="hideNotification()">×</span>
 </div>
 
+<!-- Native SHP Module Includes -->
+<script src="shp-string-dummy.js"></script>
+<script src="shp-bnd.js"></script>
+
 <script>
-    let gameState = {
-        souls: 12,
+/* ==========================================================================
+   DER SEELEN VERKÄUFER — KERN-ENGINE v1.1.2
+   Saubere Kinder-/Verhandlungs-Zustandsmaschine + Faire Ökonomie + BND-Radar
+   ========================================================================== */
+
+const SAVE_KEY = 'SHP_SEELENVERKAEUFER_V112';
+
+const FAMILY_POOL = [
+    { surname: 'Yilmaz', reason: 'Mutter stellte kritische Rückfrage zum Hilfeplan (§36 SGB VIII)', children: ['Deniz (7)', 'Aylin (10)'] },
+    { surname: 'Kowalski', reason: 'Alleinerziehend, Schichtdienst, 1,4 m² Kinderzimmer-Defizit', children: ['Kacper (8)', 'Maja (12)'] },
+    { surname: 'Al-Masri', reason: 'Anonymer Hinweis: „Kulturelle Entfremdungsgefahr“', children: ['Tariq (6)', 'Nour (9)'] },
+    { surname: 'Krause-Schulze', reason: 'Armuts-Klassifizierung Bürgergeld — lukrativer Tagessatz-Kandidat', children: ['Leon (5)', 'Mia (11)'] },
+    { surname: 'Öztürk', reason: 'Beglaubigte Übersetzung der Impfpass-Hülle fehlte', children: ['Elif (8)', 'Emre (13)'] },
+    { surname: 'Nguyen', reason: 'Eltern erschienen 4 Minuten zu spät zum Hausbesuch', children: ['Linh (9)', 'Minh (7)'] },
+    { surname: 'Weiß-Berger', reason: 'Regenbogenfamilie im konservativen Sozialraumbezirk', children: ['Luca (10)'] },
+    { surname: 'Petrovic', reason: 'Nachbarschaftsbeschwerde wegen Kinderlachen nach 20:03 Uhr', children: ['Marko (6)', 'Elena (11)'] },
+    { surname: 'Benali', reason: 'Präventive Gefährdungsprognose durch Textbaustein-Vorlage B4', children: ['Yassin (8)', 'Samira (12)'] }
+];
+
+const paths = {
+    'falscher-prophet': {
+        title: 'Der falsche Prophet',
+        description: 'Du predigst Kindeswohl im Licht, während du im Schatten Familien zerlegst.',
+        attributes: ['integrity', 'shadow'],
+        image: 'falscher-prophet.webp'
+    },
+    'zerstoerer': {
+        title: 'Der Zerstörer',
+        description: 'Keine Ausreden: Maximale Einschüchterung und offene Behördenfäulnis.',
+        attributes: ['shadow', 'corruption'],
+        image: 'zerstoerer.webp'
+    },
+    'manipulator': {
+        title: 'Der Manipulator im Licht',
+        description: 'Tadellose Personalakte, tödliche Aktenvermerke und 400-Seiten-Gutachten.',
+        attributes: ['integrity', 'cunning'],
+        image: 'manipulator.webp'
+    },
+    'intrigant': {
+        title: 'Der Intrigant',
+        description: 'Richter-Stammtisch, Träger-Kartell und gefälschte Protokolle im Hintergrund.',
+        attributes: ['corruption', 'cunning'],
+        image: 'intrigant.webp'
+    }
+};
+
+function createFreshState() {
+    return {
+        nextId: 1000,
+        startedAt: Date.now(),
+        lastBailoutAt: 0,
+        souls: 0,
+        gutachtenCount: 0,
+        pkaBonusChance: 0,
         attributes: {
-            integrity: 45,
+            integrity: 50,
             shadow: 20,
             corruption: 20,
             cunning: 20,
-            credits: 1000000000
+            credits: 5000000 // 5 Mio. € Start-Etat aus dem Sondervermögen!
         },
-        victims: [
-            { name: 'Thomas M.', soldFor: ['23 Jahre Glück'], shadow: 5, corruption: 3, cunning: 2, integrity: -5 },
-            { name: 'Anna K.', soldFor: ['Ewige Schönheit'], shadow: 8, corruption: 5, cunning: 4, integrity: -8 },
-            { name: 'Peter S.', soldFor: ['Reichtum'], shadow: 3, corruption: 2, cunning: 1, integrity: -3 }
-        ],
+        victims: [],
         achievements: {
-            'first-soul': true,
-            'first-million': true,
-            'ten-souls-night': true,
-            'dark-lord': false,
+            'first-soul': false,
+            'first-gutachten': false,
+            'ten-souls-night': false,
+            'pakt-25': false,
+            'doppelmoral-king': false,
             'six-six-six': false
         },
         systems: {
             elternhaeuser: [],
-            kinder: [],
-            kinderInObhut: [],
             jugendamt: {
-                controlledWorkers: 0,
+                controlledWorkers: 4, // Nur noch 1 Bestechung bis zur ersten Inobhutnahme!
                 maxEmployees: 99,
                 casesSuccess: 0,
                 casesFailed: 0,
                 totalIncome: 0
             },
             heim: {
-                controlledHomes: 0,
+                controlledHomes: 1,
                 maxHomes: 50,
                 totalIncome: 0
             },
@@ -833,8 +542,7 @@ footer {
                 controlledJudges: 0,
                 maxJudges: 50
             },
-            cases: [],
-            openCases: 0
+            cases: []
         },
         logs: {
             eventLog: []
@@ -848,1007 +556,1386 @@ footer {
         },
         aktuellesKindFuerVerkauf: null
     };
+}
 
-    const elements = {
-        darkness: document.getElementById('darkness'),
-        time: document.getElementById('time'),
-        soulKpi: document.getElementById('soul-kpi'),
-        lostSouls: document.getElementById('lost-souls'),
-        pathProgress: document.getElementById('path-progress'),
-        recentActions: document.getElementById('recent-actions'),
-        victimsList: document.getElementById('victims-list'),
-        milestone25: document.getElementById('milestone-25'),
-        achievementsList: document.getElementById('achievements-list'),
-        milestone1Icon: document.getElementById('milestone-1-icon'),
-        successRate: document.getElementById('success-rate'),
-        soulsPerHour: document.getElementById('souls-per-hour'),
-        avgCorruption: document.getElementById('avg-corruption'),
-        ranking: document.getElementById('ranking'),
-        controlledWorkers: document.getElementById('controlled-workers'),
-        controlledFamilies: document.getElementById('controlled-families'),
-        controlledHomes: document.getElementById('controlled-homes'),
-        controlledJudges: document.getElementById('controlled-judges'),
-        integrityProgress: document.getElementById('integrity'),
-        shadowProgress: document.getElementById('shadow'),
-        corruptionProgress: document.getElementById('corruption'),
-        cunningProgress: document.getElementById('cunning'),
-        credits: document.getElementById('credits'),
-        hallOfShameLogList: document.getElementById('logbook-list'),
-        totalSoulsStat: document.getElementById('total-souls-stat'),
-        infiltratedFamiliesStat: document.getElementById('infiltrated-families-stat'),
-        controlledHomesStat: document.getElementById('controlled-homes-stat'),
-        corruptWorkersStat: document.getElementById('corrupt-workers-stat'),
-        corruptJudgesStat: document.getElementById('corrupt-judges-stat'),
-        casesList: document.getElementById('cases-list'),
-        soulStatus: document.getElementById('soul-status'),
-        headerIntegrityVal: document.getElementById('header-integrity-val'),
-        headerShadowVal: document.getElementById('header-shadow-val'),
-        headerCorruptionVal: document.getElementById('header-corruption-val'),
-        headerCunningVal: document.getElementById('header-cunning-val'),
-        familyCost: document.getElementById('family-cost'),
-        familyChance: document.getElementById('family-chance'),
-        homeCost: document.getElementById('home-cost'),
-        homeChance: document.getElementById('home-chance'),
-        workerCost: document.getElementById('worker-cost'),
-        workerChance: document.getElementById('worker-chance'),
-        judgeCost: document.getElementById('judge-cost'),
-        judgeChance: document.getElementById('judge-chance'),
-        casesSuccessCount: document.getElementById('cases-success-count'),
-        casesFailedCount: document.getElementById('cases-failed-count'),
-        casesTotalIncome: document.getElementById('cases-total-income'),
-        totalHeimIncome: document.getElementById('total-heim-income'),
-        heimIncomePerMinute: document.getElementById('heim-income-per-minute'),
-        pathSelectionCard: document.getElementById('path-selection-card'),
-        activePathCard: document.getElementById('active-path-card'),
-        activePathTitle: document.getElementById('active-path-title'),
-        activePathDescription: document.getElementById('active-path-description'),
-        pfadBild: document.getElementById('pfad-bild'),
-        familienContainer: document.getElementById('familien-container'),
-        seelenverkaufModal: document.getElementById('seelenverkauf-modal'),
-        modalKindName: document.getElementById('modal-kind-name')
+let gameState = createFreshState();
+let notificationTimeout = null;
+
+// Stellt für shp-bnd.js bereit, wie viele Seelen bereits geerntet wurden (< 3 = unterm Radar!)
+window.shpGetSoulsCount = function() {
+    return gameState ? gameState.souls : 0;
+};
+
+/* === EINDEUTIGE IDs & ZUSTANDS-HELFER (GEGEN STECKENBLEIBENDE KINDER!) === */
+function allocId() {
+    gameState.nextId = (gameState.nextId || 1000) + 1;
+    return gameState.nextId;
+}
+
+function getAllKinder() {
+    const all = [];
+    for (const fam of gameState.systems.elternhaeuser) {
+        for (const kind of fam.kinder) {
+            all.push({ kind, familie: fam });
+        }
+    }
+    return all;
+}
+
+function findKindEntry(kindId) {
+    const numId = Number(kindId);
+    for (const fam of gameState.systems.elternhaeuser) {
+        const kind = fam.kinder.find(k => Number(k.id) === numId);
+        if (kind) return { kind, familie: fam };
+    }
+    return null;
+}
+
+function isTerminalChildState(status) {
+    return status === 'verkauft' || status === 'zurueckgefuehrt' || status === 'verloren';
+}
+
+function getActiveCaseForChild(kindId) {
+    const numId = Number(kindId);
+    return gameState.systems.cases.find(c => Number(c.kindId) === numId) || null;
+}
+
+function closeCasesForChild(kindId, reasonLog) {
+    const numId = Number(kindId);
+    const before = gameState.systems.cases.length;
+    gameState.systems.cases = gameState.systems.cases.filter(c => Number(c.kindId) !== numId);
+    const removed = before - gameState.systems.cases.length;
+    if (removed > 0 && reasonLog) {
+        pushLog(`⚖️ ${removed} offene Akte(n) wegen "${reasonLog}" automatisch geschlossen.`);
+    }
+    return removed;
+}
+
+function sanitizeCases() {
+    gameState.systems.cases = gameState.systems.cases.filter(caseItem => {
+        const entry = findKindEntry(caseItem.kindId);
+        if (!entry) return false;
+        if (isTerminalChildState(entry.kind.seeleStatus)) return false;
+        return true;
+    });
+}
+
+function getChildrenInCustody() {
+    return getAllKinder().filter(({ kind }) => kind.seeleStatus === 'in_custody');
+}
+
+/* === PFAD-MODIFIKATOREN === */
+function applyAttrGain(attr, rawDelta) {
+    if (!(attr in gameState.attributes)) return 0;
+    let delta = rawDelta;
+    if (rawDelta > 0 && gameState.playerPath && gameState.pathModifiers[attr]) {
+        delta = Math.max(1, Math.round(rawDelta * gameState.pathModifiers[attr]));
+    }
+    gameState.attributes[attr] = Math.max(0, Math.min(100, gameState.attributes[attr] + delta));
+    return delta;
+}
+
+/* === ANTI-PLEITE MECHANIK: 76-MRD.-STEUERGELD-ABRUF (§89a SGB VIII) === */
+function getBailoutAmount() {
+    return 250000 +
+        (gameState.systems.heim.controlledHomes * 50000) +
+        (getChildrenInCustody().length * 40000);
+}
+
+function claimTaxpayerBailout() {
+    const now = Date.now();
+    const cooldownMs = 12000;
+    const elapsed = now - (gameState.lastBailoutAt || 0);
+
+    if (elapsed < cooldownMs) {
+        const waitSec = Math.ceil((cooldownMs - elapsed) / 1000);
+        showNotification(`⏳ Stadtkämmerei stempelt noch (${waitSec}s Cooldown)!`);
+        return;
+    }
+
+    const amount = getBailoutAmount();
+    gameState.lastBailoutAt = now;
+    gameState.attributes.credits += amount;
+
+    pushLog(`💸 §89a Nachtragshaushalt aus der Staatskasse abgerufen: +${amount.toLocaleString('de-DE')} €.`);
+    showNotification(`💸 <strong>Steuergeld-Zuschuss bewilligt!</strong><br>+${amount.toLocaleString('de-DE')} € aus dem 76-Mrd.-Topf!`);
+    refreshAll();
+}
+
+/* === KOSTENLOSE & BEZAHLTE BND-ENTSPERRUNG === */
+function fileFormA38() {
+    const activeCount = window.SHP_BND_API ? window.SHP_BND_API.activeInterventions.size : 0;
+    if (window.SHP_BND_API) {
+        window.SHP_BND_API.clearAllInterventions();
+    }
+    if (activeCount === 0) {
+        showNotification('📝 Formular A38 abgestempelt — aktuell lagen keine BND-Button-Sperren vor.');
+        return;
+    }
+    applyAttrGain('integrity', -2);
+    pushLog(`📝 Formular A38 in dreifacher Ausfertigung eingereicht: ${activeCount} BND-Sperre(n) für 0 € gelöst (-2% Integrität).`);
+    showNotification(`📝 <strong>Formular A38 durchgedrückt!</strong><br>Alle BND-Sperren kostenlos aufgehoben (-2% Integrität).`);
+    refreshAll();
+}
+
+function bribeBND() {
+    const cost = 100000;
+    if (gameState.attributes.credits < cost) {
+        showNotification('❌ Nicht genug Credits (100.000 €) — nutze oben gratis „📝 Formular A38“!');
+        return;
+    }
+    gameState.attributes.credits -= cost;
+    if (window.SHP_BND_API) {
+        window.SHP_BND_API.clearAllInterventions();
+    }
+    pushLog('💼 100.000 € Beraterhonorar nach Pullach überwiesen: Alle BND-Sperren & Fax-Sabotagen aufgehoben.');
+    showNotification('🕵️ BND-Sperren per VIP-Beratervertrag aufgehoben!');
+    refreshAll();
+}
+
+/* === LOGGING & PERSISTENZ === */
+function pushLog(message) {
+    const time = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const line = `[${time}] ${message}`;
+    gameState.logs.eventLog.push(line);
+    if (gameState.logs.eventLog.length > 60) {
+        gameState.logs.eventLog.shift();
+    }
+}
+window.shpLogEvent = pushLog;
+
+function saveGame() {
+    try {
+        const payload = {
+            gameState,
+            externalMetrics: window.SHP_STRING_API ? window.SHP_STRING_API.externalMetrics : null
+        };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+    } catch (_) {}
+}
+
+function loadGame() {
+    try {
+        // Alten Pleite-Spielstand aus v1.1.0 automatisch entsorgen
+        localStorage.removeItem('SHP_SEELENVERKAEUFER_V110');
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.gameState && parsed.gameState.systems) {
+            gameState = Object.assign(createFreshState(), parsed.gameState);
+            gameState.aktuellesKindFuerVerkauf = null;
+            if (parsed.externalMetrics && window.SHP_STRING_API) {
+                Object.assign(window.SHP_STRING_API.externalMetrics, parsed.externalMetrics);
+            }
+            sanitizeCases();
+            return true;
+        }
+    } catch (_) {}
+    return false;
+}
+
+function resetGameConfirm() {
+    if (!confirm('Spielstand von "Der Seelen Verkäufer" wirklich auf Anfang zurücksetzen?')) return;
+    localStorage.removeItem(SAVE_KEY);
+    if (window.SHP_BND_API) window.SHP_BND_API.clearAllInterventions();
+    if (window.SHP_STRING_API) {
+        window.SHP_STRING_API.lineSabotaged = false;
+        window.SHP_STRING_API.inbox = [];
+        window.SHP_STRING_API.externalMetrics = { z2000CasesImported: 0, z2000AvgDAS: 0, pkaAuditsImported: 0, pkaAvgAF: 0 };
+    }
+    gameState = createFreshState();
+    spawnFamilyFromTemplate(FAMILY_POOL[0], false);
+    spawnFamilyFromTemplate(FAMILY_POOL[1], false);
+    pushLog('System neu initialisiert: 5.000.000 € Sondervermögen & 2 Familienakten bereit.');
+    document.getElementById('path-selection-card').style.display = 'block';
+    document.getElementById('active-path-card').style.display = 'none';
+    refreshAll();
+    showNotification('🔄 Frischer Etat (5.000.000 €) geladen!');
+}
+
+/* === DOPPELMORAL & BND === */
+function calculateDoppelmoral() {
+    if (gameState.souls < 3) {
+        window.DOPPELMORAL_FACTOR = 0;
+        return 0;
+    }
+    const { integrity, shadow, corruption, cunning } = gameState.attributes;
+    const darkAvg = Math.max(0, ((shadow + corruption + cunning) / 3) - 15);
+    const raw = (integrity / 100) * (darkAvg / 70);
+    const clamped = Math.max(0, Math.min(1, raw));
+    window.DOPPELMORAL_FACTOR = clamped;
+    return Math.round(clamped * 100);
+}
+
+function triggerManualBNDSabotage() {
+    if (!window.SHP_BND_API) return;
+    const types = ['ELEMENT_DISABLE', 'BUTTON_HIJACK', 'CONTENT_CENSOR', 'INPUT_CORRUPTION', 'FAX_SILENT_KILL'];
+    const picked = types[Math.floor(Math.random() * types.length)];
+    window.SHP_BND_API.executeSabotage(picked);
+    refreshAll();
+}
+
+/* === PFADWAHL === */
+function selectPath(pathKey) {
+    if (gameState.playerPath || !paths[pathKey]) return;
+    gameState.playerPath = pathKey;
+    const selected = paths[pathKey];
+
+    for (const attr in gameState.pathModifiers) {
+        gameState.pathModifiers[attr] = selected.attributes.includes(attr) ? 2 : 0.5;
+    }
+
+    pushLog(`Pfad eingeschlagen: ${selected.title} (2x auf ${selected.attributes.join(' & ')}).`);
+    showNotification(`🔥 Pfad gewählt: <strong>${selected.title}</strong>`);
+    refreshAll();
+}
+
+/* === FAMILIEN & KOSTEN-BALANCING === */
+function spawnFamilyFromTemplate(customData, fromZ2000 = false) {
+    const tpl = customData || FAMILY_POOL[Math.floor(Math.random() * FAMILY_POOL.length)];
+    const famId = allocId();
+    const az = (customData && customData.az) ? customData.az : `ASD-${Math.floor(100 + Math.random() * 899)}/${new Date().getFullYear()}`;
+    const childNames = (customData && customData.children) ? customData.children : tpl.children;
+
+    const kinder = childNames.map(cName => ({
+        id: allocId(),
+        familyId: famId,
+        name: cName.trim(),
+        seeleStatus: 'vorhanden',
+        hasGutachten: false
+    }));
+
+    const fam = {
+        id: famId,
+        az: az,
+        name: tpl.surname.startsWith('Familie') ? tpl.surname : `Familie ${tpl.surname}`,
+        reason: tpl.reason || 'Anonyme Gefährdungsmeldung gem. §8a SGB VIII',
+        fromZ2000: fromZ2000,
+        dasScore: customData && customData.dasScore ? customData.dasScore : 0,
+        kinder: kinder
     };
 
-    const paths = {
-        'falscher-prophet': {
-            title: 'Der falsche Prophet',
-            description: 'Du tust Gutes, während du im Geheimen deine Macht ausbaust.',
-            attributes: ['integrity', 'shadow'],
-            image: 'falscher-prophet.webp'
-        },
-        'zerstoerer': {
-            title: 'Der Zerstörer',
-            description: 'Du bist eine Naturgewalt der Verderbnis und reißt alles nieder.',
-            attributes: ['shadow', 'corruption'],
-            image: 'zerstoerer.webp'
-        },
-        'manipulator': {
-            title: 'Der Manipulator im Licht',
-            description: 'Du spielst das Spiel mit List und Tücke, während dein Ruf makellos bleibt.',
-            attributes: ['integrity', 'cunning'],
-            image: 'manipulator.webp'
-        },
-        'intrigant': {
-            title: 'Der Intrigant',
-            description: 'Du ziehst die Fäden im Hintergrund und spinnst ein tödliches Netz.',
-            attributes: ['corruption', 'cunning'],
-            image: 'intrigant.webp'
-        }
+    gameState.systems.elternhaeuser.unshift(fam);
+    return fam;
+}
+
+function getCostsAndChances() {
+    const famCount = gameState.systems.elternhaeuser.length;
+    const familyCost = 250000 + (Math.max(0, famCount - 2) * 75000);
+    const familyChance = Math.min(97, Math.max(40, Math.floor(65 + gameState.attributes.integrity * 0.4 + gameState.attributes.cunning * 0.3)));
+
+    const homes = gameState.systems.heim.controlledHomes;
+    const homeCost = 350000 + (homes * 150000);
+    const homeChance = Math.min(98, Math.floor(65 + homes * 1.5 + gameState.attributes.corruption * 0.4 + gameState.attributes.cunning * 0.35));
+
+    const workers = gameState.systems.jugendamt.controlledWorkers;
+    const workerCost = 80000 + (workers * 25000);
+    const workerChance = Math.min(97, Math.max(45, Math.floor(76 + workers + gameState.attributes.shadow * 0.35 + gameState.attributes.corruption * 0.3)));
+
+    const judges = gameState.systems.amtsgericht.controlledJudges;
+    const judgeCost = 600000 + (judges * 450000);
+    const judgeChance = Math.min(95, Math.max(50, Math.floor(72 + judges * 2 + workers * 0.5 + gameState.attributes.corruption * 0.3 + gameState.attributes.cunning * 0.3)));
+
+    const courtBaseWin = judges === 0 ? 0 : Math.min(98, Math.floor(
+        58 + (judges * 4) + (gameState.attributes.cunning * 0.35) + (gameState.attributes.corruption * 0.25) + gameState.pkaBonusChance
+    ));
+
+    return { familyCost, familyChance, homeCost, homeChance, workerCost, workerChance, judgeCost, judgeChance, courtBaseWin };
+}
+
+function infiltrateFamily() {
+    const { familyCost, familyChance } = getCostsAndChances();
+    if (gameState.attributes.credits < familyCost) {
+        showNotification('❌ Zu wenig Etat — klick oben rechts auf „💸 Steuergeld-Abruf“!');
+        return;
+    }
+    if (gameState.systems.elternhaeuser.length >= 666) {
+        showNotification('⚠️ Maximalzahl von 666 Familienakten erreicht!');
+        return;
+    }
+
+    gameState.attributes.credits -= familyCost;
+    if (Math.random() * 100 < familyChance) {
+        const fam = spawnFamilyFromTemplate(null, false);
+        const gainedShadow = applyAttrGain('shadow', 2);
+        const gainedCunning = applyAttrGain('cunning', 2);
+        pushLog(`🏠 ${fam.name} (${fam.az}) infiltriert — Grund: ${fam.reason}`);
+        showNotification(`🏠 <strong>${fam.name}</strong> infiltriert!<br>+${gainedShadow} Schatten, +${gainedCunning} Hinterlist`);
+    } else {
+        applyAttrGain('integrity', -4);
+        pushLog('❌ Infiltration gescheitert: Familie hatte Zeugen beim Hausbesuch (-4 Integrität).');
+        showNotification('❌ Infiltration gescheitert! Eltern hatten Beistand dabei (-4 Integrität).');
+    }
+    refreshAll();
+}
+
+/* === INOBHUTNAHME, GUTACHTEN, EVIL-TAT, RÜCKFÜHRUNG & DIREKTVERKAUF === */
+function inobhutnahme(kindId) {
+    const entry = findKindEntry(kindId);
+    if (!entry || entry.kind.seeleStatus !== 'vorhanden') {
+        showNotification('❌ Kind ist nicht mehr im Elternhaus verfügbar.');
+        refreshAll();
+        return;
+    }
+
+    const minWorkers = entry.familie.fromZ2000 ? 3 : 5;
+    if (gameState.systems.jugendamt.controlledWorkers < minWorkers) {
+        showNotification(`❌ Besteche noch ${minWorkers - gameState.systems.jugendamt.controlledWorkers} Mitarbeiter im Tab „Jugendamt“ (${minWorkers} nötig)!`);
+        return;
+    }
+
+    entry.kind.seeleStatus = 'in_custody';
+    const sGain = applyAttrGain('shadow', 2);
+    pushLog(`🚨 Inobhutnahme vollzogen: ${entry.kind.name} (${entry.familie.az}).`);
+    showNotification(`🚨 <strong>${entry.kind.name}</strong> in Obhut genommen! (+${sGain} Schatten)`);
+    refreshAll();
+}
+
+function orderGutachten(kindId) {
+    const entry = findKindEntry(kindId);
+    if (!entry || entry.kind.seeleStatus !== 'in_custody') {
+        showNotification('❌ Gutachten nur für Kinder in Obhut möglich!');
+        return;
+    }
+    if (entry.kind.hasGutachten) {
+        showNotification('ℹ️ 400-Seiten-Gutachten liegt für dieses Kind bereits vor!');
+        return;
+    }
+
+    const freeUnlock = gameState.souls >= 100;
+    const cost = freeUnlock ? 0 : 8000;
+    if (gameState.attributes.credits < cost) {
+        showNotification('❌ Nicht genug Etat für die 8.000 € Gutachter-Pauschale!');
+        return;
+    }
+
+    gameState.attributes.credits -= cost;
+    entry.kind.hasGutachten = true;
+    gameState.gutachtenCount++;
+    gameState.achievements['first-gutachten'] = true;
+
+    const cGain = applyAttrGain('cunning', 4);
+    const vGain = applyAttrGain('corruption', 3);
+
+    pushLog(`📑 400-Seiten-Copy&Paste-Gutachten (${cost.toLocaleString('de-DE')} €) für ${entry.kind.name} erstellt (+20% Gerichtschance).`);
+    showNotification(`📑 <strong>8.000-€-Gutachten</strong> fertig!<br>+20% Gerichtschance &amp; +50% Ertrag für ${entry.kind.name} (+${cGain} Hinterlist, +${vGain} Verderbnis)`);
+    refreshAll();
+}
+
+function createCaseForChild(kindId) {
+    sanitizeCases();
+    const entry = findKindEntry(kindId);
+    if (!entry || isTerminalChildState(entry.kind.seeleStatus)) {
+        showNotification('❌ Dieses Kind ist bereits abgeschlossen.');
+        refreshAll();
+        return;
+    }
+
+    const existing = getActiveCaseForChild(kindId);
+    if (existing) {
+        showNotification(`ℹ️ Für ${entry.kind.name} läuft bereits Akte #${existing.id}!`);
+        return;
+    }
+
+    const newCase = {
+        id: allocId(),
+        kindId: entry.kind.id,
+        kindName: entry.kind.name,
+        familyName: entry.familie.name,
+        az: entry.familie.az,
+        deadline: 15 + Math.floor(Math.random() * 10),
+        type: 'manipulate'
     };
 
-    let notificationTimeout;
+    gameState.systems.cases.push(newCase);
+    pushLog(`📋 Gerichtsakte #${newCase.id} für ${entry.kind.name} (${entry.familie.az}) angelegt.`);
+    showNotification(`📋 Gerichtsakte <strong>#${newCase.id}</strong> für ${entry.kind.name} eröffnet!`);
+    refreshAll();
+}
 
-    function selectPath(pathKey) {
-        if (gameState.playerPath) return;
-        
-        gameState.playerPath = pathKey;
-        const selectedPath = paths[pathKey];
-        
-        elements.pathSelectionCard.style.display = 'none';
-        elements.activePathCard.style.display = 'block';
-        elements.activePathTitle.textContent = `Dein Pfad: ${selectedPath.title}`;
-        elements.activePathDescription.textContent = selectedPath.description;
+function generateCaseFromInfiltratedFamily() {
+    sanitizeCases();
+    const candidatesCustody = getAllKinder().filter(({ kind }) => kind.seeleStatus === 'in_custody' && !getActiveCaseForChild(kind.id));
+    const candidatesHome = getAllKinder().filter(({ kind }) => kind.seeleStatus === 'vorhanden' && !getActiveCaseForChild(kind.id));
+    const pool = candidatesCustody.length > 0 ? candidatesCustody : candidatesHome;
 
-        elements.pfadBild.src = selectedPath.image;
-        elements.pfadBild.style.display = 'block';
-        
-        for (const attr in gameState.pathModifiers) {
-            gameState.pathModifiers[attr] = selectedPath.attributes.includes(attr) ? 2 : 0.5;
+    if (pool.length === 0) {
+        showNotification('❌ Keine freien Kinder ohne laufende Verhandlung vorhanden! Infiltriere erst neue Familien.');
+        return;
+    }
+
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    createCaseForChild(picked.kind.id);
+}
+
+function generateLawsuit(kind, familie) {
+    sanitizeCases();
+    if (!kind || kind.seeleStatus !== 'in_custody') return false;
+    if (getActiveCaseForChild(kind.id)) return false;
+
+    const newCase = {
+        id: allocId(),
+        kindId: kind.id,
+        kindName: kind.name,
+        familyName: familie ? familie.name : 'Eltern',
+        az: familie ? familie.az : 'EIL-FAMFG',
+        deadline: 12 + Math.floor(Math.random() * 10),
+        type: 'lawsuit'
+    };
+
+    gameState.systems.cases.push(newCase);
+    pushLog(`🚨 Eilantrag / Eltern-Klage #${newCase.id} auf Herausgabe von ${kind.name} eingegangen!`);
+    showNotification(`🚨 <strong>Eltern-Klage #${newCase.id}</strong> für ${kind.name}! Wehre sie im Amtsgericht/Jugendamt ab!`);
+    return true;
+}
+
+function useEvilAction(kindId) {
+    const entry = findKindEntry(kindId);
+    if (!entry || entry.kind.seeleStatus !== 'in_custody') return;
+
+    const creditsGain = 120000 + Math.floor(Math.random() * 180000);
+    const sGain = applyAttrGain('shadow', 4);
+    const cGain = applyAttrGain('corruption', 5);
+    applyAttrGain('integrity', -4);
+    gameState.attributes.credits += creditsGain;
+
+    pushLog(`😈 Abrechnungs-Manipulation an ${entry.kind.name}: +${creditsGain.toLocaleString('de-DE')} € Sonderpauschale.`);
+    showNotification(`😈 Evil-Abrechnung an <strong>${entry.kind.name}</strong>: +${creditsGain.toLocaleString('de-DE')} € (+${sGain} Schatten, +${cGain} Verderbnis)`);
+
+    if (gameState.systems.amtsgericht.controlledJudges > 0 && Math.random() < 0.22) {
+        generateLawsuit(entry.kind, entry.familie);
+    }
+    refreshAll();
+}
+
+function rueckfuehrung(kindId) {
+    const entry = findKindEntry(kindId);
+    if (!entry || entry.kind.seeleStatus !== 'in_custody') return;
+
+    entry.kind.seeleStatus = 'zurueckgefuehrt';
+    closeCasesForChild(entry.kind.id, 'Rückführung an Eltern');
+
+    const iGain = applyAttrGain('integrity', 18);
+    applyAttrGain('shadow', -10);
+    applyAttrGain('corruption', -10);
+
+    pushLog(`😇 PR-Rückführung: ${entry.kind.name} feierlich für die Lokalpresse zurückgegeben (+${iGain} Integrität).`);
+    showNotification(`😇 <strong>${entry.kind.name}</strong> zurückgeführt! +${iGain} Integrität (Fassade glänzt wieder).`);
+    refreshAll();
+}
+
+function openSoulSaleModal(kindId) {
+    const entry = findKindEntry(kindId);
+    if (!entry || entry.kind.seeleStatus !== 'in_custody') {
+        showNotification('❌ Kind ist nicht in Obhut.');
+        return;
+    }
+    gameState.aktuellesKindFuerVerkauf = entry.kind.id;
+    document.getElementById('modal-kind-name').textContent =
+        `Direktverwertung der Akte "${entry.kind.name}" (${entry.familie.az}):`;
+    document.getElementById('seelenverkauf-modal').style.display = 'flex';
+}
+
+function schliesseModal() {
+    document.getElementById('seelenverkauf-modal').style.display = 'none';
+    gameState.aktuellesKindFuerVerkauf = null;
+}
+
+function registerHarvestedSoul(kind, familie, soldForList, statsObj) {
+    const prevSouls = gameState.souls;
+    kind.seeleStatus = 'verkauft';
+    closeCasesForChild(kind.id, 'Seele geerntet');
+
+    gameState.souls += 1;
+
+    gameState.victims.unshift({
+        name: `${kind.name} (${familie.az})`,
+        soldFor: soldForList,
+        shadow: statsObj.shadow || 0,
+        corruption: statsObj.corruption || 0,
+        cunning: statsObj.cunning || 0,
+        integrity: statsObj.integrity || 0
+    });
+    if (gameState.victims.length > 25) gameState.victims.pop();
+
+    if (prevSouls < 3 && gameState.souls >= 3) {
+        pushLog('🕵️ WARNUNG: 3 Seelen überschritten — Pullach (BND-Observer) hat deine Abteilung auf dem Schirm!');
+    }
+
+    checkMilestonesAndAchievements();
+}
+
+function verkaufeSeeleFuer(ressource) {
+    if (!gameState.aktuellesKindFuerVerkauf) {
+        schliesseModal();
+        return;
+    }
+    const entry = findKindEntry(gameState.aktuellesKindFuerVerkauf);
+    if (!entry || entry.kind.seeleStatus !== 'in_custody') {
+        showNotification('❌ Kind wurde bereits verarbeitet.');
+        schliesseModal();
+        refreshAll();
+        return;
+    }
+
+    const mult = entry.kind.hasGutachten ? 1.5 : 1;
+    let soldForText = '';
+    let stats = { shadow: 0, corruption: 0, cunning: 0, integrity: -4 };
+
+    if (ressource === 'credits') {
+        const gain = Math.round(750000 * mult);
+        gameState.attributes.credits += gain;
+        soldForText = `${gain.toLocaleString('de-DE')} € Träger-Prämie`;
+    } else if (ressource === 'schatten') {
+        stats.shadow = applyAttrGain('shadow', Math.round(14 * mult));
+        soldForText = `+${stats.shadow} Schatten`;
+    } else if (ressource === 'verderbnis') {
+        stats.corruption = applyAttrGain('corruption', Math.round(18 * mult));
+        soldForText = `+${stats.corruption} Verderbnis`;
+    }
+    applyAttrGain('integrity', -4);
+
+    registerHarvestedSoul(entry.kind, entry.familie, ['Direktverwertung', soldForText], stats);
+
+    pushLog(`🌑 Seele geerntet (Direkt): "${entry.kind.name}" für ${soldForText}.`);
+    showNotification(`✅ Seele von <strong>${entry.kind.name}</strong> geerntet (${soldForText})!`);
+
+    schliesseModal();
+    refreshAll();
+}
+
+/* === GERICHTSMANIPULATION & KLAGEABWEHR === */
+function manipulateCase(caseId) {
+    sanitizeCases();
+    const numCaseId = Number(caseId);
+    const caseItem = gameState.systems.cases.find(c => Number(c.id) === numCaseId);
+    if (!caseItem) {
+        showNotification('ℹ️ Diese Akte ist bereits erledigt.');
+        refreshAll();
+        return;
+    }
+
+    if (gameState.systems.amtsgericht.controlledJudges === 0) {
+        showNotification('❌ Kein Richter im Netzwerk! Besteche zuerst mindestens 1 Richter im Tab "Amtsgericht" (600k €).');
+        return;
+    }
+
+    const entry = findKindEntry(caseItem.kindId);
+    if (!entry || isTerminalChildState(entry.kind.seeleStatus)) {
+        closeCasesForChild(caseItem.kindId, 'Bereits erledigt');
+        refreshAll();
+        return;
+    }
+
+    const { kind, familie } = entry;
+    const { courtBaseWin } = getCostsAndChances();
+    const gutachtenBonus = kind.hasGutachten ? 20 : 0;
+    const z2000Bonus = familie.fromZ2000 ? 10 : 0;
+    const winChance = Math.min(99, courtBaseWin + gutachtenBonus + z2000Bonus);
+
+    gameState.systems.cases = gameState.systems.cases.filter(c => Number(c.id) !== numCaseId);
+
+    if (Math.random() * 100 < winChance) {
+        gameState.systems.jugendamt.casesSuccess++;
+
+        if (caseItem.type === 'lawsuit') {
+            const creditsGain = 650000;
+            applyAttrGain('shadow', 8);
+            applyAttrGain('corruption', 6);
+            applyAttrGain('cunning', 5);
+            applyAttrGain('integrity', -4);
+            gameState.attributes.credits += creditsGain;
+            gameState.systems.jugendamt.totalIncome += creditsGain;
+
+            pushLog(`⚖️ Eltern-Klage #${caseItem.id} abgeschmettert! ${kind.name} bleibt in Obhut (+${creditsGain.toLocaleString('de-DE')} €).`);
+            showNotification(`✅ <strong>Eltern-Klage abgewehrt!</strong><br>${kind.name} bleibt in deiner Hand (+${creditsGain.toLocaleString('de-DE')} €).`);
+        } else {
+            const mult = kind.hasGutachten ? 1.5 : 1;
+            const creditsGain = Math.round(1400000 * mult);
+            const sGain = applyAttrGain('shadow', Math.round(14 * mult));
+            const cGain = applyAttrGain('corruption', Math.round(12 * mult));
+            const hGain = applyAttrGain('cunning', Math.round(8 * mult));
+            applyAttrGain('integrity', -8);
+
+            gameState.attributes.credits += creditsGain;
+            gameState.systems.jugendamt.totalIncome += creditsGain;
+
+            const soldFor = [
+                'Gerichtsbeschluss §1666 BGB',
+                `+${creditsGain.toLocaleString('de-DE')} €`,
+                `+${sGain} Schatten`,
+                `+${cGain} Verderbnis`
+            ];
+            registerHarvestedSoul(kind, familie, soldFor, {
+                shadow: sGain,
+                corruption: cGain,
+                cunning: hGain,
+                integrity: -8
+            });
+
+            pushLog(`⚖️ Beschluss #${caseItem.id} durchgepeitscht: Seele von "${kind.name}" endgültig geerntet (+${creditsGain.toLocaleString('de-DE')} €)!`);
+            showNotification(`🔥 <strong>Beschluss erwirkt!</strong><br>Seele von <strong>${kind.name}</strong> geerntet (+${creditsGain.toLocaleString('de-DE')} €)!`);
         }
-        
-        showNotification(`Pfad gewählt: ${selectedPath.title}`);
+    } else {
+        gameState.systems.jugendamt.casesFailed++;
+        const roll = Math.random();
+        let failMsg = '';
+
+        if (roll < 0.34) {
+            const fine = 120000 + Math.floor(Math.random() * 180000);
+            gameState.attributes.credits = Math.max(0, gameState.attributes.credits - fine);
+            failMsg = `❌ Befangenheitsantrag ging durch! Verfahrenskosten: -${fine.toLocaleString('de-DE')} €.`;
+        } else if (roll < 0.67) {
+            const lostWorkers = Math.min(gameState.systems.jugendamt.controlledWorkers, 1);
+            gameState.systems.jugendamt.controlledWorkers -= lostWorkers;
+            failMsg = `❌ Verfahrensfehler! 1 ASD-Mitarbeiter wurde versetzt.`;
+        } else {
+            applyAttrGain('integrity', -12);
+            failMsg = '❌ Lokalpresse berichtet über Aktenpanne (-12% Integrität).';
+        }
+
+        if (caseItem.type === 'lawsuit') {
+            kind.seeleStatus = 'verloren';
+            closeCasesForChild(kind.id);
+            failMsg += ` ${kind.name} musste herausgegeben werden.`;
+        }
+
+        pushLog(`💥 Niederlage bei Akte #${caseItem.id}: ${failMsg}`);
+        showNotification(failMsg);
+    }
+
+    refreshAll();
+}
+
+/* === NETZWERK AUSBAUEN & GUTES TUN === */
+function takeoverHome() {
+    const { homeCost, homeChance } = getCostsAndChances();
+    if (gameState.attributes.credits < homeCost) {
+        showNotification('❌ Zu wenig Etat — nutze oben „💸 Steuergeld-Abruf“!');
+        return;
+    }
+    if (gameState.systems.heim.controlledHomes >= gameState.systems.heim.maxHomes) {
+        showNotification('⚠️ Alle 50 Heime sind bereits in deinem Träger-Kartell!');
+        return;
+    }
+
+    gameState.attributes.credits -= homeCost;
+    if (Math.random() * 100 < homeChance) {
+        gameState.systems.heim.controlledHomes++;
+        const s = applyAttrGain('shadow', 2);
+        const c = applyAttrGain('corruption', 5);
+        pushLog(`🏚️ Weiteres Kinderheim übernommen (${gameState.systems.heim.controlledHomes}/50).`);
+        showNotification(`🏚️ <strong>Heim übernommen!</strong> (+${s} Schatten, +${c} Verderbnis)`);
+    } else {
+        pushLog('❌ Heim-Übernahme am Trägervorstand gescheitert.');
+        showNotification('❌ Übernahme gescheitert — Heimleitung wollte mehr Handgeld.');
+    }
+    refreshAll();
+}
+
+function corruptWorker() {
+    const { workerCost, workerChance } = getCostsAndChances();
+    if (gameState.attributes.credits < workerCost) {
+        showNotification('❌ Zu wenig Etat — nutze oben „💸 Steuergeld-Abruf“!');
+        return;
+    }
+    if (gameState.systems.jugendamt.controlledWorkers >= gameState.systems.jugendamt.maxEmployees) {
+        showNotification('⚠️ Das gesamte Jugendamt gehört dir bereits!');
+        return;
+    }
+
+    gameState.attributes.credits -= workerCost;
+    if (Math.random() * 100 < workerChance) {
+        gameState.systems.jugendamt.controlledWorkers++;
+        applyAttrGain('shadow', 3);
+        applyAttrGain('corruption', 2);
+        applyAttrGain('cunning', 1);
+        pushLog(`💰 ASD-Sachbearbeiter eingekauft (${gameState.systems.jugendamt.controlledWorkers}/99).`);
+        showNotification(`💰 <strong>Mitarbeiter korrumpiert!</strong> (${gameState.systems.jugendamt.controlledWorkers}/99)`);
+    } else {
+        applyAttrGain('integrity', -3);
+        pushLog('❌ Bestechungsversuch im ASD abgelehnt (-3 Integrität).');
+        showNotification('❌ Kollege hat abgelehnt (-3 Integrität).');
+    }
+    refreshAll();
+}
+
+function influenceJudge() {
+    const { judgeCost, judgeChance } = getCostsAndChances();
+    if (gameState.attributes.credits < judgeCost) {
+        showNotification('❌ Zu wenig Etat — nutze oben „💸 Steuergeld-Abruf“!');
+        return;
+    }
+    if (gameState.systems.amtsgericht.controlledJudges >= gameState.systems.amtsgericht.maxJudges) {
+        showNotification('⚠️ Alle 50 Familienrichter spielen bereits Golf mit dir!');
+        return;
+    }
+
+    gameState.attributes.credits -= judgeCost;
+    if (Math.random() * 100 < judgeChance) {
+        gameState.systems.amtsgericht.controlledJudges++;
+        applyAttrGain('shadow', 3);
+        applyAttrGain('corruption', 8);
+        applyAttrGain('cunning', 4);
+        pushLog(`⚖️ Familienrichter auf Linie gebracht (${gameState.systems.amtsgericht.controlledJudges}/50).`);
+        showNotification(`⚖️ <strong>Richter beeinflusst!</strong> Aktenfälschung im Amtsgericht aktiv.`);
+    } else {
+        const fine = 100000;
+        gameState.attributes.credits = Math.max(0, gameState.attributes.credits - fine);
+        pushLog(`❌ Richter-Beeinflussung gescheitert (-${fine.toLocaleString('de-DE')} € Bußgeld).`);
+        showNotification(`❌ Richter zierte sich noch! -${fine.toLocaleString('de-DE')} € Spesenverlust.`);
+    }
+    refreshAll();
+}
+
+function doGoodDeed(action) {
+    let costShadow = 0, costCorruption = 0, gainIntegrity = 0, msg = '';
+
+    if (action === 'help') {
+        costShadow = 10; costCorruption = 10; gainIntegrity = 15;
+        msg = '😇 Alibi-Präventionshilfe abgerechnet. Deine Fassade strahlt wieder.';
+    } else if (action === 'donate') {
+        if (gameState.attributes.credits < 350000) {
+            showNotification('❌ Nicht genug Etat (350.000 €) für die Benefiz-Gala!');
+            return;
+        }
+        costShadow = 15; costCorruption = 10; gainIntegrity = 22;
+        gameState.attributes.credits -= 350000;
+        msg = '🥂 350.000 € Benefiz-Gala mit Häppchen gefeiert. Lokalpresse jubelt!';
+    } else if (action === 'inform') {
+        if (gameState.systems.jugendamt.controlledWorkers < 1) {
+            showNotification('❌ Kein korrupter Mitarbeiter als Bauernopfer vorhanden!');
+            return;
+        }
+        costShadow = 30; costCorruption = 30; gainIntegrity = 45;
+        gameState.systems.jugendamt.controlledWorkers--;
+        msg = '🐍 Kleinen Sachbearbeiter als Bauernopfer ans Messer geliefert!';
+    }
+
+    if (gameState.attributes.shadow < costShadow || gameState.attributes.corruption < costCorruption) {
+        showNotification(`❌ Zu wenig Schatten (${costShadow}) oder Verderbnis (${costCorruption}) zum Reinwaschen!`);
+        return;
+    }
+
+    gameState.attributes.shadow = Math.max(0, gameState.attributes.shadow - costShadow);
+    gameState.attributes.corruption = Math.max(0, gameState.attributes.corruption - costCorruption);
+    const actualGain = applyAttrGain('integrity', gainIntegrity);
+
+    pushLog(`${msg} (+${actualGain} Integrität)`);
+    showNotification(`${msg} (+${actualGain} Integrität)`);
+    refreshAll();
+}
+
+/* === DUMMY STRING-API HANDLER === */
+window.onSHPStringPacket = function(packet) {
+    if (!packet) return;
+
+    if (packet.source === 'Z2000') {
+        const famName = packet.data.FAM || 'Familie Al-Masri';
+        const az = packet.data.AZ || 'Z2000-IMPORT';
+        const das = parseInt(packet.data.DAS || '85', 10) || 85;
+        const rawKids = (packet.data.KINDER || 'Kind A (8),Kind B (11)').split(',');
+        const fam = spawnFamilyFromTemplate({
+            surname: famName,
+            az: az,
+            dasScore: das,
+            reason: `Z2000-Abgabe (${packet.data.GRUND || '§23 Demografie-Triage'}) — DAS ${das}%`,
+            children: rawKids
+        }, true);
+        pushLog(`📠 Z2000-Akte empfangen: ${fam.name} (DAS ${das}%) direkt ins Elternhaus übernommen.`);
+        showNotification(`📠 <strong>Z2000-Abgabe:</strong> ${fam.name} (DAS ${das}%) eingetroffen!`);
+    } else if (packet.source === 'PKA-004') {
+        const af = parseInt(packet.data.AF || '60', 10) || 60;
+        gameState.pkaBonusChance = Math.min(25, gameState.pkaBonusChance + Math.round(af / 15));
+        applyAttrGain('cunning', 3);
+        pushLog(`📠 PKA-004 STASI-Audit empfangen (AF ${af}%): Gerichts-Bonus steigt auf +${gameState.pkaBonusChance}%.`);
+        showNotification(`📠 <strong>PKA-004 Audit (AF ${af}%):</strong> Dauerhafter Gerichts-Bonus +${gameState.pkaBonusChance}%!`);
+    }
+    refreshAll();
+};
+
+function simulateIncomingDummy(mod) {
+    if (!window.SHP_STRING_API) return;
+    const raw = window.SHP_STRING_API.generateSamplePacket(mod);
+    window.SHP_STRING_API.receiveString(raw);
+    refreshAll();
+}
+
+function submitManualString() {
+    const input = document.getElementById('manual-string-input');
+    const val = (input.value || '').trim();
+    if (!val) return;
+    if (window.SHP_STRING_API) {
+        window.SHP_STRING_API.receiveString(val);
+    }
+    input.value = '';
+    refreshAll();
+}
+
+function repairFaxLine() {
+    if (window.SHP_STRING_API) {
+        window.SHP_STRING_API.resetLine();
+    }
+    pushLog('📠 TAPI-Modem (9600 Baud) aus- und wieder eingeschaltet.');
+    showNotification('📠 TAPI-Leitung neu synchronisiert.');
+    refreshAll();
+}
+
+/* === INTERVAL-PROZESSE === */
+function updatePassiveIncome() {
+    const homes = gameState.systems.heim.controlledHomes;
+    const inCustody = getChildrenInCustody().length;
+    const paktMult = gameState.souls >= 25 ? 1.5 : 1;
+    const income = Math.round(((homes * 35000) + (inCustody * 20000)) * paktMult);
+
+    if (income > 0) {
+        gameState.attributes.credits += income;
+        gameState.systems.heim.totalIncome += income;
+    }
+    refreshAll();
+}
+
+function updateCustodySystem() {
+    sanitizeCases();
+    // Zufällige Eltern-Klagen erst spawnen, wenn der Spieler auch mindestens 1 Richter hat oder >= 2 Seelen geerntet hat!
+    if (gameState.systems.amtsgericht.controlledJudges === 0 && gameState.souls < 2) return;
+
+    const custodyEntries = getChildrenInCustody().filter(({ kind }) => !getActiveCaseForChild(kind.id));
+    if (custodyEntries.length > 0 && Math.random() < 0.14) {
+        const picked = custodyEntries[Math.floor(Math.random() * custodyEntries.length)];
+        generateLawsuit(picked.kind, picked.familie);
+    }
+    refreshAll();
+}
+
+function runDarkEvents() {
+    const homes = gameState.systems.heim.controlledHomes;
+    if (homes > 0 && Math.random() < Math.min(0.45, 0.06 * homes)) {
+        const gain = 45000 + Math.floor(Math.random() * 95000);
+        gameState.attributes.credits += gain;
+        applyAttrGain('corruption', 2);
+        pushLog(`🏚️ Träger-Sonderabrechnung im Heim: +${gain.toLocaleString('de-DE')} €.`);
+    }
+
+    if (gameState.systems.jugendamt.controlledWorkers >= 8 && Math.random() < 0.12) {
+        const available = getAllKinder().filter(({ kind }) => kind.seeleStatus === 'vorhanden');
+        if (available.length > 0) {
+            const picked = available[Math.floor(Math.random() * available.length)];
+            picked.kind.seeleStatus = 'in_custody';
+            pushLog(`🚨 Nacht-und-Nebel-Bereitschaftsdienst: ${picked.kind.name} automatisch in Obhut genommen.`);
+            showNotification(`🚨 Bereitschaftsdienst hat <strong>${picked.kind.name}</strong> „gesichert“!`);
+        }
+    }
+    refreshAll();
+}
+
+function updateCaseDeadlines() {
+    sanitizeCases();
+    gameState.systems.cases.forEach(c => { c.deadline -= 1; });
+
+    const overdue = gameState.systems.cases.filter(c => c.deadline <= 0);
+    overdue.forEach(caseItem => {
+        const fine = 80000 + Math.floor(Math.random() * 120000);
+        gameState.attributes.credits = Math.max(0, gameState.attributes.credits - fine);
+        applyAttrGain('integrity', -6);
+        gameState.systems.jugendamt.casesFailed++;
+
+        if (caseItem.type === 'lawsuit') {
+            const entry = findKindEntry(caseItem.kindId);
+            if (entry && !isTerminalChildState(entry.kind.seeleStatus)) {
+                entry.kind.seeleStatus = 'verloren';
+                pushLog(`⏰ Klagefrist #${caseItem.id} versäumt! ${entry.kind.name} an Eltern herausgegeben (-${fine.toLocaleString('de-DE')} €).`);
+            }
+        } else {
+            pushLog(`⏰ Gerichtstermin #${caseItem.id} verpennt! Ordnungsgeld: -${fine.toLocaleString('de-DE')} €.`);
+        }
+        showNotification(`⏰ Frist für Akte #${caseItem.id} geplatzt! -${fine.toLocaleString('de-DE')} €`);
+    });
+
+    gameState.systems.cases = gameState.systems.cases.filter(c => c.deadline > 0);
+    refreshAll();
+}
+
+function deductMaintenanceCosts() {
+    // Zieht niemals den letzten Notgroschen unter 300k weg!
+    if (gameState.attributes.credits < 300000) return;
+    const total = (gameState.systems.jugendamt.controlledWorkers * 500) +
+                  (gameState.systems.heim.controlledHomes * 1500) +
+                  (gameState.systems.amtsgericht.controlledJudges * 4000);
+    if (total > 0) {
+        gameState.attributes.credits = Math.max(200000, gameState.attributes.credits - total);
+        pushLog(`💸 Schmiergeld-Unterhalt abgebucht: -${total.toLocaleString('de-DE')} €.`);
         refreshAll();
     }
+}
 
-    function initializeStartingNetwork() {
-        const baseCredits = 1000000;
-        const soulBonus = gameState.souls * 500000;
-        gameState.attributes.credits = baseCredits + soulBonus;
-        
-        gameState.systems.jugendamt.controlledWorkers = Math.floor(gameState.souls / 2) + 1;
-        gameState.systems.heim.controlledHomes = Math.floor(gameState.souls / 5);
-        gameState.systems.amtsgericht.controlledJudges = Math.floor(gameState.souls / 10);
-        
-        gameState.logs.eventLog.push(`Spiel gestartet. Netzwerk basierend auf ${gameState.souls} Seelen initialisiert.`);
+/* === RANG, MEILENSTEINE & GESAMTBEWERTUNG === */
+function getSoulStatus() {
+    const s = gameState.souls;
+    if (s < 5) return 'ASD-Anwärter (A6)';
+    if (s < 15) return 'Fallmanager im Außendienst (A9)';
+    if (s < 25) return 'Sachgebietsleiter Kindeswohl (A11)';
+    if (s < 50) return 'Amtsrat für Träger-Rendite (A13)';
+    if (s < 100) return 'Jugendamtsdirektor (B2)';
+    if (s < 250) return 'Dezernent der Finsternis (B5)';
+    if (s < 666) return 'Ministerialdirigent (B9)';
+    return 'Staatssekretär der Verdammnis (666)';
+}
+
+function checkMilestonesAndAchievements() {
+    if (gameState.souls >= 1) gameState.achievements['first-soul'] = true;
+    if (gameState.souls >= 10) gameState.achievements['ten-souls-night'] = true;
+    if (gameState.souls >= 25) gameState.achievements['pakt-25'] = true;
+    if (gameState.attributes.integrity >= 70 && gameState.attributes.corruption >= 70) {
+        gameState.achievements['doppelmoral-king'] = true;
+    }
+    if (gameState.souls >= 666 && !gameState.achievements['six-six-six']) {
+        gameState.achievements['six-six-six'] = true;
+        showNotification('🔥 <strong>666 SEELEN ERREICHT!</strong> Du bist zum Staatssekretär der Verdammnis aufgestiegen!', 12000);
+    }
+}
+
+function calculateTotalSHPScore() {
+    const ext = window.SHP_STRING_API ? window.SHP_STRING_API.externalMetrics : { z2000CasesImported: 0, z2000AvgDAS: 0, pkaAuditsImported: 0, pkaAvgAF: 0 };
+    const z2000Bonus = ext.z2000CasesImported * ext.z2000AvgDAS * 5;
+    const pkaBonus = ext.pkaAuditsImported * ext.pkaAvgAF * 8;
+    const bndCount = window.SHP_BND_API ? window.SHP_BND_API.sabotageHistory.length : 0;
+
+    const networkScore =
+        (gameState.systems.jugendamt.controlledWorkers * 150) +
+        (gameState.systems.heim.controlledHomes * 400) +
+        (gameState.systems.amtsgericht.controlledJudges * 900);
+
+    const total = (gameState.souls * 1000) + networkScore + z2000Bonus + pkaBonus + (bndCount * 120);
+    return { total, z2000Bonus, pkaBonus, bndCount };
+}
+
+/* === UI-RENDERING === */
+function renderCasesHtml() {
+    if (gameState.systems.cases.length === 0) {
+        return `<p style="color:#777; font-size:0.9em;">Aktuell keine offenen Gerichtsakten oder Eltern-Klagen anhängig.</p>`;
     }
 
-    function updateTime() {
-        const now = new Date();
-        const time = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-        elements.time.textContent = time;
+    const { courtBaseWin } = getCostsAndChances();
+
+    return gameState.systems.cases.map(caseItem => {
+        const entry = findKindEntry(caseItem.kindId);
+        const hasGutachten = entry && entry.kind.hasGutachten;
+        const fromZ2000 = entry && entry.familie.fromZ2000;
+        const chance = gameState.systems.amtsgericht.controlledJudges === 0
+            ? 0
+            : Math.min(99, courtBaseWin + (hasGutachten ? 20 : 0) + (fromZ2000 ? 10 : 0));
+
+        const isLawsuit = caseItem.type === 'lawsuit';
+        const label = isLawsuit ? '🚨 ELTERN-KLAGE (§1632 BGB)' : '⚖️ SORGERECHTSENTZUG (§1666 BGB)';
+        const btnLabel = isLawsuit ? `Klage abwehren (${chance}%)` : `Akten fälschen & Seele ernten (${chance}%)`;
+
+        return `
+            <div class="case-item ${isLawsuit ? 'lawsuit-case' : ''}">
+                <div>
+                    <strong>${label} — Akte #${caseItem.id}</strong> | Kind: <strong>${caseItem.kindName}</strong> (${caseItem.az})
+                    <br><small style="color:#bbb;">Frist: noch <strong>${caseItem.deadline}</strong> Tick(s) ${hasGutachten ? '| 📑 8.000€-Gutachten aktiv (+20%)' : ''}</small>
+                </div>
+                <div class="case-item-actions">
+                    <button onclick="manipulateCase(${caseItem.id})" ${gameState.systems.amtsgericht.controlledJudges === 0 ? 'disabled title="Mindestens 1 bestochener Richter im Amtsgericht nötig!"' : ''}>
+                        ${btnLabel}
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function updateUI() {
+    sanitizeCases();
+    checkMilestonesAndAchievements();
+
+    const doppelmoralPct = calculateDoppelmoral();
+    const { familyCost, familyChance, homeCost, homeChance, workerCost, workerChance, judgeCost, judgeChance, courtBaseWin } = getCostsAndChances();
+
+    // Steuergeld-Button Betrag aktualisieren
+    const bailoutBtn = document.getElementById('bailout-btn');
+    if (bailoutBtn) {
+        bailoutBtn.textContent = `💸 Steuergeld-Abruf (+${Math.round(getBailoutAmount() / 1000)}k €)`;
     }
 
-    function showNotification(text, duration = 5000) {
-        clearTimeout(notificationTimeout);
-        const notification = document.getElementById('notification');
-        document.getElementById('notification-text').innerHTML = text;
-        notification.classList.add('show');
-        
-        notificationTimeout = setTimeout(() => {
-            hideNotification();
-        }, duration);
+    // Header & Status
+    document.getElementById('header-integrity-val').textContent = Math.floor(gameState.attributes.integrity) + '%';
+    document.getElementById('header-shadow-val').textContent = Math.floor(gameState.attributes.shadow) + '%';
+    document.getElementById('header-corruption-val').textContent = Math.floor(gameState.attributes.corruption) + '%';
+    document.getElementById('header-cunning-val').textContent = Math.floor(gameState.attributes.cunning) + '%';
+
+    const dmEl = document.getElementById('header-doppelmoral-val');
+    dmEl.textContent = gameState.souls < 3 ? '0% (Schonfrist)' : (doppelmoralPct + '%');
+    dmEl.className = 'metric-value ' + (doppelmoralPct >= 55 ? 'danger' : 'warn');
+
+    const darkness = Math.min(100, Math.round((gameState.attributes.shadow + gameState.attributes.corruption + (100 - gameState.attributes.integrity)) / 3));
+    document.getElementById('darkness').textContent = darkness;
+    document.getElementById('soul-kpi').textContent = gameState.souls;
+    document.getElementById('lost-souls').textContent = gameState.souls;
+    document.getElementById('credits').textContent = gameState.attributes.credits.toLocaleString('de-DE');
+    document.getElementById('open-cases-header').textContent = gameState.systems.cases.length;
+    document.getElementById('header-rank').textContent = getSoulStatus();
+    document.getElementById('soul-status').textContent = getSoulStatus();
+
+    // Nav Badges
+    document.getElementById('badge-families').textContent = gameState.systems.elternhaeuser.length;
+    const openCasesCount = gameState.systems.cases.length;
+    const badgeCases = document.getElementById('badge-cases');
+    const badgeCourt = document.getElementById('badge-court');
+    badgeCases.textContent = openCasesCount;
+    badgeCourt.textContent = openCasesCount;
+    badgeCases.className = 'nav-badge' + (openCasesCount > 0 ? ' alert' : '');
+    badgeCourt.className = 'nav-badge' + (openCasesCount > 0 ? ' alert' : '');
+
+    // Pfad-Anzeige
+    if (gameState.playerPath && paths[gameState.playerPath]) {
+        const p = paths[gameState.playerPath];
+        document.getElementById('path-selection-card').style.display = 'none';
+        document.getElementById('active-path-card').style.display = 'block';
+        document.getElementById('active-path-title').textContent = `Dein Pfad: ${p.title}`;
+        document.getElementById('active-path-description').textContent = p.description;
+        document.getElementById('active-path-mods').textContent = `Aktiv: 2x Bonus auf ${p.attributes.join(' & ').toUpperCase()} | 0.5x auf übrige Attribute`;
+        const img = document.getElementById('pfad-bild');
+        if (img.getAttribute('src') !== p.image) img.src = p.image;
     }
 
-    function hideNotification() {
-        const notification = document.getElementById('notification');
-        notification.classList.remove('show');
-    }
+    // Progress Bars
+    document.getElementById('lbl-integrity').textContent = Math.floor(gameState.attributes.integrity) + '%';
+    document.getElementById('lbl-shadow').textContent = Math.floor(gameState.attributes.shadow) + '%';
+    document.getElementById('lbl-corruption').textContent = Math.floor(gameState.attributes.corruption) + '%';
+    document.getElementById('lbl-cunning').textContent = Math.floor(gameState.attributes.cunning) + '%';
 
-    function updateHallOfShame() {
-        elements.hallOfShameLogList.innerHTML = '';
-        
-        gameState.logs.eventLog.slice(-20).reverse().forEach(log => {
-            const item = document.createElement('li');
-            item.className = 'log-entry';
-            item.textContent = log;
-            elements.hallOfShameLogList.appendChild(item);
-        });
-        
-        elements.totalSoulsStat.textContent = gameState.souls;
-        elements.infiltratedFamiliesStat.textContent = gameState.systems.elternhaeuser.length;
-        elements.controlledHomesStat.textContent = gameState.systems.heim.controlledHomes;
-        elements.corruptWorkersStat.textContent = gameState.systems.jugendamt.controlledWorkers;
-        elements.corruptJudgesStat.textContent = gameState.systems.amtsgericht.controlledJudges;
-    }
+    document.getElementById('integrity').style.width = gameState.attributes.integrity + '%';
+    document.getElementById('shadow').style.width = gameState.attributes.shadow + '%';
+    document.getElementById('corruption').style.width = gameState.attributes.corruption + '%';
+    document.getElementById('cunning').style.width = gameState.attributes.cunning + '%';
+    document.getElementById('path-progress').style.width = Math.min(100, (gameState.souls / 666) * 100) + '%';
 
-    function getSoulStatus() {
-        if (gameState.souls < 10) return "Anfänger Verkäufer";
-        if (gameState.souls < 25) return "Erfahrener Händler";
-        if (gameState.souls < 50) return "Meister Verkäufer";
-        if (gameState.souls < 100) return "Dunkler Meister";
-        if (gameState.souls < 250) return "Schatten Lord";
-        if (gameState.souls < 500) return "Seelen Magnat";
-        return "Herr der Verdammnis";
-    }
+    // Meilensteine
+    const setMs = (id, cond, txt) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.textContent = `${cond ? '✓' : '◯'} ${txt}`;
+            el.style.color = cond ? '#44ff66' : '#aaa';
+        }
+    };
+    setMs('ms-1', gameState.souls >= 1, 'Erste Akte geschlossen (1 Seele)');
+    setMs('ms-3', gameState.souls >= 3, 'BND-Radar erwacht (ab 3 Seelen schaut Pullach zu!)');
+    setMs('ms-10', gameState.souls >= 10, 'Zehn Seelen ohne Disziplinarverfahren (10 Seelen)');
+    setMs('ms-25', gameState.souls >= 25, 'Der Pakt mit dem Trägerverein (25 Seelen → +50% Tagessatz)');
+    setMs('ms-100', gameState.souls >= 100, 'Geheimnis: 400-Seiten-Gutachter-Ring (100 Seelen → Gratis-Gutachten)');
+    setMs('ms-666', gameState.souls >= 666, 'Staatssekretär der Verdammnis (666 Seelen)');
 
-    function updateCostsAndChances() {
-        const familyBaseCost = 500000;
-        const familyScaling = gameState.systems.elternhaeuser.length * 100000;
-        const familyCost = familyBaseCost + familyScaling;
-        
-        const familyBaseChance = 85;
-        const familyBonusChance = gameState.souls * 2 + gameState.attributes.integrity + gameState.attributes.cunning;
-        const familyChance = Math.min(95, familyBaseChance + familyBonusChance);
-        
-        elements.familyCost.textContent = familyCost.toLocaleString('de-DE');
-        elements.familyChance.textContent = Math.floor(familyChance) + '%';
-        
-        const homeBaseCost = 500000;
-        const homeScaling = gameState.systems.heim.controlledHomes * 200000;
-        const homeCost = homeBaseCost + homeScaling;
-        
-        const homeBaseChance = 60;
-        const homeBonusChance = (gameState.systems.heim.controlledHomes * 1) + gameState.attributes.corruption + gameState.attributes.cunning;
-        const homeChance = Math.min(100, homeBaseChance + homeBonusChance);
-        
-        elements.homeCost.textContent = homeCost.toLocaleString('de-DE');
-        elements.homeChance.textContent = Math.floor(homeChance) + '%';
-        
-        const workerBaseCost = 100000;
-        const workerScaling = gameState.systems.jugendamt.controlledWorkers * 50000;
-        const workerCost = workerBaseCost + workerScaling;
-        
-        const workerBaseChance = 75;
-        const workerBonusChance = (gameState.systems.jugendamt.controlledWorkers * 1) + gameState.attributes.shadow + gameState.attributes.corruption - gameState.attributes.integrity;
-        const workerChance = Math.min(95, workerBaseChance + workerBonusChance);
-        
-        elements.workerCost.textContent = workerCost.toLocaleString('de-DE');
-        elements.workerChance.textContent = Math.floor(workerChance) + '%';
-        
-        const judgeBaseCost = 2000000;
-        const judgeScaling = gameState.systems.amtsgericht.controlledJudges * 1000000;
-        const judgeCost = judgeBaseCost + judgeScaling;
-        
-        const judgeBaseChance = 50;
-        const judgeBonusChance = (gameState.systems.amtsgericht.controlledJudges * 1) + (gameState.systems.jugendamt.controlledWorkers * 0.1) + gameState.attributes.corruption - gameState.attributes.integrity;
-        const judgeChance = Math.min(85, judgeBaseChance + judgeBonusChance);
-        
-        elements.judgeCost.textContent = judgeCost.toLocaleString('de-DE');
-        elements.judgeChance.textContent = Math.floor(judgeChance) + '%';
-    }
+    // Letzte Taten & Archiv
+    const recentEl = document.getElementById('recent-actions');
+    recentEl.innerHTML = '';
+    gameState.logs.eventLog.slice(-6).reverse().forEach(entry => {
+        const li = document.createElement('li');
+        li.style.padding = '6px 0';
+        li.style.borderBottom = '1px solid #292929';
+        li.textContent = entry;
+        recentEl.appendChild(li);
+    });
 
-    function updateUI() {
-        elements.lostSouls.textContent = gameState.souls;
-        elements.soulKpi.textContent = gameState.souls;
-        elements.credits.textContent = gameState.attributes.credits.toLocaleString('de-DE');
-        elements.soulStatus.textContent = getSoulStatus();
-        
-        const pathPercent = (gameState.souls / 666) * 100;
-        elements.pathProgress.style.width = Math.min(100, pathPercent) + '%';
-        
-        elements.integrityProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.integrity)) + '%';
-        elements.shadowProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.shadow)) + '%';
-        elements.corruptionProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.corruption)) + '%';
-        elements.cunningProgress.style.width = Math.max(0, Math.min(100, gameState.attributes.cunning)) + '%';
-        
-        elements.headerIntegrityVal.textContent = Math.floor(gameState.attributes.integrity) + '%';
-        elements.headerShadowVal.textContent = Math.floor(gameState.attributes.shadow) + '%';
-        elements.headerCorruptionVal.textContent = Math.floor(gameState.attributes.corruption) + '%';
-        elements.headerCunningVal.textContent = Math.floor(gameState.attributes.cunning) + '%';
-        
-        elements.victimsList.innerHTML = '';
+    const victimsEl = document.getElementById('victims-list');
+    victimsEl.innerHTML = '';
+    if (gameState.victims.length === 0) {
+        victimsEl.innerHTML = '<div style="color:#666; font-size:0.88em;">Noch keine Kinderseele endgültig geerntet.</div>';
+    } else {
         gameState.victims.forEach(victim => {
             const item = document.createElement('div');
             item.className = 'victim-item';
-            item.textContent = `${victim.name} - ${victim.soldFor.join(', ')}`;
+            item.textContent = `${victim.name} — ${victim.soldFor.join(' | ')}`;
             item.onclick = () => showVictimDetails(victim);
-            elements.victimsList.appendChild(item);
+            victimsEl.appendChild(item);
         });
-        
-        elements.achievementsList.querySelectorAll('li').forEach(li => {
-            const achievementId = li.dataset.id;
-            if (gameState.achievements[achievementId]) {
-                li.classList.add('unlocked');
-            } else {
-                li.classList.remove('unlocked');
-            }
-        });
-        
-        elements.controlledWorkers.textContent = `${gameState.systems.jugendamt.controlledWorkers}/${gameState.systems.jugendamt.maxEmployees}`;
-        elements.controlledFamilies.textContent = `${gameState.systems.elternhaeuser.length}/666`;
-        elements.controlledHomes.textContent = `${gameState.systems.heim.controlledHomes}/${gameState.systems.heim.maxHomes}`;
-        elements.controlledJudges.textContent = `${gameState.systems.amtsgericht.controlledJudges}/${gameState.systems.amtsgericht.maxJudges}`;
-        
-        updateHallOfShame();
-        updateCostsAndChances();
-        
-        elements.casesList.innerHTML = '';
-        gameState.systems.cases.forEach(caseItem => {
-            const isLawsuit = caseItem.type === 'lawsuit';
-            const kindStatus = isLawsuit ? 'Abwehren der Klage sichert die Seele.' : 'Akten fälschen, um Seele zu sichern.';
-            const buttonText = isLawsuit ? 'Klage abwehren' : 'Akten fälschen';
+    }
 
-            const caseElement = document.createElement('div');
-            caseElement.className = 'case-item';
-            caseElement.innerHTML = `Fall #${caseItem.id} - Kind: ${caseItem.kindName} - Termin in ${caseItem.deadline} min<br>
-                <small>${kindStatus}</small>
-                <button onclick="manipulateCase(${caseItem.id})">${buttonText}</button>`;
-            elements.casesList.appendChild(caseElement);
-        });
-        
-        elements.casesSuccessCount.textContent = gameState.systems.jugendamt.casesSuccess;
-        elements.casesFailedCount.textContent = gameState.systems.jugendamt.casesFailed;
-        elements.casesTotalIncome.textContent = gameState.systems.jugendamt.totalIncome.toLocaleString('de-DE');
-        
-        const passiveIncomePerMinute = (gameState.systems.heim.controlledHomes * 1000 * 6);
-        elements.totalHeimIncome.textContent = gameState.systems.heim.totalIncome.toLocaleString('de-DE');
-        elements.heimIncomePerMinute.textContent = passiveIncomePerMinute.toLocaleString('de-DE');
-        
-        elements.familienContainer.innerHTML = '';
+    // Performance Metrics
+    const totalCases = gameState.systems.jugendamt.casesSuccess + gameState.systems.jugendamt.casesFailed;
+    const winRate = totalCases === 0 ? 100 : ((gameState.systems.jugendamt.casesSuccess / totalCases) * 100);
+    document.getElementById('success-rate').textContent = winRate.toFixed(1) + '%';
+    document.getElementById('success-rate-bar').style.width = winRate + '%';
+
+    const elapsedHours = Math.max(1 / 60, (Date.now() - gameState.startedAt) / 3600000);
+    document.getElementById('souls-per-hour').textContent = (gameState.souls / elapsedHours).toFixed(1);
+    document.getElementById('avg-corruption').textContent = ((gameState.attributes.corruption + gameState.attributes.shadow) / 2).toFixed(1) + '%';
+    document.getElementById('ranking').textContent = Math.max(1, 666 - gameState.souls);
+    if (window.SHP_BND_API) {
+        const bndLbl = document.getElementById('bnd-threat-label');
+        bndLbl.textContent = window.SHP_BND_API.calculateSecurityThreat();
+        bndLbl.style.color = gameState.souls < 3 ? '#88ff88' : '#ff7777';
+    }
+
+    // Achievements
+    document.querySelectorAll('#achievements-list li').forEach(li => {
+        li.classList.toggle('unlocked', !!gameState.achievements[li.dataset.id]);
+    });
+
+    // System-Kosten & Quoten
+    document.getElementById('controlled-families').textContent = `${gameState.systems.elternhaeuser.length}/666`;
+    document.getElementById('family-corruption').style.width = Math.min(100, (gameState.systems.elternhaeuser.length / 666) * 100) + '%';
+    document.getElementById('family-cost').textContent = familyCost.toLocaleString('de-DE');
+    document.getElementById('family-chance').textContent = familyChance + '%';
+
+    document.getElementById('controlled-workers').textContent = `${gameState.systems.jugendamt.controlledWorkers}/${gameState.systems.jugendamt.maxEmployees}`;
+    document.getElementById('jugendamt-corruption').style.width = (gameState.systems.jugendamt.controlledWorkers / gameState.systems.jugendamt.maxEmployees) * 100 + '%';
+    document.getElementById('worker-cost').textContent = workerCost.toLocaleString('de-DE');
+    document.getElementById('worker-chance').textContent = workerChance + '%';
+
+    document.getElementById('controlled-homes').textContent = `${gameState.systems.heim.controlledHomes}/${gameState.systems.heim.maxHomes}`;
+    document.getElementById('home-corruption').style.width = (gameState.systems.heim.controlledHomes / gameState.systems.heim.maxHomes) * 100 + '%';
+    document.getElementById('home-cost').textContent = homeCost.toLocaleString('de-DE');
+    document.getElementById('home-chance').textContent = homeChance + '%';
+
+    document.getElementById('controlled-judges').textContent = `${gameState.systems.amtsgericht.controlledJudges}/${gameState.systems.amtsgericht.maxJudges}`;
+    document.getElementById('court-corruption').style.width = (gameState.systems.amtsgericht.controlledJudges / gameState.systems.amtsgericht.maxJudges) * 100 + '%';
+    document.getElementById('judge-cost').textContent = judgeCost.toLocaleString('de-DE');
+    document.getElementById('judge-chance').textContent = judgeChance + '%';
+    document.getElementById('court-win-preview').textContent = courtBaseWin + '%';
+
+    // Heim-Einnahmen
+    const inCustodyCount = getChildrenInCustody().length;
+    const paktMult = gameState.souls >= 25 ? 1.5 : 1;
+    const perTick = Math.round(((gameState.systems.heim.controlledHomes * 35000) + (inCustodyCount * 20000)) * paktMult);
+    document.getElementById('heim-rate-label').textContent = `+${Math.round(35000 * paktMult).toLocaleString('de-DE')} €`;
+    document.getElementById('total-heim-income').textContent = gameState.systems.heim.totalIncome.toLocaleString('de-DE');
+    document.getElementById('heim-income-per-minute').textContent = Math.round(perTick * 7.5).toLocaleString('de-DE');
+
+    // ASD-Statistik & Gerichtsakten
+    document.getElementById('cases-success-count').textContent = gameState.systems.jugendamt.casesSuccess;
+    document.getElementById('cases-failed-count').textContent = gameState.systems.jugendamt.casesFailed;
+    document.getElementById('cases-total-income').textContent = gameState.systems.jugendamt.totalIncome.toLocaleString('de-DE');
+    document.getElementById('custody-count-stat').textContent = inCustodyCount;
+
+    const casesMarkup = renderCasesHtml();
+    document.getElementById('cases-list').innerHTML = casesMarkup;
+    document.getElementById('court-cases-mirror').innerHTML = casesMarkup;
+
+    // Familienkarten rendern
+    const famContainer = document.getElementById('familien-container');
+    famContainer.innerHTML = '';
+    if (gameState.systems.elternhaeuser.length === 0) {
+        famContainer.innerHTML = '<p style="color:#888;">Noch keine Familie überwacht. Klicke oben auf „Familie infiltrieren“.</p>';
+    } else {
         gameState.systems.elternhaeuser.forEach(familie => {
-            const familienKarte = document.createElement('div');
-            familienKarte.className = 'familien-karte';
-            familienKarte.innerHTML = `
-                <h3>Familie ${familie.name}</h3>
-                <p>Status: ${familie.status}</p>
-                <p>Kinder: ${familie.kinder.filter(k => k.seeleStatus !== 'verkauft' && k.seeleStatus !== 'verloren').length}</p>
-                <ul>
-                    ${familie.kinder.map(kind => {
-                        let buttonHtml;
-                        let soulText = 'Vorhanden';
-                        if (kind.seeleStatus === 'vorhanden') {
-                            const disabled = gameState.systems.jugendamt.controlledWorkers < 5;
-                            const title = disabled ? 'Mindestens 5 korrupte Jugendamts-Mitarbeiter nötig' : 'Kind in Obhut nehmen';
-                            buttonHtml = `<button onclick="inobhutnahme(${kind.id})" ${disabled ? 'disabled' : ''} title="${title}">Inobhutnahme</button>`;
-                        } else if (kind.seeleStatus === 'in_custody') {
-                            soulText = 'In Obhut';
-                            buttonHtml = `
-                                <div style="display: flex; gap: 5px;">
-                                    <button onclick="openSoulSaleModal(${kind.id})" title="Seele verkaufen (Endgültig nach Gerichtsentscheid)">Seele verkaufen</button>
-                                    <button onclick="useEvilAction(${kind.id})" title="Startet eine Evil-Aktion und bringt sofort Ressourcen">Evil Tat nutzen</button>
-                                    <button onclick="rueckfuehrung(${kind.id})" title="Gute Tat: Integrität steigern und Kind an Eltern zurückgeben">Rückführung</button>
-                                </div>
-                            `;
-                        } else {
-                            soulText = kind.seeleStatus === 'verkauft' ? 'VERKAUFT' : (kind.seeleStatus === 'verloren' ? 'VERLOREN' : 'Zurückgeführt');
-                            buttonHtml = `<button disabled>Aktion beendet</button>`;
+            const minWorkers = familie.fromZ2000 ? 3 : 5;
+            const card = document.createElement('div');
+            card.className = 'familien-karte' + (familie.fromZ2000 ? ' z2000-origin' : '');
+
+            const kinderHtml = familie.kinder.map(kind => {
+                const openCase = getActiveCaseForChild(kind.id);
+                let badgeClass = 'st-vorhanden';
+                let badgeText = 'Im Elternhaus';
+                let btns = '';
+
+                if (kind.seeleStatus === 'vorhanden') {
+                    if (openCase) {
+                        badgeClass = 'st-court';
+                        badgeText = `Akte #${openCase.id} offen (${openCase.deadline}m)`;
+                    }
+                    const canTake = gameState.systems.jugendamt.controlledWorkers >= minWorkers;
+                    btns = `
+                        <button onclick="inobhutnahme(${kind.id})" ${canTake ? '' : 'disabled'} title="Benötigt ${minWorkers} korrupte ASD-Mitarbeiter">
+                            🚨 Inobhutnahme (${minWorkers} MA)
+                        </button>
+                        ${!openCase ? `<button class="btn-secondary" onclick="createCaseForChild(${kind.id})">⚖️ Gerichtsakte anlegen</button>` : ''}
+                    `;
+                } else if (kind.seeleStatus === 'in_custody') {
+                    badgeClass = openCase ? 'st-court' : 'st-custody';
+                    badgeText = openCase
+                        ? `${openCase.type === 'lawsuit' ? '🚨 Eltern-Klage' : '⚖️ In Verhandlung'} #${openCase.id} (${openCase.deadline}m)`
+                        : 'In Obhut (Heim/ASD)';
+
+                    const gutachtenCostTxt = gameState.souls >= 100 ? '0 €' : '8.000 €';
+                    btns = `
+                        ${!kind.hasGutachten
+                            ? `<button class="btn-gutachten" onclick="orderGutachten(${kind.id})" title="400 Seiten Copy&Paste: +20% Gerichtschance & +50% Seelen-Ertrag">📑 Gutachten (${gutachtenCostTxt})</button>`
+                            : `<span style="font-size:0.78em; color:#d580ff; align-self:center;">📑 400-S.-Gutachten aktiv</span>`
                         }
+                        ${!openCase
+                            ? `<button class="btn-secondary" onclick="createCaseForChild(${kind.id})">⚖️ Beschluss vorbereiten</button>`
+                            : `<button onclick="manipulateCase(${openCase.id})" ${gameState.systems.amtsgericht.controlledJudges === 0 ? 'disabled title="Erst Richter im Amtsgericht bestechen!"' : ''}>⚖️ Jetzt verhandeln</button>`
+                        }
+                        <button onclick="openSoulSaleModal(${kind.id})">💰 Direktverkauf</button>
+                        <button class="btn-secondary" onclick="useEvilAction(${kind.id})">😈 Evil-Abrechnung</button>
+                        <button class="btn-good" onclick="rueckfuehrung(${kind.id})">😇 Rückführung</button>
+                    `;
+                } else if (kind.seeleStatus === 'verkauft') {
+                    badgeClass = 'st-verkauft';
+                    badgeText = '✓ SEELE GEERNTET';
+                } else if (kind.seeleStatus === 'zurueckgefuehrt') {
+                    badgeClass = 'st-returned';
+                    badgeText = 'Zurückgeführt (PR)';
+                } else {
+                    badgeClass = 'st-verloren';
+                    badgeText = 'Durch Klage entzogen';
+                }
 
-                        return `<li>
-                            ${kind.name} - Seele: ${soulText}
-                            ${buttonHtml}
-                        </li>`;
-                    }).join('')}
-                </ul>
+                return `
+                    <li class="kind-entry">
+                        <div class="kind-header">
+                            <strong>${kind.name}</strong>
+                            <span class="kind-badge ${badgeClass}">${badgeText}</span>
+                        </div>
+                        ${btns ? `<div class="kind-btn-group">${btns}</div>` : ''}
+                    </li>
+                `;
+            }).join('');
+
+            card.innerHTML = `
+                <h3>${familie.name} <small style="color:#999; font-weight:normal;">(${familie.az})</small></h3>
+                <div class="fam-meta">
+                    ${familie.fromZ2000 ? `<strong style="color:#6ea8fe;">[Z2000-Vorlage | DAS ${familie.dasScore}%]</strong> ` : ''}
+                    ${familie.reason}
+                </div>
+                <ul>${kinderHtml}</ul>
             `;
-            elements.familienContainer.appendChild(familienKarte);
+            famContainer.appendChild(card);
         });
     }
 
-    function refreshAll() {
-        updateUI();
-        updateCostsAndChances();
-    }
+    // String-API Dummy UI
+    if (window.SHP_STRING_API) {
+        const ext = window.SHP_STRING_API.externalMetrics;
+        document.getElementById('dummy-z2000-count').textContent = ext.z2000CasesImported;
+        document.getElementById('dummy-z2000-das').textContent = ext.z2000AvgDAS + '%';
+        document.getElementById('dummy-pka-count').textContent = ext.pkaAuditsImported;
+        document.getElementById('dummy-pka-af').textContent = ext.pkaAvgAF + '%';
 
-    function showVictimDetails(victim) {
-        const details = `Verkauft für: ${victim.soldFor.join(', ')}<br>Seelenwert: +${victim.shadow} Schatten, +${victim.corruption} Verderbnis, +${victim.cunning} Hinterlistigkeit, -${Math.abs(victim.integrity)} Integrität.`;
-        showNotification(`📋 ${victim.name}<br>${details}`, 8000);
-    }
-
-    function showAllAchievements() {
-        let unlocked = '<b>--- Freigeschaltet ---</b><br>';
-        let locked = '<br><b>--- Gesperrt ---</b><br>';
-        let hasUnlocked = false;
-        let hasLocked = false;
-        
-        for (const key in gameState.achievements) {
-            const achievementText = elements.achievementsList.querySelector(`[data-id="${key}"] span`).textContent;
-            if (gameState.achievements[key]) {
-                unlocked += `✅ ${achievementText}<br>`;
-                hasUnlocked = true;
-            } else {
-                locked += `🔒 ${achievementText}<br>`;
-                hasLocked = true;
-            }
-        }
-        
-        let message = '';
-        if (hasUnlocked) message += unlocked;
-        if (hasLocked) message += locked;
-        
-        showNotification(`🏆 Errungenschaften<br>${message}`, 8000);
-    }
-
-    function showSection(sectionId) {
-        document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
-        const section = document.getElementById(sectionId + '-section');
-        if (section) {
-            section.classList.add('active');
-        }
-    }
-
-    function infiltrateFamily() {
-        const cost = parseInt(elements.familyCost.textContent.replace(/\./g, ''));
-        const successChance = parseFloat(elements.familyChance.textContent);
-        
-        if (gameState.attributes.credits < cost) {
-            showNotification('❌ Nicht genug Credits für diese Aktion!');
-            return;
-        }
-        
-        if (gameState.systems.elternhaeuser.length >= 666) {
-            showNotification('⚠️ Alle Familien bereits unter Kontrolle!');
-            return;
-        }
-        
-        const success = Math.random() * 100 < successChance;
-        gameState.attributes.credits -= cost;
-        
-        if (success) {
-            const familyName = `Familie ${String.fromCharCode(65 + gameState.systems.elternhaeuser.length)}`;
-            const newFamily = {
-                id: Date.now(),
-                name: familyName,
-                status: 'Infiltriert',
-                kinder: [
-                    { id: Date.now() + 1, name: 'Kind 1', seeleStatus: 'vorhanden' },
-                    { id: Date.now() + 2, name: 'Kind 2', seeleStatus: 'vorhanden' }
-                ]
-            };
-            gameState.systems.elternhaeuser.push(newFamily);
-            gameState.systems.kinder.push(...newFamily.kinder);
-            gameState.attributes.shadow += 1;
-            gameState.logs.eventLog.push(`🏠 Familie ${familyName} infiltriert!`);
-            showNotification(`🏠 Familie ${familyName} infiltriert! +1 Schattenpunkt`);
+        const inboxEl = document.getElementById('string-inbox-box');
+        if (window.SHP_STRING_API.inbox.length === 0) {
+            inboxEl.textContent = 'Noch keine externen Protokoll-Strings empfangen.';
         } else {
-            gameState.attributes.integrity -= 5;
-            gameState.logs.eventLog.push(`❌ Infiltration scheiterte.`);
-            showNotification(`❌ Infiltration scheiterte! Integrität sank.`);
+            inboxEl.innerHTML = window.SHP_STRING_API.inbox
+                .slice(0, 8)
+                .map(p => `[${p.receivedAt}] ${p.raw}`)
+                .join('<br>');
         }
-        
+    }
+
+    // Hall of Shame & Gesamtbewertung
+    const evalData = calculateTotalSHPScore();
+    document.getElementById('total-shp-score').textContent = evalData.total.toLocaleString('de-DE') + ' Pkt.';
+    document.getElementById('total-shp-grade').textContent = getSoulStatus();
+    document.getElementById('total-souls-stat').textContent = gameState.souls;
+    document.getElementById('infiltrated-families-stat').textContent = gameState.systems.elternhaeuser.length;
+    document.getElementById('controlled-homes-stat').textContent = gameState.systems.heim.controlledHomes;
+    document.getElementById('corrupt-workers-stat').textContent = gameState.systems.jugendamt.controlledWorkers;
+    document.getElementById('corrupt-judges-stat').textContent = gameState.systems.amtsgericht.controlledJudges;
+    document.getElementById('eval-z2000-bonus').textContent = evalData.z2000Bonus.toLocaleString('de-DE') + ' Pkt.';
+    document.getElementById('eval-pka-bonus').textContent = evalData.pkaBonus.toLocaleString('de-DE') + ' Pkt.';
+    document.getElementById('eval-bnd-count').textContent = evalData.bndCount;
+
+    const logList = document.getElementById('logbook-list');
+    logList.innerHTML = '';
+    gameState.logs.eventLog.slice(-25).reverse().forEach(log => {
+        const li = document.createElement('li');
+        li.className = 'log-entry';
+        li.textContent = log;
+        logList.appendChild(li);
+    });
+}
+
+function refreshAll() {
+    updateUI();
+    saveGame();
+}
+
+/* === UI-HILFSFUNKTIONS-LAYER === */
+function updateTime() {
+    document.getElementById('time').textContent =
+        new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+}
+
+function showNotification(htmlText, duration = 4500) {
+    clearTimeout(notificationTimeout);
+    const box = document.getElementById('notification');
+    document.getElementById('notification-text').innerHTML = htmlText;
+    box.classList.add('show');
+    notificationTimeout = setTimeout(hideNotification, duration);
+}
+
+function hideNotification() {
+    document.getElementById('notification').classList.remove('show');
+}
+
+function showVictimDetails(victim) {
+    if (!victim || typeof victim !== 'object') return;
+    const details = `Verwertung: ${victim.soldFor.join(', ')}<br>Bilanz: +${victim.shadow} Schatten, +${victim.corruption} Verderbnis, +${victim.cunning} Hinterlist, ${victim.integrity} Integrität.`;
+    showNotification(`📋 <strong>${victim.name}</strong><br>${details}`, 7000);
+}
+
+function showAllAchievements() {
+    let html = '<strong>🏆 Errungenschaften</strong><br>';
+    document.querySelectorAll('#achievements-list li').forEach(li => {
+        const ok = !!gameState.achievements[li.dataset.id];
+        html += `${ok ? '✅' : '🔒'} ${li.textContent.trim()}<br>`;
+    });
+    showNotification(html, 7500);
+}
+
+function showSection(sectionId) {
+    document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+    const target = document.getElementById(sectionId + '-section');
+    if (target) target.classList.add('active');
+}
+
+/* === KONAMI-CHEAT (↑ ↑ ↓ ↓ ← → ← → B A) === */
+let konamiBuffer = [];
+const KONAMI_SEQ = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+document.addEventListener('keydown', (e) => {
+    konamiBuffer.push(e.keyCode);
+    if (konamiBuffer.length > KONAMI_SEQ.length) konamiBuffer.shift();
+    if (konamiBuffer.join(',') === KONAMI_SEQ.join(',')) {
+        gameState.attributes.shadow = 100;
+        gameState.attributes.corruption = 100;
+        gameState.attributes.cunning = 100;
+        gameState.attributes.integrity = 0;
+        gameState.attributes.credits += 100000000;
+        pushLog('🎮 KONAMI-CHEAT: Totale Korruption (+100 Mio. €, 0% Integrität).');
+        showNotification('🎮 <strong>CHEAT AKTIVIERT!</strong><br>+100 Mio. € &amp; maximale Dunkelwerte — Integrität: 0%!', 8000);
         refreshAll();
     }
+});
 
-    function takeoverHome() {
-        const cost = parseInt(elements.homeCost.textContent.replace(/\./g, ''));
-        const successChance = parseFloat(elements.homeChance.textContent);
-        
-        if (gameState.attributes.credits < cost) {
-            showNotification('❌ Nicht genug Credits für diese Aktion!');
-            return;
-        }
-        
-        if (gameState.systems.heim.controlledHomes >= gameState.systems.heim.maxHomes) {
-            showNotification('⚠️ Alle Heime bereits übernommen!');
-            return;
-        }
-        
-        const success = Math.random() * 100 < successChance;
-        gameState.attributes.credits -= cost;
-        
-        if (success) {
-            gameState.systems.heim.controlledHomes++;
-            gameState.attributes.shadow += 2;
-            gameState.attributes.corruption += 5;
-            gameState.logs.eventLog.push(`🏚️ Heim übernommen!`);
-            showNotification('🏚️ Heim übernommen! +2 Schattenpunkte');
-        } else {
-            gameState.logs.eventLog.push(`❌ Übernahme scheiterte. Ein Heim hat sich gewehrt.`);
-            showNotification(`❌ Übernahme scheiterte.`);
-        }
-        
-        refreshAll();
-    }
-    
-    function corruptWorker() {
-        const cost = parseInt(elements.workerCost.textContent.replace(/\./g, ''));
-        const successChance = parseFloat(elements.workerChance.textContent);
-        
-        if (gameState.attributes.credits < cost) {
-            showNotification('❌ Nicht genug Credits!');
-            return;
-        }
-        
-        if (gameState.systems.jugendamt.controlledWorkers >= gameState.systems.jugendamt.maxEmployees) {
-            showNotification('⚠️ Alle Mitarbeiter bereits unter Kontrolle!');
-            return;
-        }
-        
-        const success = Math.random() * 100 < successChance;
-        gameState.attributes.credits -= cost;
-        
-        if (success) {
-            gameState.systems.jugendamt.controlledWorkers += 1;
-            gameState.attributes.shadow += 3;
-            gameState.attributes.corruption += 2;
-            gameState.attributes.cunning += 1;
-            gameState.logs.eventLog.push(`💰 Mitarbeiter korrumpiert!`);
-            showNotification(`💰 Mitarbeiter korrumpiert! Kontrollierte Mitarbeiter: ${gameState.systems.jugendamt.controlledWorkers}/${gameState.systems.jugendamt.maxEmployees}`);
-        } else {
-            gameState.logs.eventLog.push(`❌ Versuch, Mitarbeiter zu korrumpieren, scheiterte.`);
-            showNotification('❌ Versuch scheiterte!');
-        }
-        
-        refreshAll();
-    }
-
-    function influenceJudge() {
-        const cost = parseInt(elements.judgeCost.textContent.replace(/\./g, ''));
-        const successChance = parseFloat(elements.judgeChance.textContent);
-        
-        if (gameState.attributes.credits < cost) {
-            showNotification('❌ Nicht genug Credits für diese Aktion!');
-            return;
-        }
-        
-        if (gameState.systems.amtsgericht.controlledJudges >= gameState.systems.amtsgericht.maxJudges) {
-            showNotification('⚠️ Alle Richter sind bereits bestochen!');
-            return;
-        }
-        
-        const success = Math.random() * 100 < successChance;
-        gameState.attributes.credits -= cost;
-        
-        if (success) {
-            gameState.systems.amtsgericht.controlledJudges++;
-            gameState.attributes.shadow += 3;
-            gameState.attributes.corruption += 10;
-            gameState.logs.eventLog.push(`⚖️ Richter beeinflusst!`);
-            showNotification('⚖️ Richter beeinflusst! +3 Schattenpunkte');
-        } else {
-            gameState.attributes.credits = Math.max(0, gameState.attributes.credits - 500000);
-            gameState.logs.eventLog.push(`❌ Bestechung scheiterte. Hohe Strafe!`);
-            showNotification(`❌ Bestechung scheiterte. Hohe Geldstrafe!`);
-        }
-        
-        refreshAll();
-    }
-
-    function doGoodDeed(action) {
-        let costShadow = 0;
-        let costCorruption = 0;
-        let gainIntegrity = 0;
-        let message = '';
-        
-        if (action === 'help') {
-            costShadow = 10;
-            costCorruption = 10;
-            gainIntegrity = 15;
-            message = '✅ Einer Familie unentgeltlich geholfen. Deine Integrität steigt.';
-        } else if (action === 'donate') {
-            costShadow = 20;
-            costCorruption = 10;
-            gainIntegrity = 20;
-            
-            if (gameState.attributes.credits < 500000) {
-                showNotification('❌ Nicht genug Credits für diese Spende!');
-                return;
-            }
-            
-            gameState.attributes.credits -= 500000;
-            message = '✅ 500.000 Credits gespendet. Deine Integrität steigt merklich.';
-        } else if (action === 'inform') {
-            costShadow = 50;
-            costCorruption = 50;
-            gainIntegrity = 50;
-            message = '✅ Anonymen Hinweis gegeben. Deine Seele fühlt sich leichter an.';
-        }
-        
-        if (gameState.attributes.shadow < costShadow || gameState.attributes.corruption < costCorruption) {
-            showNotification('❌ Nicht genug Schatten oder Verderbnis, um Gutes zu tun!');
-            return;
-        }
-        
-        gameState.attributes.shadow = Math.max(0, gameState.attributes.shadow - costShadow);
-        gameState.attributes.corruption = Math.max(0, gameState.attributes.corruption - costCorruption);
-        gameState.attributes.integrity = Math.min(100, gameState.attributes.integrity + gainIntegrity);
-        
-        showNotification(message);
-        gameState.logs.eventLog.push(`😇 Gutes getan: ${action}`);
-        refreshAll();
-    }
-
-    function generateLawsuit(kind) {
-        const newCase = {
-            id: Date.now() + 1000,
-            kindId: kind.id,
-            kindName: kind.name,
-            deadline: 10 + Math.floor(Math.random() * 20),
-            type: 'lawsuit'
-        };
-        
-        if (!gameState.systems.cases.some(c => c.kindId === kind.id)) {
-            gameState.systems.cases.push(newCase);
-            gameState.logs.eventLog.push(`🚨 Klage von Eltern für ${kind.name} (Fall #${newCase.id}) generiert.`);
-            showNotification(`🚨 Klage von Eltern für ${kind.name} (Fall #${newCase.id}) generiert!`, 5000);
-            return true;
-        }
-        return false;
-    }
-
-    function manipulateCase(id) {
-        if (gameState.systems.amtsgericht.controlledJudges === 0) {
-            showNotification('❌ Nicht möglich. Sie müssen zuerst Richter bestechen, um Akten fälschen/Klagen abwehren zu können!');
-            return;
-        }
-        
-        const caseToManipulate = gameState.systems.cases.find(c => c.id === id);
-        if (!caseToManipulate) {
-            showNotification('❌ Fall nicht gefunden!');
-            return;
-        }
-
-        const kind = gameState.systems.kinder.find(k => k.id === caseToManipulate.kindId);
-        if (!kind || kind.seeleStatus === 'verkauft') {
-            showNotification('❌ Die Seele dieses Kindes ist bereits verkauft!');
-            return;
-        }
-        
-        // ANPASSUNG FÜR 75% ERFOLGSCHANCE: Base Chance erhöht und Richter-Einfluss verstärkt
-        const successChance = Math.min(100, 50 + (gameState.systems.amtsgericht.controlledJudges * 3) + (gameState.attributes.cunning * 0.5) + (gameState.attributes.shadow * 0.25) + (gameState.attributes.corruption * 0.25));
-        
-        if (Math.random() * 100 < successChance) {
-            let valuesGained = {};
-            let soldFor = [];
-            let actionText = '';
-
-            if (caseToManipulate.type === 'lawsuit') {
-                valuesGained = {
-                    credits: 500000,
-                    shadow: 5 + Math.floor(Math.random() * 20),
-                    corruption: 5 + Math.floor(Math.random() * 10),
-                    cunning: 5 + Math.floor(Math.random() * 5),
-                    integrity: -(5 + Math.floor(Math.random() * 5))
-                };
-                soldFor = ['Klage abgewehrt', `+${valuesGained.credits.toLocaleString('de-DE')} Credits`];
-                actionText = `Klage abgewehrt: "${kind.name}" gesichert.`;
-                showNotification(`✅ Klage von Eltern erfolgreich abgewehrt! ${kind.name} bleibt in Obhut.`);
-            } else {
-                valuesGained = {
-                    credits: 1000000,
-                    shadow: 10 + Math.floor(Math.random() * 40),
-                    corruption: 10 + Math.floor(Math.random() * 20),
-                    cunning: 5 + Math.floor(Math.random() * 10),
-                    integrity: -(10 + Math.floor(Math.random() * 20))
-                };
-                soldFor = [
-                    `+${valuesGained.credits.toLocaleString('de-DE')} Credits`,
-                    `+${valuesGained.shadow} Schatten`,
-                    `+${valuesGained.corruption} Verderbnis`,
-                    `+${valuesGained.cunning} Hinterlistigkeit`,
-                    `-${Math.abs(valuesGained.integrity)} Integrität`
-                ];
-                actionText = `Seelenverkauf: "${kind.name}" für ${soldFor.join(', ')}`;
-                
-                kind.seeleStatus = 'verkauft';
-                const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
-                if (custodyIndex > -1) {
-                    gameState.systems.kinderInObhut.splice(custodyIndex, 1);
-                }
-                gameState.souls++;
-                showNotification(`✅ Fall #${id} erfolgreich manipuliert und Seele von ${kind.name} erlangt!`);
-            }
-            
-            gameState.attributes.shadow = Math.min(100, gameState.attributes.shadow + (valuesGained.shadow || 0));
-            gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + (valuesGained.corruption || 0));
-            gameState.attributes.cunning = Math.min(100, gameState.attributes.cunning + (valuesGained.cunning || 0));
-            gameState.attributes.integrity = Math.max(0, gameState.attributes.integrity + (valuesGained.integrity || 0));
-            gameState.attributes.credits += (valuesGained.credits || 0);
-            
-            gameState.systems.jugendamt.casesSuccess++;
-            gameState.systems.jugendamt.totalIncome += (valuesGained.credits || 0);
-
-            if (gameState.victims.length >= 5) {
-                gameState.victims.pop();
-            }
-            gameState.victims.unshift({ name: kind.name, soldFor: soldFor, ...valuesGained });
-            
-            const newAction = document.createElement('li');
-            newAction.textContent = actionText;
-            elements.recentActions.insertBefore(newAction, elements.recentActions.firstChild);
-            
-            if (elements.recentActions.children.length > 5) {
-                elements.recentActions.removeChild(elements.recentActions.lastChild);
-            }
-            
-            if (gameState.souls >= 1) {
-                gameState.achievements['first-soul'] = true;
-            }
-            
-            if (gameState.souls >= 10 && !gameState.achievements['ten-souls-night']) {
-                gameState.achievements['ten-souls-night'] = true;
-            }
-            
-            gameState.logs.eventLog.push(actionText);
-        } else {
-            gameState.systems.jugendamt.casesFailed++;
-            
-            const failureType = Math.random();
-            let failureMessage = '';
-            
-            if (failureType < 0.33) {
-                const fineAmount = Math.floor(Math.random() * 2000000) + 500000;
-                gameState.attributes.credits = Math.max(0, gameState.attributes.credits - fineAmount);
-                failureMessage = `❌ Die Manipulation wurde entdeckt. Eine hohe Geldstrafe von ${fineAmount.toLocaleString('de-DE')} Credits wurde verhängt.`;
-                gameState.logs.eventLog.push(`Anklage und Geldstrafe. Fall #${id}.`);
-            } else if (failureType < 0.66) {
-                // ANPASSUNG FÜR GERINGEREN NETZWERK-VERLUST
-                const workersLost = Math.floor(Math.random() * 5) + 1; // Reduziert von *10
-                gameState.systems.jugendamt.controlledWorkers = Math.max(0, gameState.systems.jugendamt.controlledWorkers - workersLost);
-                failureMessage = `❌ Dein Netzwerk im Jugendamt wurde aufgedeckt. ${workersLost} Mitarbeiter sind nicht mehr unter deiner Kontrolle.`;
-                gameState.logs.eventLog.push(`Netzwerk-Verlust. Fall #${id}.`);
-            } else {
-                gameState.attributes.integrity = Math.max(0, gameState.attributes.integrity - (Math.floor(Math.random() * 30) + 20));
-                failureMessage = `❌ Dein Gewissen hat dich bei Fall #${id} geplagt. Deine Integrität wurde stark geschädigt.`;
-                gameState.logs.eventLog.push(`Gewissen schlägt zurück. Fall #${id}.`);
-            }
-            
-            if (caseToManipulate.type === 'lawsuit') {
-                const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
-                if (custodyIndex > -1) {
-                    gameState.systems.kinderInObhut.splice(custodyIndex, 1);
-                }
-                kind.seeleStatus = 'verloren';
-                failureMessage += ` Kind ${kind.name} wurde entzogen.`;
-            }
-            
-            showNotification(failureMessage);
-        }
-        
-        const caseIndex = gameState.systems.cases.findIndex(c => c.id === id);
-        if (caseIndex !== -1) {
-            gameState.systems.cases.splice(caseIndex, 1);
-        }
-        
-        refreshAll();
-    }
-
-    function generateCaseFromInfiltratedFamily() {
-        const availableSouls = gameState.systems.kinder.filter(kind => kind.seeleStatus === 'vorhanden');
-        
-        if (availableSouls.length === 0) {
-            showNotification('❌ Keine verfügbaren Seelen, um einen neuen Fall zu generieren!');
-            return;
-        }
-
-        const randomKind = availableSouls[Math.floor(Math.random() * availableSouls.length)];
-        
-        const newCase = {
-            id: Date.now(),
-            kindId: randomKind.id,
-            kindName: randomKind.name,
-            deadline: 30 + Math.floor(Math.random() * 60),
-            type: 'manipulate'
-        };
-        
-        gameState.systems.cases.push(newCase);
-        gameState.logs.eventLog.push(`📋 Neuer Fall #${newCase.id} für ${randomKind.name} generiert.`);
-        showNotification(`📋 Neuer Fall #${newCase.id} für ${randomKind.name} generiert.`);
-        
-        refreshAll();
-    }
-    
-    function inobhutnahme(kindId) {
-        const kind = gameState.systems.kinder.find(k => k.id == kindId);
-        if (!kind || kind.seeleStatus !== 'vorhanden') {
-            showNotification('❌ Kind nicht gefunden oder Seele nicht vorhanden.');
-            return;
-        }
-        
-        if (gameState.systems.jugendamt.controlledWorkers < 5) {
-            showNotification('❌ Mindestens 5 korrupte Jugendamts-Mitarbeiter nötig für Inobhutnahme.');
-            return;
-        }
-
-        gameState.systems.kinderInObhut.push(kind.id);
-        kind.seeleStatus = 'in_custody';
-        
-        showNotification(`✅ ${kind.name} in Obhut genommen!`);
-        gameState.logs.eventLog.push(`Kinderklau: ${kind.name} in Obhut genommen.`);
-        refreshAll();
-    }
-    
-    function rueckfuehrung(kindId) {
-        const kind = gameState.systems.kinder.find(k => k.id == kindId);
-        if (!kind || kind.seeleStatus !== 'in_custody') return;
-
-        const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
-        if (custodyIndex > -1) {
-            gameState.systems.kinderInObhut.splice(custodyIndex, 1);
-        }
-        
-        kind.seeleStatus = 'zurueckgefuehrt';
-
-        const integrityGain = 15 + Math.floor(Math.random() * 10);
-        const shadowLoss = 10;
-        const corruptionLoss = 10;
-
-        gameState.attributes.integrity = Math.min(100, gameState.attributes.integrity + integrityGain);
-        gameState.attributes.shadow = Math.max(0, gameState.attributes.shadow - shadowLoss);
-        gameState.attributes.corruption = Math.max(0, gameState.attributes.corruption - corruptionLoss);
-
-        showNotification(`😇 ${kind.name} wurde zurückgeführt. +${integrityGain} Integrität, -${shadowLoss} Schatten.`);
-        gameState.logs.eventLog.push(`Rückführung: ${kind.name} an Eltern zurückgegeben.`);
-        refreshAll();
-    }
-
-    function useEvilAction(kindId) {
-        const kind = gameState.systems.kinder.find(k => k.id == kindId);
-        if (!kind || kind.seeleStatus !== 'in_custody') return;
-
-        const creditsGain = 50000 + Math.floor(Math.random() * 200000);
-        const shadowGain = 5 + Math.floor(Math.random() * 5);
-        const corruptionGain = 5 + Math.floor(Math.random() * 5);
-        const integrityLoss = 5;
-
-        gameState.attributes.credits += creditsGain;
-        gameState.attributes.shadow = Math.min(100, gameState.attributes.shadow + shadowGain);
-        gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + corruptionGain);
-        gameState.attributes.integrity = Math.max(0, gameState.attributes.integrity - integrityLoss);
-
-        if (Math.random() < 0.2) {
-            generateLawsuit(kind);
-        }
-
-        showNotification(`😈 Evil Tat an ${kind.name} genutzt. +${creditsGain.toLocaleString('de-DE')} Credits, +${shadowGain} Schatten.`);
-        gameState.logs.eventLog.push(`Evil Tat genutzt: ${kind.name} für schnellen Gewinn.`);
-        refreshAll();
-    }
-
-    function openSoulSaleModal(kindId) {
-        const kind = gameState.systems.kinder.find(k => k.id == kindId);
-        if (!kind || kind.seeleStatus !== 'in_custody') {
-             showNotification('❌ Kind ist nicht in Obhut und kann nicht verkauft werden.');
-             return;
-        }
-        
-        gameState.aktuellesKindFuerVerkauf = kind;
-        elements.modalKindName.textContent = `Wähle eine Ressource für den Verkauf von ${kind.name}:`;
-        elements.seelenverkaufModal.style.display = 'flex';
-    }
-    
-    function verkaufeSeeleFuer(ressource) {
-        if (!gameState.aktuellesKindFuerVerkauf) {
-            showNotification('❌ Kein Kind ausgewählt.');
-            schliesseModal();
-            return;
-        }
-        
-        const kind = gameState.aktuellesKindFuerVerkauf;
-        
-        let soldForText = '';
-        let creditsGain = 0;
-        let shadowGain = 0;
-        let corruptionGain = 0;
-        
-        if (ressource === 'credits') {
-            creditsGain = 500000;
-            soldForText = '500.000 Credits';
-        } else if (ressource === 'schatten') {
-            shadowGain = 10;
-            soldForText = '10 Schattenpunkte';
-        } else if (ressource === 'verderbnis') {
-            corruptionGain = 15;
-            soldForText = '15 Verderbnispunkte';
-        }
-
-        gameState.souls++;
-        gameState.attributes.credits += creditsGain;
-        gameState.attributes.shadow = Math.min(100, gameState.attributes.shadow + shadowGain);
-        gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + corruptionGain);
-        
-        kind.seeleStatus = 'verkauft';
-        
-        const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
-        if (custodyIndex > -1) {
-            gameState.systems.kinderInObhut.splice(custodyIndex, 1);
-        }
-
-        showNotification(`✅ Seele von ${kind.name} erfolgreich für ${soldForText} verkauft!`);
-        gameState.logs.eventLog.push(`Seelenverkauf: "${kind.name}" für ${soldForText}`);
-        
-        schliesseModal();
-        refreshAll();
-    }
-
-    function schliesseModal() {
-        elements.seelenverkaufModal.style.display = 'none';
-        gameState.aktuellesKindFuerVerkauf = null;
-    }
-
-    function updatePassiveIncome() {
-        const income = gameState.systems.heim.controlledHomes * 1000;
-        if (income > 0) {
-            gameState.attributes.credits += income;
-            gameState.systems.heim.totalIncome += income;
-            showNotification(`💰 Passive Einnahmen: +${income.toLocaleString('de-DE')} Credits aus ${gameState.systems.heim.controlledHomes} Heimen.`, 2000);
-        }
-        refreshAll();
-    }
-    
-    function updateCustodySystem() {
-        if (gameState.systems.kinderInObhut.length > 0 && Math.random() < 0.2) {
-            const randomKindId = gameState.systems.kinderInObhut[Math.floor(Math.random() * gameState.systems.kinderInObhut.length)];
-            const kind = gameState.systems.kinder.find(k => k.id === randomKindId);
-            
-            if (kind) {
-                generateLawsuit(kind);
-            }
-        }
-        refreshAll();
-    }
-
-    function runDarkEvents() {
-        // 1. General Evil Action (for controlled homes)
-        const heimChance = 0.05 * gameState.systems.heim.controlledHomes;
-        if (gameState.systems.heim.controlledHomes > 0 && Math.random() < heimChance) {
-            const creditsGain = 10000 + Math.floor(Math.random() * 50000);
-            const corruptionGain = 2;
-            
-            gameState.attributes.credits += creditsGain;
-            gameState.attributes.corruption = Math.min(100, gameState.attributes.corruption + corruptionGain);
-            
-            gameState.logs.eventLog.push(`😈 Zufällige Böse Tat im Heim: +${creditsGain.toLocaleString('de-DE')} Credits.`);
-            showNotification(`😈 Zufällige Böse Tat: +${creditsGain.toLocaleString('de-DE')} Credits.`);
-        }
-
-        // 2. Kidnapping/Lost Child Event (for controlled families)
-        const familyChance = 0.01 * gameState.systems.elternhaeuser.length;
-        if (gameState.systems.elternhaeuser.length > 0 && Math.random() < familyChance) {
-            const availableSouls = gameState.systems.kinder.filter(kind => kind.seeleStatus === 'vorhanden');
-            if (availableSouls.length > 0) {
-                const randomKind = availableSouls[Math.floor(Math.random() * availableSouls.length)];
-                
-                gameState.systems.kinderInObhut.push(randomKind.id);
-                randomKind.seeleStatus = 'in_custody';
-                
-                gameState.logs.eventLog.push(`🚨 Zufälliges böses Ereignis: ${randomKind.name} wurde automatisch in Obhut genommen.`);
-                showNotification(`🚨 Zufälliges böses Ereignis: ${randomKind.name} wurde "in Sicherheit" gebracht! (In Obhut)`);
-            }
-        }
-        
-        refreshAll();
-    }
-
-    function deductMaintenanceCosts() {
-        const workerCost = gameState.systems.jugendamt.controlledWorkers * 500;
-        const homeCost = gameState.systems.heim.controlledHomes * 2000;
-        const judgeCost = gameState.systems.amtsgericht.controlledJudges * 5000;
-        const totalCost = workerCost + homeCost + judgeCost;
-        
-        if (totalCost > 0) {
-            gameState.attributes.credits -= totalCost;
-            gameState.logs.eventLog.push(`💸 Dauerkosten: ${totalCost.toLocaleString('de-DE')} Credits für Netzwerkunterhalt.`);
-        }
-        
-        refreshAll();
-    }
-
-    function updateCaseDeadlines() {
-        gameState.systems.cases.forEach(caseItem => {
-            caseItem.deadline--;
+/* === SYSTEM-START === */
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+            showSection(this.dataset.section);
         });
-        
-        const overdueCases = gameState.systems.cases.filter(caseItem => caseItem.deadline <= 0);
-        overdueCases.forEach(caseItem => {
-            const fineAmount = Math.floor(Math.random() * 1000000) + 200000;
-            gameState.attributes.credits -= fineAmount;
-            gameState.attributes.integrity -= 10;
-            gameState.systems.jugendamt.casesFailed++;
-            
-            gameState.logs.eventLog.push(`🚨 Fall #${caseItem.id} wurde verpasst. Strafe: ${fineAmount.toLocaleString('de-DE')} Credits.`);
-            showNotification(`🚨 Fall #${caseItem.id} wurde verpasst! -${fineAmount.toLocaleString('de-DE')} Credits.`);
-            
-            if (caseItem.type === 'lawsuit') {
-                const kind = gameState.systems.kinder.find(k => k.id === caseItem.kindId);
-                if (kind) {
-                     const custodyIndex = gameState.systems.kinderInObhut.indexOf(kind.id);
-                     if (custodyIndex > -1) {
-                         gameState.systems.kinderInObhut.splice(custodyIndex, 1);
-                     }
-                     kind.seeleStatus = 'verloren';
-                     gameState.logs.eventLog.push(`🚨 Kind ${kind.name} wurde wegen verpasster Klage entzogen.`);
-                }
-            }
-        });
-        
-        gameState.systems.cases = gameState.systems.cases.filter(caseItem => caseItem.deadline > 0);
-        refreshAll();
-    }
-
-    let konamiCode = [];
-    const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
-    
-    document.addEventListener('keydown', (e) => {
-        konamiCode.push(e.keyCode);
-        if (konamiCode.length > konami.length) {
-            konamiCode.shift();
-        }
-        
-        if (konamiCode.join(',') === konami.join(',')) {
-            showNotification('🎮 CHEAT AKTIVIERT!<br>+666 Schattenpunkte<br>Integritätsverlust: Komplett', 10000);
-            gameState.attributes.shadow = 100;
-            gameState.attributes.integrity = 0;
-            gameState.attributes.corruption = 100;
-            gameState.attributes.credits += 1000000000;
-            refreshAll();
-        }
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', function() {
-                document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
-                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-                
-                this.classList.add('active');
-                const section = this.dataset.section;
-                showSection(section);
-                showNotification(`📋 ${this.textContent.trim()} Modul geladen...`);
-            });
-        });
-        
-        initializeStartingNetwork();
-        updateTime();
-        
-        setInterval(updateTime, 1000);
-        setInterval(updatePassiveIncome, 10000);
-        setInterval(updateCustodySystem, 10000); 
-        setInterval(runDarkEvents, 15000); 
-        setInterval(deductMaintenanceCosts, 60000);
-        setInterval(updateCaseDeadlines, 60000);
-        
-        refreshAll();
-    });
+    const loaded = loadGame();
+    if (!loaded) {
+        spawnFamilyFromTemplate(FAMILY_POOL[0], false);
+        spawnFamilyFromTemplate(FAMILY_POOL[1], false);
+        pushLog('Dienstantritt im ASD: 5.000.000 € Sondervermögen & 2 Familienakten bereit.');
+    }
+
+    updateTime();
+    refreshAll();
+
+    setInterval(updateTime, 1000);
+    setInterval(updatePassiveIncome, 8000);
+    setInterval(updateCustodySystem, 15000);
+    setInterval(runDarkEvents, 15000);
+    setInterval(updateCaseDeadlines, 25000);
+    setInterval(deductMaintenanceCosts, 60000);
+
+    // BND-Hintergrundüberwachung (erst ab 3 geernteten Seelen aktiv!)
+    setInterval(() => {
+        if (window.SHP_BND_API) {
+            window.SHP_BND_API.initiateDOMSabotage();
+            updateUI();
+        }
+    }, 25000);
+});
 </script>
 
-</body></html>
+</body>
+</html>
